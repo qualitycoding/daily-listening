@@ -1,7 +1,7 @@
 {
   "run_id": "gen-20261128T001500Z-daily-listening",
   "branch": "gen-20261128T001500Z-daily-listening",
-  "sequence": 24,
+  "sequence": 25,
   "protocol_versions": {
     "protocols/planning-protocol.md": "core v4.0",
     "protocols/modules/software-ci.md": "v1.0",
@@ -131,6 +131,7 @@
     "lessons/L-20261128T150300Z-url-resolution-of-repo-paths.md": "cfc066a3d7404abb6633084f81efa5baa1e1d226fd9e0bace339efd075a3d66c",
     "lessons/L-20261128T165500Z-checkpoint-status-not-verified-after-write.md": "ebfa9c6b624df7ab53262ac80dc96d4ea2c46d1b089b51810213f73b8fb5ce27",
     "lessons/L-20261128T175500Z-page-wiring-untested-below-pure-helpers.md": "07d84a0f7d65fa65469a0232f11540b73d1c13a0fca5c1134b5cff6481634e6c",
+    "lessons/L-20261128T210500Z-precondition-in-and-list-ignored-by-set-e.md": "0e15958e971c9bf6576133521b679427b79c7d32bdc4a5e917ad960ba740a975",
     "package.json": "fa682aa735afc17ed437f6bdef96c909b3fec9877f5d85a5c5f23928bc44d809",
     "plan/ASSUMPTIONS.md": "ec052f7c2eba62d94142889b6d7b0727e8ec4372dd9deb569fa1a32146e411c7",
     "plan/DECISIONS.md": "d234fc77390570ed0f11938da5e887d6bdbf167a59d39b1dfcfcab6a9031b6fc",
@@ -240,7 +241,8 @@
     "L-20261128T150200Z-records-not-updated-when-design-changed",
     "L-20261128T150300Z-url-resolution-of-repo-paths",
     "L-20261128T165500Z-checkpoint-status-not-verified-after-write",
-    "L-20261128T175500Z-page-wiring-untested-below-pure-helpers"
+    "L-20261128T175500Z-page-wiring-untested-below-pure-helpers",
+    "L-20261128T210500Z-precondition-in-and-list-ignored-by-set-e"
   ],
   "knowledge_added": [
     "K-20261128T002000Z-discogs-token-auth",
@@ -271,6 +273,6 @@
     "K-20261128T150400Z-ios-export-system-line-sender",
     "K-20261128T150500Z-node-url-resolution-of-file-names"
   ],
-  "updated_at": "2026-11-28T20:54:36Z",
+  "updated_at": "2026-11-28T21:03:16Z",
   "status": "READY (D1 accepted by the owner on 2026-11-28 16:44 Europe/London; amendment 1, D-026, applied on 2026-11-28 after the S-ADVERSARIAL test challenge)"
 }
