@@ -126,5 +126,15 @@ One agent ran both passes, scoped to `git diff 7c84a07 02dbbd9`.
 - **Items found:** 4. All were fixed:
   - the OPERATIONS re-import recipe was rewritten: no duplicate import, the count check comes before `git add`, the suite runs before commit, and it is scoped to after the run;
   - HANDOFF Fixes no longer points re-imports at OPERATIONS;
-  - the R-027 row names T-009b.
+  - the R-027 row names T-009b;
+  - the round-3 F-3 wording points at the amended R-027 row.
 - **Mechanical checks:** all passed.
+
+## Re-read after pre-mortem round 4 (D-024)
+
+One agent ran both passes, scoped to `git diff 02dbbd9 67a9688`.
+- **Items found:** 3. All were fixed:
+  - the G-HIST rebuild uses `cherry-pick -n` with the containment check, moves the local branch, and puts the mapping commit on the rebuilt branch;
+  - the R-049 count;
+  - this log's round-3 entry.
+- **Dry run:** a prototype of the D-009 rules written from the text passed T-002p and the earlier T-002 tests.

@@ -101,7 +101,7 @@ Rounds are numbered in the order they open, and each gate record states its purp
 - **Questions:** may the implementation branch's history be rewritten to remove those commits' content? A rewrite alone leaves the old commits reachable by their IDs and in cached views. To purge them you contact GitHub Support ("remove sensitive data"); existing clones or forks cannot be recalled.
 - **Allowed responses:** `rewrite`, `leave`.
 - **Branches:**
-  - `rewrite` → create a branch at the parent of the first affected commit; `git cherry-pick` each later commit in order, removing the text from the affected ones; record the old-to-new hash mapping in `EXECUTION_LOG.md`; then `git push --force-with-lease origin <rebuilt>:impl-gen-20261128T001500Z-daily-listening` (R-054). This is the only force-push the plan allows, and never to `main`. Record the old and new head commits in `EXECUTION_LOG.md`.
+  - `rewrite` → `git checkout -b rebuilt <parent of the first affected commit>`. For each later commit in order: `git cherry-pick -n <commit>`, remove the text if it is an affected commit, run `node scripts/check-no-chat.mjs ../dl-history/private/chat.txt .` (must exit 0), then `git commit -C <commit>`. Append the old-to-new hash mapping to `EXECUTION_LOG.md` and commit it on `rebuilt`. Then `git push --force-with-lease origin rebuilt:impl-gen-20261128T001500Z-daily-listening` and `git checkout -B impl-gen-20261128T001500Z-daily-listening rebuilt` (R-054). This is the only force-push the plan allows, and never to `main`. Record the old and new head commits in `EXECUTION_LOG.md`.
   - `leave` → record it in `DEVIATIONS.md` and continue.
 
 ## G-003: lessons and knowledge push
