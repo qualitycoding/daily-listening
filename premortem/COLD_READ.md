@@ -173,3 +173,11 @@ A new fresh-context agent ran both passes on `8a62f0b`, following HANDOFF step 1
 
 A new fresh-context agent checked `008cd5b`. All eight pass-2 items were confirmed fixed; the HANDOFF dry run gave exactly two conflicts, the freeze check 15 of 15 OK, and 98 of 98 with the reference fix. Mechanical checks, including the `.checkpoints/` hashes, passed.
 - **Items found:** 1, fixed: in the relaxed branch, an album picked on the start date tied with albums heard that day and could repeat inside the week (SC-4). The relaxed order now breaks ties by `lastPicked` before `rank(D)`, and T-010l (red on the previous reference fix: picks 4,7,6,5,1,2,4 from 2026-12-03) checks 28 start dates.
+
+## Re-read after amendment 1, pass 4
+
+A new fresh-context agent checked `git diff 008cd5b 035dfed` (the relaxed tie-break, T-010l and the counts).
+- **Items found:** zero. The cold-read gate is passed for amendment 1.
+- **Dry run:** the merge into `origin/impl` gave the two expected conflicts; with the reference fix, 99 of 99 passed and the freeze check passed.
+- **Falsification attempt:** about 10,000 random schedules (7 to 30 albums, random past listens and picks, chained runs with `previous` reuse) showed no repeated pick inside any 7-day schedule and no duplicate shortlist.
+- **Mechanical checks:** passed (counts, manifest, `.checkpoints/` hashes).

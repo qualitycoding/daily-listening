@@ -1,7 +1,7 @@
 {
   "run_id": "gen-20261128T001500Z-daily-listening",
   "branch": "gen-20261128T001500Z-daily-listening",
-  "sequence": 23,
+  "sequence": 24,
   "protocol_versions": {
     "protocols/planning-protocol.md": "core v4.0",
     "protocols/modules/software-ci.md": "v1.0",
@@ -142,7 +142,7 @@
     "plan/TEMPLATES.md": "bf76b90fefdadad32892cf678341e27672aaf95e359e510d6b23c313ef8defa7",
     "plan/TRACEABILITY.md": "63e8e5171db329c05d06dcc5d8fc73bfc5309c479c4661b1ec238db49e46ddfd",
     "premortem/ASSUMPTION_AUDIT.md": "2aba932fac9b4751fcd2c75d988ffe3c46132b4d3b10e812eded75e1333289b0",
-    "premortem/COLD_READ.md": "87d4bd1a0db45a83a92fc1ea73c916bd23a13798852a1d65d736e6ebe3258afc",
+    "premortem/COLD_READ.md": "c14cf80e02dfcb18119a1e92ef509449e85f73afb17419807ef2c17846304569",
     "premortem/RISK_REGISTER.md": "e553b4a37fc29a12c5393616fe555cc1688c1561ae2f5a5a2796353b1c48d283",
     "premortem/round-1.md": "28047af24c0df273842689e1b5ac5c6f890fbee4e659e520061e97f8884fdb02",
     "premortem/round-2.md": "acfe3f0529ee56d49ed3744302cbec756248952e5700434ea2074a07b17d7993",
@@ -271,6 +271,6 @@
     "K-20261128T150400Z-ios-export-system-line-sender",
     "K-20261128T150500Z-node-url-resolution-of-file-names"
   ],
-  "updated_at": "2026-11-28T20:52:41Z",
+  "updated_at": "2026-11-28T20:54:36Z",
   "status": "READY (D1 accepted by the owner on 2026-11-28 16:44 Europe/London; amendment 1, D-026, applied on 2026-11-28 after the S-ADVERSARIAL test challenge)"
 }
