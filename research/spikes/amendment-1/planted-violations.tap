@@ -1,8 +1,0 @@
-# Planted violation 1: the refresh state is created once, not per date (P6-1)
-not ok 1 - T-010i when the day changes at 07:30 with the page open, the new day's pick is shown and Refresh starts again from it (P6-1, D-013, SC-5)
-# pass 0
-# fail 1
-# Planted violation 2: advance() does not mirror to storage (T-010d)
-not ok 1 - T-010d with working storage the page steps, and a reload keeps the position (SC-5, A-007)
-# pass 0
-# fail 1

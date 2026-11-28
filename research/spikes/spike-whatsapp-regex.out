@@ -1,6 +1,0 @@
-"[28/11/2026, 07:31:02] Alex: Kind of Blue – Miles Davis" => ["28","11","2026","07","31","02","Alex","Kind of Blue – Miles Davis"]
-"28/11/2026, 07:31 - Alex: Kind of Blue - Miles Davis" => ["28","11","2026","07","31",null,"Alex","Kind of Blue - Miles Davis"]
-"‎[28/11/2026, 07:31:02] Alex: ‎image omitted" => ["28","11","2026","07","31","02","Alex","‎image omitted"]
-"28/11/26, 07:31 - Alex: Today: Bowie, Low" => ["28","11","26","07","31",null,"Alex","Today: Bowie, Low"]
-"28/11/2026, 07:31 - Messages and calls are end-to-end encrypted." => NO MATCH
-"continuation line without header" => NO MATCH
