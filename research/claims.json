@@ -1,0 +1,685 @@
+[
+  {
+    "id": "C-001",
+    "claim": "Discogs personal access tokens authenticate with the header 'Authorization: Discogs token=<token>', and every request must send a unique User-Agent; a missing User-Agent gives empty or 403 responses.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://www.discogs.com/developers",
+        "doi": "",
+        "title": "Discogs API v2.0 documentation (cached copy at distantreader.org)",
+        "version": "",
+        "locator": "Authentication; FAQ 1",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://gist.github.com/jackdpage/16e3515bab09ade2a8978bd64b4bd123",
+        "doi": "",
+        "title": "Independent client script using 'Discogs token=' header",
+        "version": "",
+        "locator": "headers line",
+        "accessed": "2026-11-28",
+        "tier": 4
+      }
+    ],
+    "confidence": "corroborated",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-003",
+      "T-005"
+    ],
+    "tags": [
+      "tech:discogs-api",
+      "domain:music-collection",
+      "subject:discogs-api"
+    ]
+  },
+  {
+    "id": "C-002",
+    "claim": "Discogs throttles by source IP to 60 requests per minute authenticated and 25 unauthenticated, as a moving average over 60 s, and reports X-Discogs-Ratelimit, X-Discogs-Ratelimit-Used and X-Discogs-Ratelimit-Remaining headers; excess gives HTTP 429.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://www.discogs.com/developers",
+        "doi": "",
+        "title": "Discogs API documentation, Rate Limiting",
+        "version": "",
+        "locator": "Rate Limiting",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://rdrr.io/github/Pascallio/discogsAPI/f/README.md",
+        "doi": "",
+        "title": "discogsAPI R client README",
+        "version": "",
+        "locator": "Authorization section",
+        "accessed": "2026-11-28",
+        "tier": 3
+      }
+    ],
+    "confidence": "corroborated",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-003",
+      "T-005"
+    ],
+    "tags": [
+      "tech:discogs-api",
+      "subject:discogs-api"
+    ]
+  },
+  {
+    "id": "C-003",
+    "claim": "GET /users/{username}/collection/folders/0/releases lists every item in the collection (folder 0 is 'All'), paged with page and per_page (maximum 100), returning a pagination object {page, pages, items, per_page, urls{next,last,...}} and a releases array.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://www.discogs.com/developers",
+        "doi": "",
+        "title": "Discogs API documentation, Pagination",
+        "version": "",
+        "locator": "Pagination",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://lxr.kde.org/source/office/tellico/src/translators/discogsimporter.cpp",
+        "doi": "",
+        "title": "Tellico Discogs importer source",
+        "version": "",
+        "locator": "loadPage(), lines 89-122",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://docsearch.algolia.com/mcp/docs/repo/joalla/discogs_client",
+        "doi": "",
+        "title": "python3-discogs-client docs: folder 0 is all releases",
+        "version": "",
+        "locator": "Collection folders",
+        "accessed": "2026-11-28",
+        "tier": 3
+      }
+    ],
+    "confidence": "corroborated",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-003",
+      "T-005"
+    ],
+    "tags": [
+      "tech:discogs-api",
+      "domain:music-collection",
+      "subject:discogs-api"
+    ]
+  },
+  {
+    "id": "C-004",
+    "claim": "Each collection release item carries id, date_added and basic_information {id, title, year, artists[{name}], cover_image, thumb, formats}; year may be 0 when unknown.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://pkg.go.dev/github.com/irlndts/go-discogs@v0.3.1",
+        "doi": "",
+        "title": "go-discogs CollectionItemSource/BasicInformation types",
+        "version": "v0.3.1",
+        "locator": "type definitions",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://lxr.kde.org/source/office/tellico/src/translators/discogsimporter.cpp",
+        "doi": "",
+        "title": "Tellico importer reads basic_information, cover_image, thumb",
+        "version": "",
+        "locator": "lines 122-181",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://awesome.ecosyste.ms/projects/github.com%2Fiamjoshk%2Fdiscogs_sync",
+        "doi": "",
+        "title": "discogs_sync sample output shows year: 0",
+        "version": "",
+        "locator": "sample YAML",
+        "accessed": "2026-11-28",
+        "tier": 4
+      }
+    ],
+    "confidence": "corroborated",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-004",
+      "T-005",
+      "T-001"
+    ],
+    "tags": [
+      "tech:discogs-api",
+      "subject:discogs-api"
+    ]
+  },
+  {
+    "id": "C-005",
+    "claim": "cover_image values in collection responses are signed i.discogs.com URLs; whether a browser can display them without authentication is not documented, and the full image API requires authentication.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://python3-discogs-client.readthedocs.io/en/v2.4/fetching_data.html",
+        "doi": "",
+        "title": "python3-discogs-client docs: must be authenticated to get image URL",
+        "version": "",
+        "locator": "Images",
+        "accessed": "2026-11-28",
+        "tier": 3
+      },
+      {
+        "url": "https://repo.rock-n-code.com/rock-n-code/discogs-service/raw/tag/v0.2.0/Sources/DiscogsService/openapi.yaml",
+        "doi": "",
+        "title": "OpenAPI transcription of Discogs docs: signed image URLs",
+        "version": "",
+        "locator": "FAQ 5-6",
+        "accessed": "2026-11-28",
+        "tier": 3
+      }
+    ],
+    "confidence": "inferred",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-005",
+      "T-006"
+    ],
+    "tags": [
+      "tech:discogs-api",
+      "domain:album-art",
+      "subject:discogs-api"
+    ]
+  },
+  {
+    "id": "C-006",
+    "claim": "The Discogs API Terms of Use (last updated 27 May 2025) classify Discogs User Data and User Images as restricted (non-CC0) data, while database data is CC0; prohibited uses include selling or giving API content to third parties.",
+    "kind": "policy",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://support.discogs.com/hc/en-us/articles/360009334593",
+        "doi": "",
+        "title": "Discogs API Terms of Use",
+        "version": "2025-05-27",
+        "locator": "Restricted Data",
+        "accessed": "2026-11-28",
+        "tier": 1
+      }
+    ],
+    "confidence": "single-source",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-005",
+      "D-008"
+    ],
+    "tags": [
+      "tech:discogs-api",
+      "subject:discogs-api"
+    ]
+  },
+  {
+    "id": "C-007",
+    "claim": "Since 31 March 2025 the Google Photos Library API can list and read only media created by the calling app; choosing from a user's whole library requires the Picker API, in which the user selects items interactively.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://developers.google.com/photos/support/updates",
+        "doi": "",
+        "title": "Updates to the Google Photos APIs",
+        "version": "",
+        "locator": "Library API: impact on common use cases",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://forum.rclone.org/t/add-the-new-google-photos-picker-api-to-rclone/47938",
+        "doi": "",
+        "title": "rclone forum: Google's notice email quoted",
+        "version": "",
+        "locator": "first post",
+        "accessed": "2026-11-28",
+        "tier": 4
+      }
+    ],
+    "confidence": "corroborated",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-006",
+      "A-002"
+    ],
+    "tags": [
+      "tech:google-photos-api",
+      "domain:album-art",
+      "subject:google-photos-api"
+    ]
+  },
+  {
+    "id": "C-008",
+    "claim": "GitHub Actions schedule triggers run on the default branch only, use UTC unless a timezone is given, have a 5-minute minimum interval, can be delayed under load (worst at the top of the hour) and may be dropped, and are disabled in public repositories after 60 days without repository activity.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://hackernoon.com/your-github-actions-cron-job-can-disappear-without-failing",
+        "doi": "",
+        "title": "Summary of GitHub schedule-event documentation",
+        "version": "",
+        "locator": "body",
+        "accessed": "2026-11-28",
+        "tier": 3
+      },
+      {
+        "url": "https://cronuru.com/dialects/github-actions",
+        "doi": "",
+        "title": "GitHub Actions cron dialect reference",
+        "version": "",
+        "locator": "Quick reference",
+        "accessed": "2026-11-28",
+        "tier": 3
+      },
+      {
+        "url": "https://github.com/orgs/community/discussions/201738",
+        "doi": "",
+        "title": "Community discussion quoting the docs",
+        "version": "",
+        "locator": "answer",
+        "accessed": "2026-11-28",
+        "tier": 2
+      }
+    ],
+    "confidence": "single-source",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-007",
+      "T-004"
+    ],
+    "tags": [
+      "tech:github-actions",
+      "subject:github-actions-schedule"
+    ]
+  },
+  {
+    "id": "C-009",
+    "claim": "Since the late-March 2026 GitHub Actions update, a schedule entry may carry a timezone field with an IANA name alongside cron.",
+    "kind": "software",
+    "load_bearing": false,
+    "sources": [
+      {
+        "url": "https://github.blog/changelog/2026-03-19-github-actions-late-march-2026-updates/",
+        "doi": "",
+        "title": "GitHub changelog: late March 2026 updates",
+        "version": "",
+        "locator": "timezone item",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://cronuru.com/guides/github-actions-scheduled-workflows",
+        "doi": "",
+        "title": "cronuru guide",
+        "version": "",
+        "locator": "Timezones",
+        "accessed": "2026-11-28",
+        "tier": 3
+      }
+    ],
+    "confidence": "corroborated",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-007"
+    ],
+    "tags": [
+      "tech:github-actions",
+      "subject:github-actions-schedule"
+    ]
+  },
+  {
+    "id": "C-010",
+    "claim": "Intl.DateTimeFormat with timeZone 'Europe/London' on Node 22.23.5 (ICU 78.3, tz 2026e) converts instants to London wall-clock time correctly across the 2027-03-28 and 2027-10-31 DST changes.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "research/spikes/spike-london-time.out",
+        "doi": "",
+        "title": "Planning spike output",
+        "version": "node v22.23.5",
+        "locator": "all lines",
+        "accessed": "2026-11-28",
+        "tier": 1
+      }
+    ],
+    "confidence": "verified",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-007",
+      "T-004"
+    ],
+    "tags": [
+      "tech:javascript",
+      "tech:nodejs",
+      "subject:europe-london-time"
+    ]
+  },
+  {
+    "id": "C-011",
+    "claim": "WhatsApp 'Export chat' writes a UTF-8 text file with one header per message: iOS '[DD/MM/YYYY, HH:MM:SS] Name: text', Android 'DD/MM/YYYY, HH:MM - Name: text'; date order and 12/24-hour time follow the phone locale, lines may carry U+200E marks, continuation lines have no header, and system lines have no sender.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://docs.rs/crate/chatpack/0.6.0/source/src/parsing/whatsapp.rs",
+        "doi": "",
+        "title": "chatpack WhatsApp parser source",
+        "version": "0.6.0",
+        "locator": "DateFormat enum",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://dev.to/chattopdf/whatsapp-chat-export-complete-guide-iphone-android-zip-pdf-2026-10lo",
+        "doi": "",
+        "title": "WhatsApp export guide",
+        "version": "",
+        "locator": "file format section",
+        "accessed": "2026-11-28",
+        "tier": 4
+      },
+      {
+        "url": "https://www.ruby-toolbox.com/projects/whatsapp-chat-parser",
+        "doi": "",
+        "title": "whatsapp-chat-parser (Ruby) description",
+        "version": "",
+        "locator": "body",
+        "accessed": "2026-11-28",
+        "tier": 3
+      }
+    ],
+    "confidence": "corroborated",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-009",
+      "T-002"
+    ],
+    "tags": [
+      "tech:whatsapp-export",
+      "domain:listening-log",
+      "subject:whatsapp-chat-export"
+    ]
+  },
+  {
+    "id": "C-012",
+    "claim": "One header regular expression matches both iOS-bracketed and Android-dashed UK-locale headers, including two-digit years and leading U+200E; sender-less system lines do not match it and need their own rule.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "research/spikes/spike-whatsapp-regex.out",
+        "doi": "",
+        "title": "Planning spike output",
+        "version": "",
+        "locator": "all lines",
+        "accessed": "2026-11-28",
+        "tier": 1
+      }
+    ],
+    "confidence": "verified",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-009",
+      "T-002"
+    ],
+    "tags": [
+      "tech:whatsapp-export",
+      "tech:javascript",
+      "subject:whatsapp-chat-export"
+    ]
+  },
+  {
+    "id": "C-013",
+    "claim": "A WhatsApp export without media includes at most the most recent 40,000 messages.",
+    "kind": "software",
+    "load_bearing": false,
+    "sources": [
+      {
+        "url": "https://dev.to/chattopdf/whatsapp-chat-export-complete-guide-iphone-android-zip-pdf-2026-10lo",
+        "doi": "",
+        "title": "WhatsApp export guide",
+        "version": "",
+        "locator": "limit section",
+        "accessed": "2026-11-28",
+        "tier": 4
+      }
+    ],
+    "confidence": "single-source",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "A-004"
+    ],
+    "tags": [
+      "tech:whatsapp-export",
+      "subject:whatsapp-chat-export"
+    ]
+  },
+  {
+    "id": "C-014",
+    "claim": "These action tags exist as lightweight tags on these commits: actions/checkout v7.0.1 3d3c42e5aac5ba805825da76410c181273ba90b1; actions/setup-node v7.1.0 949feb2413d6458794dcd2491c4babbbce0c15c1; actions/upload-pages-artifact v5.0.0 fc324d3547104276b827a68afc52ff2a11cc49c9; actions/deploy-pages v5.0.1 368f82528645a54fb793d4d04e342629a3f51346; actions/configure-pages v6.0.0 45bfe0192ca1faeb007ade9deae92b16b8254a0d.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "research/spikes/action-tags.txt",
+        "doi": "",
+        "title": "git ls-remote and shallow clone at each tag",
+        "version": "",
+        "locator": "all lines",
+        "accessed": "2026-11-28",
+        "tier": 1
+      }
+    ],
+    "confidence": "verified",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-010"
+    ],
+    "tags": [
+      "tech:github-actions",
+      "subject:github-actions-pins"
+    ]
+  },
+  {
+    "id": "C-015",
+    "claim": "actions/deploy-pages needs job permissions pages: write and id-token: write and the github-pages environment; enabling Pages from configure-pages needs a token other than GITHUB_TOKEN, so the owner sets Pages source to 'GitHub Actions' by hand.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/README.md",
+        "doi": "",
+        "title": "deploy-pages README at v5.0.1",
+        "version": "v5.0.1",
+        "locator": "lines 31-36, 77-78",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://github.com/actions/configure-pages/blob/45bfe0192ca1faeb007ade9deae92b16b8254a0d/action.yml",
+        "doi": "",
+        "title": "configure-pages action.yml at v6.0.0",
+        "version": "v6.0.0",
+        "locator": "enablement input",
+        "accessed": "2026-11-28",
+        "tier": 1
+      }
+    ],
+    "confidence": "verified",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-010",
+      "G-002"
+    ],
+    "tags": [
+      "tech:github-actions",
+      "tech:github-pages",
+      "subject:github-pages-actions-deploy"
+    ]
+  },
+  {
+    "id": "C-016",
+    "claim": "MusicBrainz /ws/2/url?resource=<url>&inc=release-rels&fmt=json returns the releases linked to an external URL such as a Discogs release page; the service allows about one request per second and requires a meaningful User-Agent.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://wiki.musicbrainz.org/User:Ianmcorvidae/WS2",
+        "doi": "",
+        "title": "MusicBrainz WS2 notes: url resource lookup",
+        "version": "",
+        "locator": "URL endpoint",
+        "accessed": "2026-11-28",
+        "tier": 2
+      },
+      {
+        "url": "https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting",
+        "doi": "",
+        "title": "MusicBrainz rate limiting",
+        "version": "",
+        "locator": "body",
+        "accessed": "2026-11-28",
+        "tier": 1
+      }
+    ],
+    "confidence": "single-source",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-005",
+      "T-006"
+    ],
+    "tags": [
+      "tech:musicbrainz-api",
+      "domain:album-art",
+      "subject:musicbrainz-api"
+    ]
+  },
+  {
+    "id": "C-017",
+    "claim": "Cover Art Archive /release/{mbid}/front-500 answers with a 307 redirect to the image, or 404 when the release has no front image; 503 signals rate limiting.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://wiki.musicbrainz.org/Cover_Art_Archive/API",
+        "doi": "",
+        "title": "Cover Art Archive API",
+        "version": "",
+        "locator": "/release/{mbid}/front",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://github.com/jbraithwaite/coverart",
+        "doi": "",
+        "title": "coverart Node client (independent)",
+        "version": "",
+        "locator": "README",
+        "accessed": "2026-11-28",
+        "tier": 3
+      }
+    ],
+    "confidence": "corroborated",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-005",
+      "T-006"
+    ],
+    "tags": [
+      "tech:cover-art-archive",
+      "domain:album-art",
+      "subject:cover-art-archive"
+    ]
+  },
+  {
+    "id": "C-018",
+    "claim": "The planning sandbox reaches registry.npmjs.org, api.github.com and github.com but not api.discogs.com, musicbrainz.org, coverartarchive.org, i.discogs.com or googleapis.com; the GitHub Pages and Actions settings API paths are refused by the session proxy.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "research/spikes/reachability.out",
+        "doi": "",
+        "title": "Planning reachability probe",
+        "version": "",
+        "locator": "all lines",
+        "accessed": "2026-11-28",
+        "tier": 1
+      }
+    ],
+    "confidence": "verified",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-002",
+      "G-001"
+    ],
+    "tags": [
+      "tech:agent-sandbox",
+      "subject:agent-sandbox-environment-class"
+    ]
+  },
+  {
+    "id": "C-019",
+    "claim": "Node.js 22.23.5 exists and runs the planning spikes; node:test and ESM need no third-party packages.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "research/spikes/spike-london-time.out",
+        "doi": "",
+        "title": "Planning spike output (node version line)",
+        "version": "v22.23.5",
+        "locator": "last line",
+        "accessed": "2026-11-28",
+        "tier": 1
+      }
+    ],
+    "confidence": "verified",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-001"
+    ],
+    "tags": [
+      "tech:nodejs",
+      "subject:nodejs-runtime"
+    ]
+  }
+]

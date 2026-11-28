@@ -1,0 +1,143 @@
+{
+  "run_id": "gen-20261128T001500Z-daily-listening",
+  "branch": "gen-20261128T001500Z-daily-listening",
+  "sequence": 1,
+  "protocol_versions": {
+    "protocols/planning-protocol.md": "core v4.0",
+    "protocols/modules/software-ci.md": "v1.0",
+    "protocols/modules/ephemeral.md": "v1.0",
+    "source_commit": "a87d63c6cbf44c9d565813e24ef0429b867668de"
+  },
+  "profiles": [
+    "software"
+  ],
+  "mode_flags": {
+    "software.deploys": true,
+    "math.exploration": false,
+    "courseware": false,
+    "audio": false
+  },
+  "rigour": "standard",
+  "environment_class": "ephemeral",
+  "diagnostic": {
+    "subagents": "supported (Agent tool)",
+    "github_identity": "qualitycoding (via session proxy; gh CLI token itself reported invalid, API calls succeed through the proxy)",
+    "target_repo": "qualitycoding/daily-listening: exists, public, empty, default_branch main (not yet created), permissions admin/push",
+    "other_permissions": {
+      "pages_settings_api": "refused by session proxy (HTTP 403) - owner sets Pages source by hand",
+      "actions_settings_api": "refused by session proxy (HTTP 403) - owner adds secret and variable by hand",
+      "create_repository": "not needed (repository exists)",
+      "branch_protection_read": "not probed: main does not exist yet",
+      "workflow_files_write": "push permission held; workflow-file pushes not probed with a harmless check",
+      "lesson_store_attach": "refused (add_repo denied by session policy)",
+      "knowledge_store_attach": "refused (add_repo denied by session policy)"
+    },
+    "sandbox": "can execute code, install npm packages (registry.npmjs.org reachable); node v22.23.5, npm 10.9.9, python 3.13.18",
+    "hosts": "see research/spikes/reachability.out: npm registry, api.github.com, github.com reachable; api.discogs.com, musicbrainz.org, coverartarchive.org, i.discogs.com, googleapis.com unreachable",
+    "environment_class_evidence": "Files written in the previous turn (/home/claude/ext) survived to this turn; a background sleep survived across tool calls. Container reaping at a time budget and behaviour after the reply ends could not be probed; the session documents that background programs are stopped a few minutes after a reply ends. Inconclusive, so classified ephemeral per 0.1.",
+    "durable_surface": "the remote generation branch on GitHub; /home/claude is treated as non-durable",
+    "implementer_credentials": {
+      "DISCOGS_TOKEN": "Actions secret, Discogs personal access token, read use only; no sandbox target exists, so dry runs use recorded fixtures",
+      "DISCOGS_USERNAME": "Actions variable (not secret)",
+      "GITHUB_TOKEN": "workflow token with contents: write for the daily commit, pages: write and id-token: write for deployment"
+    }
+  },
+  "tier_map": {
+    "T1": "claude-opus-5-5",
+    "T2": "claude-opus-5-5",
+    "T3": "claude-opus-5-5",
+    "T4": "claude-opus-5-5"
+  },
+  "tier_substitutions": [],
+  "phase": "1",
+  "subphase": "1.3",
+  "rounds": {
+    "research": 2,
+    "exploration": 0,
+    "proof_review": 0,
+    "cold_read": 0,
+    "premortem": 0,
+    "audit": 0
+  },
+  "completed": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "1.1"
+  ],
+  "pending": [
+    "1.3",
+    "1.4",
+    "2B",
+    "2E",
+    "3",
+    "4",
+    "5"
+  ],
+  "not_applicable": [
+    "0.3.3",
+    "0.3.4",
+    "0.3.5",
+    "2A",
+    "2C",
+    "2D",
+    "R2b",
+    "G-001",
+    "3.10",
+    "3.11"
+  ],
+  "artifacts": {
+    "knowledge/K-20261128T002000Z-discogs-token-auth.md": "8fb47b9ef5bc184b908b69849b54f5a7ceff739927a629d880edc87bc7e60a52",
+    "knowledge/K-20261128T002001Z-discogs-rate-limit.md": "ee5395ca1f051cc12752c92d8d10829be1d0b748f1b51bb22eebb9657b03fca8",
+    "knowledge/K-20261128T002002Z-discogs-collection-endpoint.md": "e8baa34ca4b7977066cfb4af4ef9e1ce51bca2cac1093f5b6e8feeac693185db",
+    "knowledge/K-20261128T002003Z-discogs-collection-item-shape.md": "ac9839c24c1ef9ba3200ef8ff3a0fa5815e53b07f01c0a0bf3beb9a5d442f7d3",
+    "knowledge/K-20261128T002004Z-discogs-image-hotlink.md": "bf4d0c4386b5b371366ceba7e5de1cd664f494c95755d50bd4fdbeb74bb3869e",
+    "knowledge/K-20261128T002005Z-discogs-api-terms.md": "8f2436f7470116eb61ff9d7dc98a0be6e9bfe545337fb09d2e2ebfabd3ba5f49",
+    "knowledge/K-20261128T002006Z-google-photos-library-api-restriction.md": "772184be9fa4c3337a9609e528496215b938a7c160ac91878bfea1bcdc76957a",
+    "knowledge/K-20261128T002007Z-actions-schedule-behaviour.md": "f0856b17684b65e6c25408615ae353afd320d00668ed86593659bbe5f9ce1570",
+    "knowledge/K-20261128T002008Z-actions-cron-timezone.md": "685f365b6eda821c0a3032a39d8257c1dc1f089650bc5be7d0acb67dda5db768",
+    "knowledge/K-20261128T002009Z-node-intl-london-dst.md": "a56851e553503aeb42b4c09665e68de3d0490ec1bd9cea49d8838c4119fe6930",
+    "knowledge/K-20261128T002010Z-whatsapp-export-format.md": "05c84dac8cdddbe43cca05f2b0119d8274ccae49e4f83476e58773004004023a",
+    "knowledge/K-20261128T002011Z-whatsapp-header-regex.md": "bbf5778d641afdf870918ec960b8182c5e0141d1e557bac6b79c56735b840984",
+    "knowledge/K-20261128T002012Z-whatsapp-export-cap.md": "fbcada96b8381b436731481d7a270a211c0de98edbdfc15f5a0cd2273c9ba66e",
+    "knowledge/K-20261128T002013Z-actions-pins.md": "8455746f9f8a7243bea7cf65b1f23f8f3e89ca71cea3d07d217c62192a91c547",
+    "knowledge/K-20261128T002014Z-pages-deploy-requirements.md": "195ec0c8f892db3299ab12f8970502e0796466bb4062b760022b9a89161fd60e",
+    "knowledge/K-20261128T002015Z-musicbrainz-discogs-url-lookup.md": "d4aed979bf6b33e1682623d6e1eb9f38ffb9256ac4c26b0e114dbaafcfc0de81",
+    "knowledge/K-20261128T002016Z-caa-front-endpoint.md": "54245cfff9a51ea7c08102ffe1618e4b08955336e62afe57951deb8a42329c4c",
+    "knowledge/K-20261128T002017Z-sandbox-egress.md": "3e6d7c0bd2c77e9f75ff75a130fc88b00fb2f95604fbf23cc29c2c34a8a46208",
+    "knowledge/K-20261128T002018Z-node-pin.md": "5f36a4b5f92e2c3846825d9326ee662b33933c1e53241601e6e7147014bafdcf",
+    "lessons/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plan/ASSUMPTIONS.md": "67abeac19e6aa85292a0a3d82f5552d8d27e3bc549f961a9996c4274fa2f5e4c",
+    "plan/PROFILE.md": "83b23fd13d6ce735d38351443db5ef879324b6c695db4e4dd657b3606a3fbfed",
+    "plan/TEMPLATES.md": "bf76b90fefdadad32892cf678341e27672aaf95e359e510d6b23c313ef8defa7",
+    "research/PRIOR_KNOWLEDGE.md": "ac5ec95c36b2ececcd9096bd4370e84de4d47e7560047f3a3edd09ca82149741",
+    "research/QUESTIONS.md": "0eb4de74723b7ae2fbc72ded0fe2785992e44d2bf615b869010c208799ed26e7",
+    "research/claims.json": "0920771c8d0d9c52c553eaf46b448985fafa8b94b660a07148f95dbf3839915e",
+    "research/rounds/round-1.md": "e531477471eb66705cafa50f23af518830922fa69e3f449b1856e2336824c40d",
+    "research/rounds/round-2.md": "ed9ea1fd2f8b42faa3e6c3d92a90600ce451d63bb35769bcbe1b7198ad00af68",
+    "research/spikes/action-tags.txt": "9f7b2062a6b164b36024f9fdc75ad147974984bcc5f39f143998538cda5453d3",
+    "research/spikes/build_claims.py": "dc2d9e67ea17b7702fd20a34db973d2a27905a68fc94a5f9f9ada065651743f6",
+    "research/spikes/reachability.out": "740a731cbe5b2a483593c433af9a37eb5d53a2d1dd9a4e3ca238c9cb526aae3d",
+    "research/spikes/spike-london-time.mjs": "64148ba56aa68d033559381f74fd22ebe83fe95237001e9ad2d77b2399041c03",
+    "research/spikes/spike-london-time.out": "e1bf306b8f99772f28610844ff68933ee50370f7b303825675c81ca8faa2ac59",
+    "research/spikes/spike-whatsapp-regex.mjs": "9e40dfd302368568f900496d962fa3b4804b3f4c1988e19e41016bcc5e83cb54",
+    "research/spikes/spike-whatsapp-regex.out": "61c07ffd3fb1113bcf18400b48d57b593260e266f35fc49941f1951689c46f98",
+    "reviews/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/check_knowledge_schema.py": "eab49ba4a33cf1a219a5af0b8175b519f8ca90c4b532389e82366043a90314ca"
+  },
+  "in_flight": null,
+  "lesson_store": {
+    "location": "qualitycoding/Lessons",
+    "commit_read": "",
+    "readable": false
+  },
+  "knowledge_store": {
+    "location": "qualitycoding/knowledge",
+    "commit_read": "",
+    "readable": false
+  },
+  "lessons_loaded": [],
+  "lessons_recorded": [],
+  "knowledge_added": [],
+  "updated_at": "2026-11-28T00:18:44Z"
+}
