@@ -1,6 +1,6 @@
 ---
 id: K-20261128T005900Z-source-register-daily-listening
-statement: "Source register for the daily-listening planning research (run gen-20261128T001500Z-daily-listening): 91 external sources checked, 39 corroborating, 20 not relevant, 2 rejected, 2 unreachable, 28 used; 82 have an unknown licence (page body not readable)."
+statement: "Source register for the daily-listening planning research (run gen-20261128T001500Z-daily-listening): 93 external sources checked, 39 corroborating, 20 not relevant, 2 rejected, 2 unreachable, 30 used; 83 have an unknown licence (page body not readable)."
 status: current
 supersedes: []
 tags: [subject:daily-listening-research, tech:discogs-api, tech:github-actions, tech:whatsapp-export, phase:research, kind:source-register]
@@ -107,3 +107,5 @@ Confidence is `single-source`, not `verified`: the R7 step 3 review could not re
 | 89 | discogs-mcp | https://awesome.ecosyste.ms/projects/github.com%2Frianvdm%2Fdiscogs-mcp | as accessed | 2026-11-28 | 3 | not relevant | tools list | none | unknown: page body not readable in this session (search snippets only; fetch not permitted) | read only | fetch not permitted in planning session; read via search snippet |
 | 90 | deploy-pages README at v5.0.1 | https://github.com/actions/deploy-pages/blob/368f82528645a54fb793d4d04e342629a3f51346/README.md | as accessed | 2026-11-28 | 1 | used | deploy-pages README at v5.0.1 | C-015 | MIT (LICENSE file at tag v5.0.1) | adapt with attribution | cloned at pinned tag |
 | 91 | configure-pages action.yml at v6.0.0 | https://github.com/actions/configure-pages/blob/45bfe0192ca1faeb007ade9deae92b16b8254a0d/action.yml | as accessed | 2026-11-28 | 1 | used | configure-pages action.yml at v6.0.0 | C-015 | MIT (LICENSE file at tag v6.0.0) | adapt with attribution | cloned at pinned tag |
+| 92 | MDN, Window.localStorage | https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage | as accessed | 2026-11-28 | 1 | used | the `localStorage` getter throws `SecurityError` when storage is blocked by policy, including blocked cookies (amendment 1, AD-001) | D-026 | CC-BY-SA 2.5 (MDN prose) | adapt with attribution | fetched in the amendment-1 session |
+| 93 | Discogs API documentation, Pagination | https://www.discogs.com/developers | as accessed | 2026-11-28 | 1 | used | pagination fields `page`, `pages`, `items`, `per_page` (max 100) (amendment 1, AD-003) | D-026, C-003 | unknown: no licence stated on the page | read only | fetched in the amendment-1 session |

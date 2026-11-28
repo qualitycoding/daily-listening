@@ -128,18 +128,19 @@ function importWorld() {
   return { repoRoot, dataDir, exportPath: join(outside, "chat.txt") };
 }
 
-test("T-002l importChat writes listened.json with only ids and dates, and logs counts (D-009, SC-8)", async () => {
+test("T-002l importChat writes listened.json with only ids and dates, and logs counts (D-009, D-026, SC-8)", async () => {
   const w = importWorld(), logs = [];
   const r = await importChat({ exportPath: w.exportPath, dataDir: w.dataDir, repoRoot: w.repoRoot, now: new Date("2026-11-28T10:00:00Z"), log: (s) => logs.push(s) });
   assert.equal(r.matched, 7);
   assert.ok(r.unmatched >= 2);
+  assert.equal(r.system, 0, "the iOS fixture has no system messages (amended by D-026, AD-004)");
   const l = JSON.parse(readFileSync(join(w.dataDir, "listened.json"), "utf8"));
   assert.equal(l.importedAt, "2026-11-28T10:00:00.000Z");
   assert.ok(l.entries.every((e) => Object.keys(e).sort().join() === "date,releaseId"));
   assert.ok(!readFileSync(join(w.dataDir, "listened.json"), "utf8").includes("Sam"));
   assert.ok(logs.some((s) => /matched/i.test(s)));
   for (const s of logs) {
-    assert.match(s, /^(matched \d+, unmatched \d+, ambiguous \d+, added \d+|covers \d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2})$/, "log carries only the two summary lines (R-028)");
+    assert.match(s, /^(matched \d+, unmatched \d+, ambiguous \d+, system \d+, added \d+|covers \d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2})$/, "log carries only the two summary lines (R-028)");
     assert.ok(!/Sam|Jo\b|Something I do not own/.test(s), "no sender or message text in the log");
   }
   assert.ok(Array.isArray(r.reviewLines));
