@@ -78,6 +78,16 @@ While halted at a gate, you may continue any step that does not depend on that g
   - Test Challenge Rule (protocol 2E.4, verbatim):
     **Test Challenge Rule:** If a frozen test or statement is found invalid during planning, discard the freeze and return to Phase 1 (re-research the claim behind it), then redo Phases 2–4. If found invalid during implementation, the implementer halts and writes `TEST_CHALLENGE.md` (item ID, evidence, proposed fix). The planning agent then runs an **amendment**: it re-runs only the challenged item and everything that depends on it (found through `plan/TRACEABILITY.md`), starting from the earliest phase the challenge affects (usually re-researching the claim in Phase 1), then re-freezes, re-runs the Phase 3.6 cold read and a Phase 4 pre-mortem round on the changed steps, and records the amendment as a decision `D-###`. The protocol is re-run from Phase 0 only if the challenge invalidates the Goal, Profiles, or Success Criteria.
 
+## Fixes after `main` exists
+
+Every code change after S-INTEGRATE reaches `main` by pull request. The owner merges; the implementer never merges.
+1. `git fetch origin main && git worktree add ../dl-fix-<n> -B fix-<n> origin/main`.
+2. Make the change there, limited to deliverable paths (`src/`, `site/`, `.github/`, `README.md`, `package.json`, and `tests/` only through an amendment). Run the full suite (TAP) and the freeze check; both must pass.
+3. Commit, push `fix-<n>` and run `gh pr create --base main --head fix-<n>`. If that is refused, give the owner the compare URL.
+4. After the merge, run `git worktree remove ../dl-fix-<n>`, and record the fix commit in `EXECUTION_LOG.md` on the implementation branch.
+
+Records (`GATE-*.md`, `EXECUTION_LOG.md`, `DEVIATIONS.md`, `lessons/`, `knowledge/`) are never part of such a pull request (D-011).
+
 ## Execution log
 
 `EXECUTION_LOG.md` gets one line per step attempt: UTC time, step ID, attempt number, outcome (`pass`, `fail` or `blocked`), commit hash and a short note.
@@ -86,7 +96,7 @@ While halted at a gate, you may continue any step that does not depend on that g
 
 - **During the run.** Lessons accumulate in `lessons/` and knowledge items in `knowledge/` on your working branch. Use the templates in `plan/TEMPLATES.md`.
 - **Schema check.** Run `python3 scripts/check_knowledge_schema.py` from the repository root. It must exit 0.
-- **At the end.** Lessons go to the lesson store (`qualitycoding/Lessons`) and knowledge items to the knowledge store (`qualitycoding/knowledge`), only after G-003.
+- **At the end.** Lessons go to the lesson store (`qualitycoding/Lessons`) and knowledge items to the knowledge store (`qualitycoding/knowledge`), only after G-003. A `push-to: <lesson-target>` response that names no knowledge target sends knowledge items to the proposed knowledge store.
 
 ## Rules restated verbatim from the planning protocol (core v4.0)
 
@@ -147,7 +157,7 @@ Rule 15 is not restated: this plan uses no reference material (nothing is compar
 
 Section numbers in the plan files (for example 0.3.6, R7, 4.7) refer to the planning protocol core v4.0 and its modules. They record where a decision came from. Everything the implementer must apply is restated in this file; a citation not restated here is provenance only. "Timeless-skill-writing" in the code-review text means: name versions and dates, not words like "latest".
 
-### CI platform matrix (software-ci 3.9, items 1 to 3, verbatim)
+### CI platform matrix (software-ci 3.9, items 1 to 3 and 8, verbatim)
 
 The plan specifies the CI runner matrix as a plan artifact (recorded in `plan/ENVIRONMENT.md`, produced by a named step, and mapped in `plan/TRACEABILITY.md`), derived from the supported platforms recorded at intake (0.3.2).
 
@@ -156,6 +166,8 @@ The plan specifies the CI runner matrix as a plan artifact (recorded in `plan/EN
 3. **Default extras.** Unless intake rules them out with a `D-###`, add:
    * an ARM64 Linux job (`ubuntu-24.04-arm`) whenever the artifact runs or ships on ARM — native speed, unlike QEMU emulation; its cost on the account is a knowledge item (Rule 0.9);
    * one libc-variant job using a container on an Ubuntu runner (e.g. `container: alpine:3.x`) for native code or C extensions;
+   * one job pinned to the oldest supported toolchain and dependency versions, so the lower bound of the supported range is actually tested.
+8. **Honesty applies in CI.** Workflow steps obey Rule 14: no failure-swallowing idioms, artifact post-conditions asserted after every producing step, budgets failing the build, and every performance target named per runner class (OS, CPU architecture, core count).
 
 ### Durable surface for this plan
 

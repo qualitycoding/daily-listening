@@ -78,9 +78,9 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
 - **Allowed responses:** `deploy`, `checklist-passed`, `checklist-failed: <item numbers and notes>`, `stop`.
 - **Branches:**
   - `deploy` (questions 1 and 2) → dispatch `daily.yml` and run the smoke test, then ask question 3 as round 2.
-  - `checklist-passed` → S-RETRO.
+  - `checklist-passed` → S-013 passes. S-RETRO follows once S-012 is also passed or closed (see S-RETRO Depends on).
   - `checklist-failed` → fix through new steps under the default rule, redeploy, round 3 onwards.
-  - `stop` → set `DEPLOY_ENABLED` to `false` (owner), then S-RETRO.
+  - `stop` → the owner sets `DEPLOY_ENABLED` to `false`; S-013 is closed; S-RETRO follows once S-012 is passed or closed.
 - **Note:** `deploy` signs off the deployment only. `checklist-passed` is a separate sign-off.
 
 ## G-003: lessons and knowledge push
@@ -91,7 +91,7 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
   - the source register on its own line, with its source count and the number of rows whose licence is `unknown` or `none stated`.
 - **Questions:** push to the proposed stores?
 - **Proposed targets:** `qualitycoding/Lessons` for `lessons/` and `qualitycoding/knowledge` for `knowledge/`.
-- **Allowed responses:** `push-to-proposed`, `push-to: <lesson-target> [knowledge-target]`, `do-not-push`.
+- **Allowed responses:** `push-to-proposed`, `push-to: <lesson-target> [knowledge-target]` (without a knowledge target, knowledge items go to the proposed knowledge store), `do-not-push`.
 - **Branches:** as in `HANDOFF.md` § S-KNOW.
 
 `G-001` is not applicable (no `math` or `computational` profile).

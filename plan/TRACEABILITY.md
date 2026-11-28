@@ -8,9 +8,9 @@
 | SC-2 reveal at 07:30 London, label before | T-004b, T-004d, T-004e, T-009a | S-001, S-005, S-007, S-013 (owner checklist) |
 | SC-3 no album from the 730-day history | T-001d, T-001f, T-001i, T-002b to T-002i, T-002l | S-002, S-004, S-012 |
 | SC-4 no repeats until exhausted, then least recent | T-001e, T-001g, T-001j, T-001o, T-007j | S-002, S-006 |
-| SC-5 refresh through up to 10 alternatives, remembered | T-001e, T-001k, T-003a to T-003e, T-004g, T-009a | S-005, S-007, S-013 |
-| SC-6 always a picture, with fallbacks | T-004i, T-006a to T-006f, T-007f, T-009b | S-003, S-005, S-007, S-013 |
-| SC-7 7-day lookahead and reuse | T-001h, T-001i, T-001j, T-001o, T-004h, T-007b, T-007c, T-007j | S-002, S-006 |
+| SC-5 refresh through up to 10 alternatives, remembered | T-001e, T-001k, T-003a to T-003e, T-004g, T-009a | S-002, S-005, S-007, S-013 |
+| SC-6 always a picture, with fallbacks | T-004i, T-006a to T-006f, T-007f, T-009b | S-003, S-005, S-006, S-007, S-013 |
+| SC-7 7-day lookahead and reuse | T-001h, T-001i, T-001j, T-001o, T-004h, T-007b, T-007c, T-007j | S-002, S-005, S-006 |
 | SC-8 no token or raw chat anywhere | T-002j, T-002l, T-002n, T-005f, T-007i, T-008e, T-008h, T-008j, T-008k | S-003, S-004, S-006, S-008, S-REVIEW |
 
 ## Tests → requirement (every test maps to at least one requirement or decision)

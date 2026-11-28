@@ -10,7 +10,7 @@ Every pin below was checked to exist at planning time (1.3.6). Evidence is in `r
 | npm | ships with Node 22.23.5 (10.9.9) | `npm --version` in the sandbox |
 | Test runner | built-in `node:test`, `node:assert/strict`; run as `node --test --test-reporter=tap "tests/*.test.mjs"` locally (CI runs `node --test "tests/*.test.mjs"`, where the exit status gates) | `research/spikes/red-run.out` |
 | Third-party npm packages | none (D-001). There is no lockfile because there are no dependencies; `package.json` is the manifest | T-008i |
-| Python | 3.13 on the planner's side only, for `scripts/check_knowledge_schema.py` and the planning tools; `ubuntu-24.04` runners ship Python 3 | sandbox `python3 --version` → 3.13.18 |
+| Python | any Python 3.9 or later on the implementer's side, for `scripts/check_knowledge_schema.py` (S-000, S-RETRO) and the stores' `scripts/build_index.py` (S-KNOW); `ubuntu-24.04` runners ship Python 3. The planner used 3.13.18. S-000 prints `python3 --version` and halts with `BLOCKED.md` if it is missing or older than 3.9 | sandbox `python3 --version` → 3.13.18 |
 | `sha256sum` | GNU coreutils on `ubuntu-24.04` and in the sandbox | `research/spikes/freeze-check.out` |
 | `git`, `gh` | as installed in the implementer's environment; S-000 action 2 prints `git --version` and `gh --version` | — |
 

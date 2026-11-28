@@ -44,7 +44,7 @@ For the dates `D = startDate .. startDate + days − 1`:
    - **Relaxed:** when the eligible set is empty, use the whole collection, sorted by the latest `listened` date ascending (no entry counts as earliest), with ties broken by `rank(D)`. Pick and shortlist are taken as above, and `relaxed` is true.
    - Then set `lastPicked[pick] = D`.
 
-   Other days' picks are not removed from the eligible set: they come last through `lastPicked`. So a collection of at least 7 albums never repeats inside the lookahead, and a smaller one repeats the least recently picked album (T-001k).
+   Other days' picks are not removed from the eligible set: they come last through `lastPicked`. So a collection of at least 7 albums never repeats inside the lookahead, and a smaller one repeats the least recently picked album; T-001k checks that small collections still get full, duplicate-free shortlists, and T-001g checks the least-recent order of repeats.
 3. **picksToRecord.** Entries for dates before `startDate` are never changed:
    - For each such date that has a day in `previous` but no `picks` entry for that date, record `{date, releaseId: previous pick}`. These are the days a missed run never recorded.
    - For `startDate` itself, record `{date: startDate, releaseId: day-0 pick}` unless `picks` already has exactly that pair.

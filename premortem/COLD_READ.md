@@ -74,3 +74,20 @@ Two new fresh-context agents ran.
   - contract lines for small collections;
   - release ids allowed in contract output;
   - D-011 says later records stay on the implementation branch.
+
+## Pass 5 (last permitted at `standard` rigour)
+
+- **Items found:** 6 from the dry run and 7 from the mechanical check.
+- **Fixes:**
+  - traceability step lists;
+  - the T-001k citation;
+  - S-RETRO closure semantics and the gate branches;
+  - the full text of software-ci 3.9 items 1 to 3 and 8;
+  - Python on the implementer's side;
+  - rule precedence at S-INTEGRATE;
+  - S-013 failure rules;
+  - § Fixes after `main` exists;
+  - S-010 red-run rules;
+  - zip exports and deletion on every G-004 outcome;
+  - G-003 with a single target.
+- **Outcome:** the bound was reached without a zero-item pass, so the residual is recorded as R-008 (High) and carried into Phase 4.

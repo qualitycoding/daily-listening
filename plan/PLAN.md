@@ -31,7 +31,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - the TAP test run prints `# tests 82` and `# pass 4`, and the passing tests are T-008h, T-008i, T-008j and T-008k (D-017);
      - `sha256sum -c` prints `OK` for every line;
      - the schema check prints `all entries valid`.
-     Also run `git --version` and `gh --version`.
+     Also run `git --version`, `gh --version` and `python3 --version` (3.9 or later).
   3. Try to read the stores: `git ls-remote https://github.com/qualitycoding/Lessons.git` and the same for `knowledge`. If readable, apply `research/PRIOR_KNOWLEDGE.md` § What the implementer must do, which writes `research/PRIOR_KNOWLEDGE-impl.md`.
   4. Create `EXECUTION_LOG.md` with the header `| UTC time | step | attempt | outcome | commit | note |`, and `DEVIATIONS.md` with the header `| UTC time | step | substitution | reason |`.
   5. Commit and push, then verify the push:
@@ -361,7 +361,8 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Checkpoint: `S-INTEGRATE pass`
 - On failure:
   - A red CI run means halt with `BLOCKED.md`.
-  - A red Daily run at a step other than Choose albums: follow the decision rule "A Daily run on `main` … is red at a step other than Choose albums".
+  - Precedence: when Choose albums is red, its exit-code rule below decides. A later Build site failure caused only by the missing `site/data/today.json` is a consequence of that failure and is not ruled separately.
+  - A red Daily run at a step other than Choose albums (Choose albums green or skipped): follow the decision rule "A Daily run on `main` … is red at a step other than Choose albums".
   - A red Daily run at Choose albums: read its exit code. Exit 2 means the variable or secret is empty: G-005 round 2, then dispatch `daily.yml` with `regenerate=true`. Exit 1 follows the decision rule "The first Daily run on `main` exits 1". Exit 3 means halt with `BLOCKED.md`.
   - Never force-push `main`.
 - Gate: G-INT
@@ -386,7 +387,10 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Evidence produced: live confirmation of C-003, C-004 and C-020 (and of C-016 if MBIDs are found)
 - Done when: the run is green and its log has every item in action 2
 - Checkpoint: `S-010 pass`
-- On failure: if the run is red, apply the `plan/DECISIONS.md` § Decision rules (the Discogs-shape and MusicBrainz rows). A 401 in the log means G-005 round 2, then repeat this step
+- On failure: if the run is red, apply the `plan/DECISIONS.md` § Decision rules (the Discogs-shape and MusicBrainz rows). Otherwise read the `Discogs request failed` line:
+  - HTTP 401, 403 or 404 means the token or username is wrong: G-005 round 2, then repeat this step.
+  - HTTP 429, 5xx or `network`: repeat after 60 minutes, up to 3 times, then halt with `BLOCKED.md`.
+  - `albums: 0`: halt with `BLOCKED.md` (an empty collection cannot be scheduled).
 - Gate: none
 - Relevant decisions/claims: C-003, C-004, C-005, C-016, C-020
 - Lessons applied: none
@@ -420,7 +424,10 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Inputs: the owner's export (attached to the session, copied to `private/chat.txt`); `data/collection.json` on `main`
 - Actions:
   1. Ask the owner in chat for the "Daily Listening" export (WhatsApp → chat → Export chat → Without media).
-  2. Work in a separate worktree so that the implementation branch keeps receiving gate records: `git fetch origin main && git worktree add ../dl-history -B history-import origin/main`, then `cd ../dl-history`, copy the attachment to `private/chat.txt` there, and run `npm run import-chat -- private/chat.txt`. Gate records and `EXECUTION_LOG.md` rows are committed in the main checkout on `impl-gen-20261128T001500Z-daily-listening`, never in the worktree.
+  2. Work in a separate worktree so that the implementation branch keeps receiving gate records: `git fetch origin main && git worktree add ../dl-history -B history-import origin/main`, then `cd ../dl-history && mkdir -p private`.
+     - A `.txt` attachment is copied to `private/chat.txt`.
+     - A `.zip` attachment is copied to `private/export.zip` and unpacked with `unzip -o private/export.zip -d private/`. The chat is the one `.txt` file it contains (`_chat.txt` on iOS); rename it to `private/chat.txt`. More than one `.txt` file means asking the owner which one.
+     Then run `npm run import-chat -- private/chat.txt`. Gate records and `EXECUTION_LOG.md` rows are committed in the main checkout on `impl-gen-20261128T001500Z-daily-listening`, never in the worktree.
   3. Halt at G-004 with the summary lines. Show the unmatched and ambiguous messages in chat only.
   4. On `accept` or `accept-with-additions`, in `../dl-history`:
      - re-run with `--add <id:date>` for each pair given;
@@ -429,7 +436,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - `git push -u origin history-import`;
      - `gh pr create --base main --head history-import --title "Import listening history" --body "Imported from the Daily Listening export; release ids and dates only."`
      If `gh pr create` is refused, give the owner the compare URL `https://github.com/qualitycoding/daily-listening/compare/main...history-import`. The owner merges.
-  5. After the merge, delete `../dl-history/private/chat.txt`, then `git worktree remove --force ../dl-history` from the main checkout. If deletion is impossible, tell the owner the path.
+  5. Delete `../dl-history/private/` (the export and the archive), then run `git worktree remove --force ../dl-history` from the main checkout. Do this after the merge for `accept` and `accept-with-additions`, immediately for `skip-history`, and before using the new file for `re-export`. If deletion is impossible, tell the owner the path.
 - Outputs: `data/listened.json` on `main` (via pull request)
 - Evidence produced: SC-3 enforced on real data
 - Done when:
@@ -457,7 +464,11 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Evidence produced: SC-2, SC-5 and SC-6 seen by the owner
 - Done when: the deploy and smoke steps are green, the rehearsal is green, and the owner answered `checklist-passed`
 - Checkpoint: `S-013 pass`
-- On failure: `checklist-failed` means fix under the default rule and repeat actions 2 to 4 as the next round
+- On failure:
+  - **Deploy job skipped after `deploy`:** ask in the next G-002 round whether `DEPLOY_ENABLED` is exactly `true` and the Pages source is "GitHub Actions".
+  - **Deploy or Smoke test step red:** `gh run rerun <id> --failed` once (or the owner re-runs it); red again means halt with `BLOCKED.md`.
+  - **Rollback rehearsal red:** halt with `BLOCKED.md`.
+  - **`checklist-failed`:** fix per `HANDOFF.md` § Fixes after `main` exists, wait for the owner's merge, then repeat actions 2 to 4 as the next round.
 - Gate: G-002
 - Relevant decisions/claims: D-008, D-010, D-018, D-020
 - Lessons applied: none
@@ -466,7 +477,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 ### S-RETRO Retrospective
 - Tier: T2 (fresh context)
 - Profile: software
-- Depends on: S-000, S-001, S-002, S-003, S-004, S-005, S-006, S-007, S-008, S-REVIEW, S-ADVERSARIAL, S-009, S-INTEGRATE, S-010, S-011, S-012, S-013. A step counts as done when it passed, or when a gate response of `stop` or `skip-history` ended it; `EXECUTION_LOG.md` records which
+- Depends on: S-000, S-001, S-002, S-003, S-004, S-005, S-006, S-007, S-008, S-REVIEW, S-ADVERSARIAL, S-009, S-INTEGRATE, S-010, S-011, S-012, S-013. Each counts as done when it passed, or when it is closed by a gate response: `stop` at any gate closes the step that opened the gate and every step that depends on it, transitively; `skip-history` closes S-012. Closed steps get an `EXECUTION_LOG.md` row with outcome `blocked` and the note `closed by <gate> <response>`. S-RETRO starts only when every step listed is passed or closed; in particular after G-002 `checklist-passed` it still waits for S-012 to pass or be closed
 - Inputs: as in `HANDOFF.md` § S-RETRO
 - Actions: carry out `HANDOFF.md` § S-RETRO exactly.
 - Outputs: `RETROSPECTIVE.md`, new lessons and knowledge items, the source register amended
