@@ -37,7 +37,7 @@
   node --test "tests/*.test.mjs"                       # must pass
   git commit -m "Re-import listening history"
   git push -u origin HEAD
-  gh pr create --base main --title "Re-import listening history" --body "Release ids and dates only; matched N, unmatched N."
+  gh pr create --base main --title "Re-import listening history" --body "Release ids and dates only; matched <n>, unmatched <n>."   # put the real counts in
   ```
 
   Never paste importer output or messages into a pull request, commit message or issue. Once the pull request is merged, delete `private/` (R-028).

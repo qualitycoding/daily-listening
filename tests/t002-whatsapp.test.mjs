@@ -179,3 +179,11 @@ test("T-002n importChat refuses an export inside the working tree unless it is u
   const r = await importChat({ exportPath: ok, dataDir: w.dataDir, repoRoot: w.repoRoot, now: new Date("2026-11-28T10:00:00Z"), log: () => {} });
   assert.equal(r.matched, 7);
 });
+
+test("T-002p senders lose invisible format characters and a leading '~ ' (non-contacts), so containment checks can match them (R-050)", () => {
+  const raw = fx("chat-decorated.txt");
+  assert.ok(raw.includes("\u202a") && raw.includes("\u2068") && raw.includes("~\u202f"), "fixture sanity");
+  const m = parseExport(raw);
+  assert.deepEqual(m.map((x) => x.sender), ["Sam Smith", "+44 7700 900123", "Jo"]);
+  for (const x of m) assert.ok(!/[\p{Cf}]/u.test(x.sender + x.text), "no format characters left");
+});

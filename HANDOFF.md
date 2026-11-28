@@ -32,7 +32,7 @@ Follow `plan/ENVIRONMENT.md` § Setup commands (step S-000).
 
 ## The frozen suite and the freeze manifest
 
-- Run the suite: `node --test --test-reporter=tap "tests/*.test.mjs"`. It has 86 tests.
+- Run the suite: `node --test --test-reporter=tap "tests/*.test.mjs"`. It has 87 tests.
 - Verify the freeze: `sha256sum -c tests/FROZEN_MANIFEST.sha256`. Every line must print `OK`.
 
 Before implementation the suite is red, except for the five guard tests named in D-017.
@@ -90,10 +90,13 @@ Records (`GATE-*.md`, `EXECUTION_LOG.md`, `DEVIATIONS.md`, `lessons/`, `knowledg
 
 ## Gate-record screening (D-023)
 
-Gate records are committed to a public repository. Before committing one:
-- its Evidence holds no chat message text;
-- in its Response and Verbatim fields, every run of 30 or more letters and digits is replaced by `[redacted]`;
+Gate records and logs are committed to a public repository. Before committing a gate record, `BLOCKED.md`, `DEVIATIONS.md` or `EXECUTION_LOG.md`:
+- it holds no chat message text;
+- in every section, every run of 30 or more letters and digits that is not a git commit hash or an action pin is replaced by `[redacted]`;
+- variable and secret listings are names only;
 - during S-012, `node scripts/check-no-chat.mjs` must pass (see S-012).
+
+A gate answer counts only when it comes from the owner: in chat, or on GitHub from the account `qualitycoding` as the API shows. This narrows the protocol's gate-record text below, which also allows file edits and pull-request comments. `Given by` records the channel and the login.
 
 ## Execution log
 

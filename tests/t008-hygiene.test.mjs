@@ -8,6 +8,8 @@ import { execFileSync } from "node:child_process";
 const root = new URL("../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
 const has = (p) => existsSync(new URL(p, root));
+// Files the daily job writes. Only these are exempt from the text guards; T-008k restricts what else may live in data/ and site/data/ (R-041, R-049).
+const BOT = new Set(["data/collection.json", "data/mbids.json", "data/picks.json", "site/data/today.json"]);
 const WF = [".github/workflows/daily.yml", ".github/workflows/ci.yml", ".github/workflows/contract.yml"];
 const PINS = {
   "actions/checkout": ["3d3c42e5aac5ba805825da76410c181273ba90b1", "v7.0.1"],
@@ -73,8 +75,8 @@ test("T-008g ci.yml runs the suite and the freeze check on pull requests and pus
 
 test("T-008h no raw chat export is tracked: no file outside tests/fixtures and research/spikes (synthetic samples) has 3 or more WhatsApp header lines (SC-8)", () => {
   const RE = /^\u200e?\[?\d{1,2}\/\d{1,2}\/\d{2,4},?\s\d{1,2}:\d{2}/;
-  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("tests/fixtures/") && !f.startsWith("research/spikes/") && !f.startsWith("data/") && !f.startsWith("site/data/"));
-  // data/ and site/data/ are bot-written and schema-checked (T-008k); see R-041.
+  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("tests/fixtures/") && !f.startsWith("research/spikes/") && !BOT.has(f));
+  // Bot-written files are exempt by name (R-041, R-049).
   for (const f of files) {
     const buf = readFileSync(new URL(f, root));
     if (buf.includes(0)) continue;
@@ -94,8 +96,8 @@ test("T-008i .gitignore keeps exports and build output out; no dependencies in p
 
 test("T-008j tracked files contain no credential patterns (SC-8)", () => {
   const SECRET = /github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|Discogs token=[A-Za-z0-9]{20,}/;
-  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("data/") && !f.startsWith("site/data/"));
-  // Bot-written data can hold signed image URLs that look like tokens (R-041); T-008k checks its shape.
+  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter((f) => f && !BOT.has(f));
+  // Bot-written files can hold signed image URLs that look like tokens; they are exempt by name (R-041, R-049).
   for (const f of files) {
     const buf = readFileSync(new URL(f, root));
     if (buf.includes(0)) continue;
@@ -103,7 +105,10 @@ test("T-008j tracked files contain no credential patterns (SC-8)", () => {
   }
 });
 
-test("T-008k committed history files hold only the allowed fields (SC-8, D-009)", () => {
+test("T-008k committed history files hold only the allowed fields, and data/ and site/data/ hold only the known files (SC-8, D-009, R-049)", () => {
+  const ALLOWED = new Set([...BOT, "data/listened.json", "data/.gitkeep", "site/data/.gitkeep"]);
+  const tracked = execFileSync("git", ["ls-files", "data", "site/data"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
+  for (const f of tracked) assert.ok(ALLOWED.has(f), `${f} is not an allowed file in data/ or site/data/`);
   if (has("data/listened.json")) {
     const l = JSON.parse(read("data/listened.json"));
     assert.deepEqual(Object.keys(l).sort(), ["entries", "importedAt"]);
@@ -118,8 +123,8 @@ test("T-008k committed history files hold only the allowed fields (SC-8, D-009)"
 test("T-008l no tracked file holds importer-style chat lines or a bare token next to the word token (SC-8, R-009, R-011)", () => {
   const CHAT = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} [^:\n]{1,60}: \S/;
   const TOKEN = /token\W{0,20}[A-Za-z0-9]{30,}/i;
-  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("tests/") && !f.startsWith("research/spikes/") && !f.startsWith("data/") && !f.startsWith("site/data/"));
-  // data/ and site/data/ are bot-written and schema-checked (T-008k); scanning them could fail on album titles (R-030).
+  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("tests/") && !f.startsWith("research/spikes/") && !BOT.has(f));
+  // Bot-written files are exempt by name; scanning them could fail on album titles (R-030, R-049).
   for (const f of files) {
     const buf = readFileSync(new URL(f, root));
     if (buf.includes(0)) continue;

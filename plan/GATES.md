@@ -12,7 +12,7 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
 - **Trigger step:** S-INTEGRATE.
 - **Evidence bundle:**
   - the `impl-<run_id>` head commit;
-  - the local `node --test --test-reporter=tap "tests/*.test.mjs"` summary (expected `# tests 86`, `# fail 0`);
+  - the local `node --test --test-reporter=tap "tests/*.test.mjs"` summary (expected `# tests 87`, `# fail 0`);
   - the `sha256sum -c tests/FROZEN_MANIFEST.sha256` output;
   - `reviews/CODE_REVIEW.md` and `reviews/ADVERSARIAL_REVIEW.md`, with every Critical and High finding closed;
   - a diff summary (`git diff --stat` against the generation branch).
@@ -30,7 +30,7 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
 
 ## G-005: credentials
 
-Answer in chat only. Do not edit the gate file or comment on GitHub, because those are public at once, and never paste the token anywhere (R-029).
+Answer in chat only. Do not edit the gate file or comment on GitHub, because those are public at once, and never paste the token anywhere (R-029). Create `DISCOGS_TOKEN` as a **secret**, not a variable; if a variable of that name exists, delete it (R-051).
 
 - **Trigger step:** S-009 (before S-INTEGRATE, because the first push of `main` runs the daily job).
 - **Evidence bundle:** the exact settings to create (names only, never values): Actions secret `DISCOGS_TOKEN` (a Discogs personal access token from https://www.discogs.com/settings/developers) and Actions variable `DISCOGS_USERNAME`.
@@ -101,7 +101,7 @@ Rounds are numbered in the order they open, and each gate record states its purp
 - **Questions:** may the implementation branch's history be rewritten to remove those commits' content? A rewrite alone leaves the old commits reachable by their IDs and in cached views. To purge them you contact GitHub Support ("remove sensitive data"); existing clones or forks cannot be recalled.
 - **Allowed responses:** `rewrite`, `leave`.
 - **Branches:**
-  - `rewrite` → `git reset --soft <parent of the first affected commit>`, remove the text, re-commit, then `git push --force-with-lease origin impl-gen-20261128T001500Z-daily-listening`. This is the only force-push the plan allows, and never to `main`. Record the old and new head commits in `EXECUTION_LOG.md`.
+  - `rewrite` → create a branch at the parent of the first affected commit; `git cherry-pick` each later commit in order, removing the text from the affected ones; record the old-to-new hash mapping in `EXECUTION_LOG.md`; then `git push --force-with-lease origin <rebuilt>:impl-gen-20261128T001500Z-daily-listening` (R-054). This is the only force-push the plan allows, and never to `main`. Record the old and new head commits in `EXECUTION_LOG.md`.
   - `leave` → record it in `DEVIATIONS.md` and continue.
 
 ## G-003: lessons and knowledge push

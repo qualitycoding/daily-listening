@@ -9,6 +9,7 @@ tests/t008-hygiene.test.mjs: OK
 tests/t009-site.test.mjs: OK
 tests/fixtures/chat-android.txt: OK
 tests/fixtures/chat-conflict.txt: OK
+tests/fixtures/chat-decorated.txt: OK
 tests/fixtures/chat-ios.txt: OK
 tests/fixtures/chat-us.txt: OK
 exit 0

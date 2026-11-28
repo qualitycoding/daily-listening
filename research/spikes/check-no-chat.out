@@ -1,6 +1,6 @@
-no chat content staged (2 senders, 11 texts checked)
+no chat content staged (4 senders, 13 texts checked)
 exit 0 (plain data: expect 0)
-no chat content staged (2 senders, 11 texts checked)
+no chat content staged (4 senders, 13 texts checked)
 exit 0 (name containing sender Jo, under 3 chars: expect 0)
 chat content staged: LOG2.md:1
 exit 1 (chat name from a created-group system line: accepted false positive, expect 1)
@@ -10,3 +10,7 @@ chat content staged: H.md:1
 exit 1 (message on a line starting ++: expect 1)
 binary file staged, cannot be checked: U.bin
 exit 1 (binary file: expect 1)
+chat content staged: N.md:1
+exit 1 (non-contact sender written as ~ Name in the export: expect 1)
+chat content staged: P.md:1
+exit 1 (phone-number sender, other formatting: expect 1)

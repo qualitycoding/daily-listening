@@ -9,15 +9,20 @@ import { execFileSync } from "node:child_process";
 
 const [exportPath, repoDir = "."] = process.argv.slice(2);
 if (!exportPath) { console.error("usage: check-no-chat.mjs <export.txt> [<repo-dir>]"); process.exit(2); }
-const HEADER = /^‎?\[?\d{1,2}\/\d{1,2}\/\d{2,4},?\s\d{1,2}:\d{2}(?::\d{2})?(?:\s?[ap]\.?m\.?)?\]?\s(?:-\s)?([^:]+?):\s(.*)$/i;
-const norm = (s) => s.replace(/[  ]/g, " ").replace(/[‎‏]/g, "").trim();
+const HEADER = /^\u200e?\[?\d{1,2}\/\d{1,2}\/\d{2,4},?\s\d{1,2}:\d{2}(?::\d{2})?(?:\s?[ap]\.?m\.?)?\]?\s(?:-\s)?([^:]+?):\s(.*)$/i;
+const norm = (s) => s.replace(/[\u202f\u00a0]/g, " ").replace(/\p{Cf}/gu, "").trim();
+// Senders as WhatsApp writes them: "~ Name" for non-contacts, phone numbers in bidi wrappers (R-050).
+const cleanSender = (s) => norm(s).replace(/^~\s*/, "").trim();
+const phones = new Set();
 const senders = new Set();
 const texts = new Set();
 for (const raw of readFileSync(exportPath, "utf8").split(/\r?\n/)) {
   const line = norm(raw);
   const m = HEADER.exec(line);
   if (m) {
-    const sender = m[1].trim(), text = m[2].trim();
+    const sender = cleanSender(m[1]), text = m[2].trim();
+    const digits = sender.replace(/\D/g, "");
+    if (/^[+\d\s()-]+$/.test(sender) && digits.length >= 9) phones.add(digits.slice(-9)); // last 9 digits: matches national and international forms
     if (/end-to-end encrypted/i.test(text)) continue;
     if (sender.length >= 3) senders.add(sender);
     if (text.length >= 12) texts.add(text);
@@ -44,7 +49,8 @@ for (const l of diff.split("\n")) {
   if (h) { lineNo = Number(h[1]); continue; }
   if (!l.startsWith("+")) continue;
   const added = norm(l.slice(1));
-  if (senderRes.some((re) => re.test(added)) || [...texts].some((t) => added.includes(t))) hits.push(`${file}:${lineNo}`);
+  const addedDigits = added.replace(/\D/g, "");
+  if (senderRes.some((re) => re.test(added)) || [...texts].some((t) => added.includes(t)) || [...phones].some((d) => addedDigits.includes(d))) hits.push(`${file}:${lineNo}`);
   lineNo++;
 }
 if (hits.length) {
