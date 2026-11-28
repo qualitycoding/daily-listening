@@ -5,7 +5,7 @@ status: current
 supersedes: []
 tags: [subject:github-actions-schedule, tech:github-actions, phase:research]
 applies_to_version: version-independent
-source: { url: "https://hackernoon.com/your-github-actions-cron-job-can-disappear-without-failing", doi: "", title: "Summary of GitHub schedule-event documentation", locator: "body", accessed: "2026-11-28", tier: 3 }
+source: { url: "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows", doi: "", title: "GitHub Docs: Events that trigger workflows, schedule (located by R5; body not read in session)", locator: "schedule", accessed: "2026-11-28", tier: 1 }
 confidence: single-source
 derived_from: [C-008]
 discovered_by: planner

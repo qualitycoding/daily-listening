@@ -279,6 +279,24 @@
     "load_bearing": true,
     "sources": [
       {
+        "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows",
+        "doi": "",
+        "title": "GitHub Docs: Events that trigger workflows, schedule (located by R5; body not read in session)",
+        "version": "",
+        "locator": "schedule",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows",
+        "doi": "",
+        "title": "GitHub Docs: Disable and enable workflows (located by R5; body not read)",
+        "version": "",
+        "locator": "60-day rule",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
         "url": "https://hackernoon.com/your-github-actions-cron-job-can-disappear-without-failing",
         "doi": "",
         "title": "Summary of GitHub schedule-event documentation",
@@ -553,18 +571,27 @@
   },
   {
     "id": "C-016",
-    "claim": "MusicBrainz /ws/2/url?resource=<url>&inc=release-rels&fmt=json returns the releases linked to an external URL such as a Discogs release page; the service allows about one request per second and requires a meaningful User-Agent.",
+    "claim": "MusicBrainz /ws/2/url?resource=<url>&inc=release-rels&fmt=json returns the releases linked to an external URL; the resource must match MusicBrainz's stored form exactly, which for Discogs is https://www.discogs.com/release/<id> (no slug, no trailing slash), otherwise 404; one URL may link several releases and many Discogs releases have none; about one request per second with a meaningful User-Agent.",
     "kind": "software",
     "load_bearing": true,
     "sources": [
       {
-        "url": "https://wiki.musicbrainz.org/User:Ianmcorvidae/WS2",
+        "url": "https://musicbrainz.org/doc/MusicBrainz_API",
         "doi": "",
-        "title": "MusicBrainz WS2 notes: url resource lookup",
+        "title": "MusicBrainz API: non-MBID lookups (url resource)",
         "version": "",
-        "locator": "URL endpoint",
+        "locator": "Lookups",
         "accessed": "2026-11-28",
-        "tier": 2
+        "tier": 1
+      },
+      {
+        "url": "https://community.metabrainz.org/t/query-release-musicbrainzid-via-a-discogsid-url/478327",
+        "doi": "",
+        "title": "MetaBrainz forum: MBID via Discogs URL",
+        "version": "",
+        "locator": "thread",
+        "accessed": "2026-11-28",
+        "tier": 4
       },
       {
         "url": "https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting",
@@ -680,6 +707,191 @@
     "tags": [
       "tech:nodejs",
       "subject:nodejs-runtime"
+    ]
+  },
+  {
+    "id": "C-020",
+    "claim": "Listing folder 0 of a private collection needs the owner's authentication; each item carries instance_id (one per owned copy), folder_id and rating, so one release id can appear more than once; cover_image may be empty or a spacer placeholder when a release has no art.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://www.discogs.com/developers",
+        "doi": "",
+        "title": "Discogs API documentation (cached copy), Collection",
+        "version": "",
+        "locator": "Collection Items By Folder",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://rdrr.io/github/Pascallio/discogsAPI/src/R/Collection.R",
+        "doi": "",
+        "title": "discogsAPI R source: private collection needs owner authentication",
+        "version": "",
+        "locator": "get_collection_folder details",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://python3-discogs-client.readthedocs.io/en/v2.4/fetching_data.html",
+        "doi": "",
+        "title": "python3-discogs-client: instances",
+        "version": "",
+        "locator": "Collection items",
+        "accessed": "2026-11-28",
+        "tier": 3
+      }
+    ],
+    "confidence": "corroborated",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-003",
+      "D-004",
+      "T-005"
+    ],
+    "tags": [
+      "tech:discogs-api",
+      "subject:discogs-api"
+    ]
+  },
+  {
+    "id": "C-021",
+    "claim": "UK 12-hour WhatsApp exports write the hour without a leading zero and lower-case am/pm, often preceded by U+202F or U+00A0; after normalising those to spaces, one header rule matches 12-hour and 24-hour iOS and Android headers.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "research/spikes/spike-whatsapp-regex-2.out",
+        "doi": "",
+        "title": "Planning spike output",
+        "version": "",
+        "locator": "all lines",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://docs.rs/crate/wc-parser/0.1.2/source/src/datetime.rs",
+        "doi": "",
+        "title": "wc-parser datetime normalisation",
+        "version": "0.1.2",
+        "locator": "normalize_time",
+        "accessed": "2026-11-28",
+        "tier": 1
+      }
+    ],
+    "confidence": "verified",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-009",
+      "T-002"
+    ],
+    "tags": [
+      "tech:whatsapp-export",
+      "subject:whatsapp-chat-export"
+    ]
+  },
+  {
+    "id": "C-022",
+    "claim": "GitHub does not define 'repository activity' for the 60-day schedule rule; whether commits pushed with GITHUB_TOKEN count is inferred only. Re-enabling through the REST 'enable a workflow' endpoint with actions: write is the approach keepalive tools moved to.",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://www.npmjs.com/package/keepalive-workflow",
+        "doi": "",
+        "title": "keepalive-workflow package",
+        "version": "",
+        "locator": "README",
+        "accessed": "2026-11-28",
+        "tier": 4
+      },
+      {
+        "url": "https://github.com/efrecon/gh-action-keepalive",
+        "doi": "",
+        "title": "gh-action-keepalive",
+        "version": "",
+        "locator": "README",
+        "accessed": "2026-11-28",
+        "tier": 4
+      }
+    ],
+    "confidence": "inferred",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-007",
+      "S-009"
+    ],
+    "tags": [
+      "tech:github-actions",
+      "subject:github-actions-schedule"
+    ]
+  },
+  {
+    "id": "C-023",
+    "claim": "The Discogs API terms may require visible attribution such as 'Data provided by Discogs' with a link; unverified in this session.",
+    "kind": "policy",
+    "load_bearing": false,
+    "sources": [
+      {
+        "url": "https://support.discogs.com/hc/en-us/articles/360009334593",
+        "doi": "",
+        "title": "Discogs API Terms of Use (body not read)",
+        "version": "2025-05-27",
+        "locator": "whole page",
+        "accessed": "2026-11-28",
+        "tier": 1
+      }
+    ],
+    "confidence": "inferred",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-008"
+    ],
+    "tags": [
+      "tech:discogs-api",
+      "subject:discogs-api"
+    ]
+  },
+  {
+    "id": "C-024",
+    "claim": "PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable sets a workflow's state to active and returns 204; workflow_id may be the file name; it needs Actions write permission (granted to GITHUB_TOKEN by the job's 'actions: write' permission, inferred).",
+    "kind": "software",
+    "load_bearing": true,
+    "sources": [
+      {
+        "url": "https://docs.github.com/en/enterprise-server@3.22/rest/actions/workflows",
+        "doi": "",
+        "title": "GitHub REST API: workflows (Enable a workflow)",
+        "version": "",
+        "locator": "Enable a workflow",
+        "accessed": "2026-11-28",
+        "tier": 1
+      },
+      {
+        "url": "https://aprovanlabs.github.io/registry/providers/github/actions/enable-workflow",
+        "doi": "",
+        "title": "Independent API registry entry",
+        "version": "",
+        "locator": "PUT enable",
+        "accessed": "2026-11-28",
+        "tier": 3
+      }
+    ],
+    "confidence": "corroborated",
+    "evidence_class": "n/a",
+    "contradicted_by": [],
+    "informs": [
+      "D-007",
+      "S-009"
+    ],
+    "tags": [
+      "tech:github-actions",
+      "subject:github-actions-schedule"
     ]
   }
 ]

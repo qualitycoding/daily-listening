@@ -1,0 +1,9 @@
+# Raw WhatsApp exports must never be committed (SC-8, D-009).
+*.txt
+!tests/fixtures/*.txt
+_chat*.txt
+WhatsApp Chat*
+*.zip
+private/
+_site/
+node_modules/
