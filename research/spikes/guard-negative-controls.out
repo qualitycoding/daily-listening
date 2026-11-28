@@ -1,0 +1,8 @@
+T-008h: fails as expected on a planted violation
+T-008i: fails as expected on a planted violation
+T-008j: fails as expected on a planted violation
+T-008k: fails as expected on a planted violation
+# pass 1 # fail 0  <- T-008h unplanted control
+# pass 1 # fail 0  <- T-008i unplanted control
+# pass 1 # fail 0  <- T-008j unplanted control
+# pass 1 # fail 0  <- T-008k unplanted control

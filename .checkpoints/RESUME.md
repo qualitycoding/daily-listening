@@ -1,8 +1,8 @@
 # Resume note
 
-**Where things stand:** Phase 1.3 is complete: five research rounds, saturation at round 5, R5 done, source register written (R7).
+**Where things stand:** Phases 1 to 3.5 are drafted: research done, tests frozen and red-verified, PLAN, GATES, HANDOFF, TRACEABILITY, OPERATIONS written.
 
-**Next action:** write plan/ENVIRONMENT.md (1.4), then Phase 2: plan/DECISIONS.md interfaces, the remaining frozen tests t002 to t009, red verification.
+**Next action:** run the 3.6 cold read with a fresh agent (pass 1), then fix every item.
 
 **Open questions:** whether Discogs cover images display without authentication (C-005, `research/claims.json`); whether GitHub's schedule documentation says exactly what C-008 records.
 

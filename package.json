@@ -4,7 +4,7 @@
   "type": "module",
   "engines": { "node": "22.23.5" },
   "scripts": {
-    "test": "node --test --test-reporter=spec tests/",
+    "test": "node --test --test-reporter=spec \"tests/*.test.mjs\"",
     "daily": "node src/node/daily-cli.js",
     "import-chat": "node src/node/import-chat-cli.js",
     "contract": "node src/node/contract-cli.js",

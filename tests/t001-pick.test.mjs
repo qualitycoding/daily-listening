@@ -9,12 +9,6 @@ import { addDays } from "../src/core/london.js";
 const album = (id) => ({ releaseId: id, title: `Album ${id}`, artists: [`Artist ${id}`], year: 1970 + (id % 50), coverImage: null });
 const albums = (n, from = 1) => Array.from({ length: n }, (_, i) => album(from + i));
 
-test("T-001a constants match the success criteria (SC-3, SC-5, SC-7)", () => {
-  assert.equal(HISTORY_WINDOW_DAYS, 730);
-  assert.equal(SHORTLIST_SIZE, 10);
-  assert.equal(LOOKAHEAD_DAYS, 7);
-});
-
 test("T-001b PRNG is deterministic and well-formed (SC-1)", () => {
   assert.equal(hashSeed("daily-listening:2026-12-01"), hashSeed("daily-listening:2026-12-01"));
   assert.notEqual(hashSeed("daily-listening:2026-12-01"), hashSeed("daily-listening:2026-12-02"));
@@ -52,9 +46,12 @@ test("T-001d history window covers date-730 to date inclusive (SC-3 boundary)", 
   assert.ok(!b.has(4), "future-dated history does not block");
 });
 
-test("T-001e same input gives the same schedule; schedule shape (SC-1, A-016)", () => {
+test("T-001e same input gives the same schedule; schedule shape; constants (SC-1, SC-3, SC-5, SC-7, A-016)", () => {
   const input = { albums: albums(50), picks: [], listened: [], startDate: "2026-12-01", previous: null };
   const a = buildSchedule(structuredClone(input));
+  assert.equal(HISTORY_WINDOW_DAYS, 730);
+  assert.equal(SHORTLIST_SIZE, 10);
+  assert.equal(LOOKAHEAD_DAYS, 7);
   const b = buildSchedule(structuredClone(input));
   assert.deepEqual(a, b);
   assert.equal(a.days.length, 7);
