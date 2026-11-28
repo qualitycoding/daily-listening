@@ -12,7 +12,7 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
 - **Trigger step:** S-INTEGRATE.
 - **Evidence bundle:**
   - the `impl-<run_id>` head commit;
-  - the local `node --test "tests/*.test.mjs"` summary (expected `# tests 82`, `# fail 0`);
+  - the local `node --test --test-reporter=tap "tests/*.test.mjs"` summary (expected `# tests 82`, `# fail 0`);
   - the `sha256sum -c tests/FROZEN_MANIFEST.sha256` output;
   - `reviews/CODE_REVIEW.md` and `reviews/ADVERSARIAL_REVIEW.md`, with every Critical and High finding closed;
   - a diff summary (`git diff --stat` against the generation branch).

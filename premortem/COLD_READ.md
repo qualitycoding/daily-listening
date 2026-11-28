@@ -59,3 +59,18 @@ Two new fresh-context agents ran.
   - the S-REVIEW diff base is `origin/gen-…`;
   - the G-003 count includes `none stated`;
   - the S-INTEGRATE done-when uses `merge-base --is-ancestor`.
+
+## Pass 4
+
+Two new fresh-context agents ran.
+- **Dry run.** The dry-run agent implemented every stub from the plan text alone, in dependency order. Every step's own test command passed, and the full suite reached 82 of 82. It reported 7 forced guesses or unruled forks.
+- **Mechanical check.** The mechanical agent reported 6 items: step test commands that named tests owned by later steps, a test command without the TAP reporter, and one step citation.
+- **Fixes:**
+  - name patterns on step test commands;
+  - the TAP reporter everywhere;
+  - the `Message.time` format and the date-order conflict message;
+  - the history import in a separate git worktree;
+  - rules for red Daily runs at other steps and for non-2xx HEAD;
+  - contract lines for small collections;
+  - release ids allowed in contract output;
+  - D-011 says later records stay on the implementation branch.

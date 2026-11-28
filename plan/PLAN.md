@@ -67,7 +67,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
   1. Implement `hashSeed`, `mulberry32` and `seededShuffle` as the last paragraph of `plan/DECISIONS.md` § Pick algorithm describes.
   2. Implement `londonParts` with `Intl.DateTimeFormat("en-GB", {timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts`, as in `research/spikes/spike-london-time.mjs`, returning numbers for the hour and minute.
   3. Implement `addDays` and `daysBetween` with `Date.UTC` midnight arithmetic. `revealDate(instant)` returns `londonParts(instant).date` when `hour*60+minute >= 450`, and `addDays(that date, -1)` otherwise.
-  4. Run `node --test --test-reporter=tap tests/t001-pick.test.mjs tests/t004-time-view.test.mjs`. T-001b, T-004b, T-004c and T-004d must pass.
+  4. Run `node --test --test-reporter=tap --test-name-pattern="^T-(001b|004[bcd]) " tests/t001-pick.test.mjs tests/t004-time-view.test.mjs`: it must print `# tests 4` and `# pass 4` (T-001b, T-004b, T-004c, T-004d; the other tests in these files belong to S-002 and S-005).
 - Outputs: `src/core/prng.js`, `src/core/london.js`
 - Evidence produced: T-001b, T-004b, T-004c, T-004d green
 - Done when: those four tests pass; neither file contains `not implemented`
@@ -108,11 +108,11 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - It reads `DISCOGS_USERNAME` and `DISCOGS_TOKEN`; if either is empty it prints `missing DISCOGS_USERNAME` (or `missing DISCOGS_TOKEN`) and exits 2.
      - It calls `discogsGetJson` for page 1 (`per_page=5`) and prints `item fields: <sorted keys of releases[0]>` and `basic_information fields: <sorted keys>`.
      - It runs `fetchCollection` and prints `albums: <count>`.
-     - For the first 3 albums, it prints `mbid <releaseId>: found|none` from `findMbid`, or `mbid <releaseId>: error <message>` if it throws.
-     - For the first album with a `coverImage`, it prints `cover HEAD status: <status>`, from `fetch(url, {method: "HEAD"})` with no authorisation header, or `cover HEAD status: error <message>` if the fetch throws.
+     - For the first `min(3, count)` albums, it prints `mbid <releaseId>: found|none` from `findMbid`, or `mbid <releaseId>: error <message>` if it throws.
+     - For the first album with a `coverImage`, it prints `cover HEAD status: <status>`, from `fetch(url, {method: "HEAD", redirect: "manual"})` with no authorisation header, or `cover HEAD status: error <message>` if the fetch throws. If no album has one, it prints `cover HEAD status: no cover images`.
      - The exit code depends only on the Discogs calls: 1 if any throws or the count is 0, and 0 otherwise.
-     - It never prints the token or any value from the item, only key names, counts and statuses.
-  4. `node --test --test-reporter=tap tests/t005-discogs.test.mjs tests/t006-images.test.mjs`: T-005 and T-006d to T-006f must pass.
+     - It never prints the token or any value from the item other than release ids: only key names, counts, release ids and statuses.
+  4. `node --test --test-reporter=tap tests/t005-discogs.test.mjs` must pass entirely, and `node --test --test-reporter=tap --test-name-pattern="^T-006[def] " tests/t006-images.test.mjs` must print `# pass 3` (T-006a to T-006c belong to S-005).
 - Outputs: `src/node/discogs.js`, `src/node/musicbrainz.js`, `src/node/contract-cli.js`
 - Evidence produced: T-005, T-006d, T-006e, T-006f green
 - Done when: those tests pass; `env -u DISCOGS_USERNAME -u DISCOGS_TOKEN node src/node/contract-cli.js` exits 2 and prints `missing DISCOGS_USERNAME`
@@ -163,7 +163,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - `label` is `stale` when stale; otherwise `today` when the day's date equals `londonParts(now).date`, and `yesterday` otherwise.
      - An index outside `0 .. shortlist.length` becomes 0.
      - Return `{date, label, stale, album: published.albums[choiceAt(day, index)], images: imageCandidates(album, published.mbids[releaseId] ?? null), index, canRefresh: nextIndex(day, index) !== null}`.
-  4. `node --test --test-reporter=tap tests/t003-refresh.test.mjs tests/t004-time-view.test.mjs` must pass entirely, and `node --test --test-reporter=tap --test-name-pattern="T-006[abc] " tests/t006-images.test.mjs` must pass (T-006d to T-006f belong to S-003).
+  4. `node --test --test-reporter=tap tests/t003-refresh.test.mjs tests/t004-time-view.test.mjs` must pass entirely, and `node --test --test-reporter=tap --test-name-pattern="^T-006[abc] " tests/t006-images.test.mjs` must pass (T-006d to T-006f belong to S-003).
 - Outputs: `src/core/refresh.js`, `src/core/images.js`, `src/core/view.js`
 - Evidence produced: T-003, T-004, T-006a to T-006c green
 - Done when: those tests pass
@@ -196,7 +196,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - Return the relative paths.
   4. Create `src/node/build-site-cli.js`: `buildSite({root: process.cwd(), outDir: path.join(process.cwd(), "_site")})`, then print the file list; exit 1 on error.
   5. Create `data/.gitkeep` and `site/data/.gitkeep`.
-  6. `node --test --test-reporter=tap tests/t007-daily.test.mjs tests/t009-site.test.mjs`: T-007, T-009c and T-009d must pass.
+  6. `node --test --test-reporter=tap tests/t007-daily.test.mjs` must pass entirely, and `node --test --test-reporter=tap --test-name-pattern="^T-009[cd] " tests/t009-site.test.mjs` must print `# pass 2` (T-009a and T-009b belong to S-007).
 - Outputs: `src/node/daily.js`, `src/node/daily-cli.js`, `src/node/build-site.js`, `src/node/build-site-cli.js`, `data/.gitkeep`, `site/data/.gitkeep`
 - Evidence produced: T-007, T-009c, T-009d green
 - Done when: those tests pass
@@ -235,7 +235,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - **Loading:** `fetch("data/today.json", {cache: "no-store"})`. On failure (fetch throws, or `!response.ok`), `#status` reads "Could not load today's album."
      - **Polling:** every 60 s, compare `revealDate(new Date())` with the last value. When it changes, re-fetch and re-render.
   3. Write `site/style.css`: `main` in a single centred column (`max-width: 32rem; margin: 0 auto; padding: 1rem`), `font-family: system-ui, sans-serif`, and `#cover { width: 100%; aspect-ratio: 1; object-fit: cover; }`.
-  4. `node --test --test-reporter=tap tests/t009-site.test.mjs`: T-009a and T-009b must pass.
+  4. `node --test --test-reporter=tap --test-name-pattern="^T-009[ab] " tests/t009-site.test.mjs` must print `# pass 2` (T-009c and T-009d belong to S-006).
 - Outputs: `site/index.html`, `site/app.js`, `site/style.css`
 - Evidence produced: T-009a, T-009b green
 - Done when: those tests pass
@@ -361,7 +361,8 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Checkpoint: `S-INTEGRATE pass`
 - On failure:
   - A red CI run means halt with `BLOCKED.md`.
-  - A red Daily run: read the "Choose albums" exit code. Exit 2 means the variable or secret is empty: G-005 round 2, then dispatch `daily.yml` with `regenerate=true`. Exit 1 follows the decision rule "The first Daily run on `main` exits 1". Exit 3 means halt with `BLOCKED.md`.
+  - A red Daily run at a step other than Choose albums: follow the decision rule "A Daily run on `main` … is red at a step other than Choose albums".
+  - A red Daily run at Choose albums: read its exit code. Exit 2 means the variable or secret is empty: G-005 round 2, then dispatch `daily.yml` with `regenerate=true`. Exit 1 follows the decision rule "The first Daily run on `main` exits 1". Exit 3 means halt with `BLOCKED.md`.
   - Never force-push `main`.
 - Gate: G-INT
 - Relevant decisions/claims: D-011, D-021, C-008
@@ -378,7 +379,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
   2. Read the run log. It must show:
      - `item fields:` including `basic_information`, `id` and `instance_id`;
      - `albums:` with a count of at least 1;
-     - three `mbid` lines;
+     - `min(3, albums)` `mbid` lines;
      - a `cover HEAD status` line.
   3. Apply the decision rules for an unexpected Discogs shape, for MusicBrainz and for cover images. Record the HEAD status and the MBID results in `EXECUTION_LOG.md`.
 - Outputs: notes in `EXECUTION_LOG.md`
@@ -419,23 +420,22 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Inputs: the owner's export (attached to the session, copied to `private/chat.txt`); `data/collection.json` on `main`
 - Actions:
   1. Ask the owner in chat for the "Daily Listening" export (WhatsApp → chat → Export chat → Without media).
-  2. `git checkout -B history-import origin/main`, then copy the attachment to `private/chat.txt` and run `npm run import-chat -- private/chat.txt`.
+  2. Work in a separate worktree so that the implementation branch keeps receiving gate records: `git fetch origin main && git worktree add ../dl-history -B history-import origin/main`, then `cd ../dl-history`, copy the attachment to `private/chat.txt` there, and run `npm run import-chat -- private/chat.txt`. Gate records and `EXECUTION_LOG.md` rows are committed in the main checkout on `impl-gen-20261128T001500Z-daily-listening`, never in the worktree.
   3. Halt at G-004 with the summary lines. Show the unmatched and ambiguous messages in chat only.
-  4. On `accept` or `accept-with-additions`:
+  4. On `accept` or `accept-with-additions`, in `../dl-history`:
      - re-run with `--add <id:date>` for each pair given;
      - `git add data/listened.json`;
      - `git commit -m "Import listening history"`;
      - `git push -u origin history-import`;
      - `gh pr create --base main --head history-import --title "Import listening history" --body "Imported from the Daily Listening export; release ids and dates only."`
      If `gh pr create` is refused, give the owner the compare URL `https://github.com/qualitycoding/daily-listening/compare/main...history-import`. The owner merges.
-  5. After the merge, delete `private/chat.txt`. If that is impossible, tell the owner its path.
-  6. `git checkout impl-gen-20261128T001500Z-daily-listening`.
+  5. After the merge, delete `../dl-history/private/chat.txt`, then `git worktree remove --force ../dl-history` from the main checkout. If deletion is impossible, tell the owner the path.
 - Outputs: `data/listened.json` on `main` (via pull request)
 - Evidence produced: SC-3 enforced on real data
 - Done when:
   - the pull request is merged;
   - `data/listened.json` on `origin/main` parses with only `importedAt` and `entries`, each entry holding only `date` and `releaseId`;
-  - `git ls-files private` prints nothing.
+  - `git ls-tree -r --name-only origin/main private` prints nothing.
 - Checkpoint: `S-012 pass`, or `S-012 skipped (skip-history)`
 - On failure: a date-order conflict follows the decision rule for date-order conflicts; any other error means halt with `BLOCKED.md`
 - Gate: G-004

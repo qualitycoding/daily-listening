@@ -8,7 +8,7 @@ Every pin below was checked to exist at planning time (1.3.6). Evidence is in `r
 |---|---|---|
 | Node.js | `22.23.5` (`package.json` `engines.node`; `actions/setup-node` `node-version: '22.23.5'`) | `node --version` printed `v22.23.5` in the planning sandbox (`research/spikes/spike-london-time.out`). ICU 78.3, tz 2026e |
 | npm | ships with Node 22.23.5 (10.9.9) | `npm --version` in the sandbox |
-| Test runner | built-in `node:test`, `node:assert/strict`; run as `node --test "tests/*.test.mjs"` | `research/spikes/red-run.out` |
+| Test runner | built-in `node:test`, `node:assert/strict`; run as `node --test --test-reporter=tap "tests/*.test.mjs"` locally (CI runs `node --test "tests/*.test.mjs"`, where the exit status gates) | `research/spikes/red-run.out` |
 | Third-party npm packages | none (D-001). There is no lockfile because there are no dependencies; `package.json` is the manifest | T-008i |
 | Python | 3.13 on the planner's side only, for `scripts/check_knowledge_schema.py` and the planning tools; `ubuntu-24.04` runners ship Python 3 | sandbox `python3 --version` → 3.13.18 |
 | `sha256sum` | GNU coreutils on `ubuntu-24.04` and in the sandbox | `research/spikes/freeze-check.out` |

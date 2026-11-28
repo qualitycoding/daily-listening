@@ -36,7 +36,7 @@
 | Operational (startup, configuration errors, exhaustion, shutdown, resume) | T-007b (resume and idempotency), T-007c to T-007e (degraded mode), T-007g (configuration), T-007h (corrupt state), T-007k (atomic writes), T-005d (rate-limit exhaustion). A graceful shutdown has no meaning for a one-shot job: an interrupted run leaves only complete files (T-007k) |
 | Security | T-005f, T-007i, T-008b to T-008e, T-008h to T-008k, T-009a (CSP), T-009b (no `innerHTML`), T-006b, T-006c. Dependency scan: none needed while T-008i holds |
 | Performance | T-001n (500 ms budget on `ubuntu-24.04`, gating) |
-| Deployment (`software.deploys`) | T-008f (permissions, environment, deploy gate, keep-alive). The post-deploy smoke step is in `daily.yml` (S-013). Rollback: D-020, rehearsed in S-013 action 3. Health and monitoring: failed-run e-mail plus the stale banner (T-004h) |
+| Deployment (`software.deploys`) | T-008f (permissions, environment, deploy gate, keep-alive). The post-deploy smoke step is in `daily.yml` (written in S-008, first run in S-013). Rollback: D-020, rehearsed in S-013 action 3. Health and monitoring: failed-run e-mail plus the stale banner (T-004h) |
 
 ## CI platform mapping (3.9)
 

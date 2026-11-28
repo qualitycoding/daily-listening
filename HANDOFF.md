@@ -32,7 +32,7 @@ Follow `plan/ENVIRONMENT.md` § Setup commands (step S-000).
 
 ## The frozen suite and the freeze manifest
 
-- Run the suite: `node --test "tests/*.test.mjs"`. It has 82 tests.
+- Run the suite: `node --test --test-reporter=tap "tests/*.test.mjs"`. It has 82 tests.
 - Verify the freeze: `sha256sum -c tests/FROZEN_MANIFEST.sha256`. Every line must print `OK`.
 
 Before implementation the suite is red, except for the four guard tests named in D-017.
