@@ -55,7 +55,7 @@ const reviewLine = (m) => `${m.date} ${m.time} ${m.sender}: ${m.text.split("\n")
  * An export in which no message header is recognised throws Error("no messages recognised") before anything is written (R-040).
  * Matches of any age are kept (the 730-day window applies only when picking). log receives only the two summary lines;
  * the unmatched and ambiguous messages are returned as reviewLines ("<date> <time> <sender>: <text>") for the CLI to write to private/import-review.txt.
- * @returns {Promise<{matched: number, unmatched: number, ambiguous: number, added: number, reviewLines: string[]}>}
+ * @returns {Promise<{matched: number, unmatched: number, ambiguous: number, system: number, added: number, reviewLines: string[]}>}
  */
 export async function importChat(opts) {
   const { exportPath, dataDir, repoRoot, now, log } = opts;
@@ -82,12 +82,14 @@ export async function importChat(opts) {
   fs.writeFileSync(tmp, JSON.stringify(out, null, 2) + "\n");
   fs.renameSync(tmp, listenedFile);
 
-  log(`matched ${matches.length}, unmatched ${unmatched.length}, ambiguous ${ambiguous.length}, added ${added}`);
+  const system = messages.filter((m) => m.system).length;
+  log(`matched ${matches.length}, unmatched ${unmatched.length}, ambiguous ${ambiguous.length}, system ${system}, added ${added}`);
   log(`covers ${dates[0]} to ${dates.at(-1)}`);
   return {
     matched: matches.length,
     unmatched: unmatched.length,
     ambiguous: ambiguous.length,
+    system,
     added,
     reviewLines: [...unmatched, ...ambiguous.map((a) => a.message)].map(reviewLine),
   };

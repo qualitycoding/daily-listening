@@ -43,8 +43,11 @@ export function buildSchedule(input) {
   for (const e of picks) later(lastPicked, e.releaseId, e.date);
   for (const d of previous ?? []) if (d.date < startDate && !pickedDates.has(d.date)) later(lastPicked, d.pick, d.date);
 
-  const lastListened = new Map();
-  for (const e of listened) later(lastListened, e.releaseId, e.date);
+  const listenedBy = new Map();
+  for (const e of listened) {
+    if (!listenedBy.has(e.releaseId)) listenedBy.set(e.releaseId, []);
+    listenedBy.get(e.releaseId).push(e.date);
+  }
 
   const dates = Array.from({ length: days }, (_, i) => addDays(startDate, i));
   const blockedOn = new Map(dates.map((d) => [d, blockedByHistory(listened, d)]));
@@ -66,15 +69,22 @@ export function buildSchedule(input) {
     const blocked = blockedOn.get(date);
     const position = new Map(seededShuffle(ids, "daily-listening:" + date).map((id, i) => [id, i]));
     const eligible = ids.filter((id) => !blocked.has(id));
-    const relaxed = eligible.length === 0;
+    const relaxed = eligible.length < shortlistSize + 1;
     const byRank = (a, b) => position.get(a) - position.get(b);
+    // Never picked first, otherwise the earlier pick first (the order of D-004 "order").
+    const byPick = (a, b) => {
+      const pa = lastPicked.get(a), pb = lastPicked.get(b);
+      return pa === pb ? 0 : pa === undefined ? -1 : pb === undefined ? 1 : pa < pb ? -1 : 1;
+    };
+    // Relaxed (D-026): the later of the last pick and the last listen on or before this date; an album with neither is earliest.
+    const laterDate = (id) => {
+      const heard = (listenedBy.get(id) ?? []).filter((d) => d <= date).sort().at(-1) ?? "";
+      const picked = lastPicked.get(id) ?? "";
+      return heard > picked ? heard : picked;
+    };
     const ordered = relaxed
-      ? [...ids].sort((a, b) => (lastListened.get(a) ?? "").localeCompare(lastListened.get(b) ?? "") || byRank(a, b))
-      : eligible.sort((a, b) => {
-          const pa = lastPicked.get(a), pb = lastPicked.get(b);
-          if (pa !== pb) return pa === undefined ? -1 : pb === undefined ? 1 : pa < pb ? -1 : 1;
-          return byRank(a, b);
-        });
+      ? [...ids].sort((a, b) => laterDate(a).localeCompare(laterDate(b)) || byPick(a, b) || byRank(a, b))
+      : eligible.sort((a, b) => byPick(a, b) || byRank(a, b));
     const pick = ordered[0];
     result.push({ date, pick, shortlist: ordered.slice(1, 1 + Math.min(shortlistSize, ordered.length - 1)), relaxed });
     later(lastPicked, pick, date);

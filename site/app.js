@@ -1,5 +1,5 @@
 import { revealDate } from "./core/london.js";
-import { loadIndex, nextIndex, saveIndex } from "./core/refresh.js";
+import { createRefreshState } from "./core/refresh.js";
 import { viewModel } from "./core/view.js";
 
 // A missing or blocked storage simply disables remembering the position.
@@ -15,6 +15,8 @@ const formatDate = (date) => {
 };
 
 let published = null;
+// One refresh state per displayed day (D-013): kept in memory, so stepping works even when storage fails.
+let refreshState = null;
 let images = [];
 let imagePosition = 0;
 
@@ -45,8 +47,9 @@ function render() {
     return;
   }
   const day = published.days.find((d) => d.date === v0.date);
-  const index = loadIndex(storage, v0.date, day);
-  const v = viewModel(published, now, index);
+  const key = v0.date + JSON.stringify(day);
+  if (refreshState === null || refreshState.key !== key) refreshState = { key, state: createRefreshState(storage, v0.date, day) };
+  const v = viewModel(published, now, refreshState.state.current());
 
   $("title").textContent = v.album.title;
   $("artist").textContent = v.album.artists.join(", ");
@@ -63,10 +66,7 @@ function render() {
 
   $("refresh").disabled = !v.canRefresh;
   $("refresh").onclick = () => {
-    const next = nextIndex(day, v.index);
-    if (next === null) return;
-    saveIndex(storage, v.date, next);
-    render();
+    if (refreshState.state.advance() !== null) render();
   };
 
   if (v.lateDays > 0) $("status").textContent = `The daily update is ${v.lateDays} day(s) late.`;

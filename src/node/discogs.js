@@ -76,6 +76,12 @@ export async function fetchCollection(opts) {
     if (typeof pagination?.page !== "number" || typeof pagination?.pages !== "number") throw new Error("Discogs response malformed: pagination");
     if (!Array.isArray(body.releases)) throw new Error("Discogs response malformed: releases");
     if (pagination.pages > MAX_PAGES) throw new Error("Discogs response malformed: pages");
+    // D-026 (AD-003): a page that is not the one requested, or a total that changes, would silently shorten the list.
+    if (pagination.page !== n || (n > 1 && pagination.pages !== pages)) throw new Error("Discogs response malformed: pagination");
+    if (pagination.pages <= 0) {
+      if (body.releases.length > 0) throw new Error("Discogs response malformed: pagination");
+      break;
+    }
     pages = pagination.pages;
     for (const item of body.releases) albums.push(toAlbum(item));
   }

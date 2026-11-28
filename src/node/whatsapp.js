@@ -50,7 +50,8 @@ export function parseExport(text, opts) {
     return { date: `${year}-${pad(month)}-${pad(day)}`, time: `${pad(hour)}:${m[5]}`, sender, text: body.trim() };
   });
 
-  const chatName = raw.find((r) => r.sender !== null && r.text.startsWith(ENCRYPTION_NOTICE))?.sender ?? null;
+  // D-026 (AD-004): only the file's first header line can name the chat, so a later forged notice cannot choose a sender to discard.
+  const chatName = raw.length > 0 && raw[0].sender !== null && raw[0].text.startsWith(ENCRYPTION_NOTICE) ? raw[0].sender : null;
   return raw.map((r) => {
     const system = r.sender === null || (chatName !== null && r.sender === chatName);
     return { date: r.date, time: r.time, sender: system ? null : r.sender, text: r.text, system };
