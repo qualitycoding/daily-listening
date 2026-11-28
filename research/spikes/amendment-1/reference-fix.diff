@@ -40,12 +40,15 @@ index b89fdb1..5ba1cb1 100644
    };
  
 diff --git a/src/core/pick.js b/src/core/pick.js
-index c02e8d9..15e4cec 100644
+index c02e8d9..b4477f1 100644
 --- a/src/core/pick.js
 +++ b/src/core/pick.js
-@@ -68,13 +68,14 @@ export function buildSchedule(input) {
+@@ -66,15 +66,20 @@ export function buildSchedule(input) {
+     const blocked = blockedOn.get(date);
+     const position = new Map(seededShuffle(ids, "daily-listening:" + date).map((id, i) => [id, i]));
      const eligible = ids.filter((id) => !blocked.has(id));
-     const relaxed = eligible.length === 0;
+-    const relaxed = eligible.length === 0;
++    const relaxed = eligible.length < shortlistSize + 1;
      const byRank = (a, b) => position.get(a) - position.get(b);
 +    const byPicked = (a, b) => {
 +      const pa = lastPicked.get(a), pb = lastPicked.get(b);
@@ -59,7 +62,11 @@ index c02e8d9..15e4cec 100644
 -          if (pa !== pb) return pa === undefined ? -1 : pb === undefined ? 1 : pa < pb ? -1 : 1;
 -          return byRank(a, b);
 -        });
-+      ? [...ids].sort((a, b) => byPicked(a, b) || (lastListened.get(a) ?? "").localeCompare(lastListened.get(b) ?? "") || byRank(a, b))
++      ? [...ids].sort((a, b) => {
++          const ka = [lastPicked.get(a) ?? "", lastListened.get(a) ?? ""].sort().pop();
++          const kb = [lastPicked.get(b) ?? "", lastListened.get(b) ?? ""].sort().pop();
++          return ka.localeCompare(kb) || byRank(a, b);
++        })
 +      : eligible.sort((a, b) => byPicked(a, b) || byRank(a, b));
      const pick = ordered[0];
      result.push({ date, pick, shortlist: ordered.slice(1, 1 + Math.min(shortlistSize, ordered.length - 1)), relaxed });

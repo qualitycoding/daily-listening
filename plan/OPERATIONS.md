@@ -29,7 +29,7 @@
   npm run import-chat -- private/chat.txt
   ```
 
-  The command prints counts only and writes the unmatched messages to `private/import-review.txt`, which is git-ignored. Read that file privately. Check that `matched` is not 0 and that the `covers` end date is within a week of the export. Otherwise the phone's date format was not recognised: stop and ask for help (R-040). Only then:
+  The command prints counts only and writes the unmatched messages to `private/import-review.txt`, which is git-ignored. Read that file privately. Check that `matched` is not 0, that the `covers` end date is within a week of the export, and that `system` is small (about 1 on Android; on iOS, the group's own notices). Otherwise the phone's date format was not recognised: stop and ask for help (R-040). Only then:
 
   ```bash
   git add data/listened.json

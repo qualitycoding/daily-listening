@@ -10,7 +10,7 @@ Intake (0.3.6) ran once, on 2026-11-27 23:52 to 2026-11-28 00:11 Europe/London. 
 - **Success criteria** (each maps to tests in `plan/TRACEABILITY.md`):
   - SC-1. For any London date, the album shown is fixed by the committed state and the date: the same on every device and every reload.
   - SC-2. From 07:30:00 London time (GMT or BST) the page shows that date's album; before 07:30 it shows the previous day's album, labelled as such.
-  - SC-3. No album is picked if it appears in the imported WhatsApp history within the 730 days before the pick date.
+  - SC-3. No album is picked if it appears in the imported WhatsApp history within the 730 days before the pick date, except on a relaxed day, when fewer than 11 albums are eligible (D-004 Pick algorithm, chosen by the owner on 2026-11-28, D-026).
   - SC-4. No album is picked twice until every eligible album in the collection has been picked once; then the least recently picked album is reused first.
   - SC-5. Refresh moves through that day's shortlist of up to 10 alternative albums in a fixed order, skipping none and repeating none, and remembers the position on that device for that day.
   - SC-6. Every album shown has a picture: the Cover Art Archive front image, else the Discogs cover image, else a generated placeholder, with the next one used when an image fails to load.

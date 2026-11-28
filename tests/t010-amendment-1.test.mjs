@@ -1,5 +1,5 @@
 // FROZEN — DO NOT MODIFY
-// T-010 Amendment 1 (D-026), from the S-ADVERSARIAL test challenge. Enforces SC-3, SC-4, SC-5, A-007; findings AD-001 to AD-004.
+// T-010 Amendment 1 (D-026), from the S-ADVERSARIAL test challenge and pre-mortem round 6. Enforces SC-3, SC-4, SC-5, A-007; findings AD-001 to AD-004, P6-1, P6-2, P6-4.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, copyFileSync, readdirSync } from "node:fs";
@@ -53,12 +53,12 @@ const ALBUM = (id) => ({ releaseId: id, title: `Album ${id}`, artists: [`Artist 
 function published() {
   const dates = ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"];
   const albums = {};
-  for (const id of [10, 11, 12, 13]) albums[id] = ALBUM(id);
+  for (const id of [10, 11, 12, 13, 20, 21, 22]) albums[id] = ALBUM(id);
   return {
     generatedAt: "2026-12-01T04:17:00.000Z", generatedFor: "2026-12-01", collectionSource: "live", collectionFetchedAt: "2026-12-01T04:17:00.000Z",
     timeZone: "Europe/London", reveal: "07:30",
-    days: dates.map((date) => ({ date, pick: 10, shortlist: [11, 12, 13], relaxed: false })),
-    albums, mbids: { 10: null, 11: null, 12: null, 13: null },
+    days: dates.map((date) => (date === "2026-12-02" ? { date, pick: 20, shortlist: [21, 22], relaxed: false } : { date, pick: 10, shortlist: [11, 12, 13], relaxed: false })),
+    albums, mbids: { 10: null, 11: null, 12: null, 13: null, 20: null, 21: null, 22: null },
   };
 }
 function element() {
@@ -78,14 +78,16 @@ async function loadPage(windowObject) {
   for (const id of ["label", "cover", "title", "artist", "year", "refresh", "status"]) els[id] = element();
   const saved = { window: globalThis.window, document: globalThis.document, fetch: globalThis.fetch, setInterval: globalThis.setInterval, Date: globalThis.Date };
   const RealDate = Date;
+  const clock = { now: FIXED };
+  const intervals = [];
   class FixedDate extends RealDate {
-    constructor(...a) { if (a.length === 0) super(FIXED); else super(...a); }
-    static now() { return FIXED; }
+    constructor(...a) { if (a.length === 0) super(clock.now); else super(...a); }
+    static now() { return clock.now; }
   }
   Object.defineProperty(globalThis, "window", { value: windowObject, configurable: true, writable: true });
   globalThis.document = { getElementById: (id) => els[id] ?? (els[id] = element()) };
   globalThis.fetch = async () => new Response(JSON.stringify(published()), { status: 200, headers: { "content-type": "application/json" } });
-  globalThis.setInterval = () => 0;
+  globalThis.setInterval = (f) => { intervals.push(f); return intervals.length; };
   globalThis.Date = FixedDate;
   try {
     await import(pathToFileURL(join(dir, "app.js")).href);
@@ -94,7 +96,8 @@ async function loadPage(windowObject) {
     restore(saved);
     throw e;
   }
-  return { els, done: () => restore(saved), settle };
+  const tick = async () => { for (const f of intervals) f(); await settle(); };
+  return { els, done: () => restore(saved), settle, clock, tick };
 }
 function restore(saved) {
   for (const [k, v] of Object.entries(saved)) {
@@ -148,6 +151,29 @@ test("T-010d with working storage the page steps, and a reload keeps the positio
     assert.equal(second.els.title.textContent, "Album 12", "the reload resumes the position");
   } finally {
     second.done();
+  }
+});
+
+test("T-010i when the day changes at 07:30 with the page open, the new day's pick is shown and Refresh starts again from it (P6-1, D-013, SC-5)", async () => {
+  for (const [name, w] of Object.entries({ "working storage": { localStorage: memStorage() }, "storage is null": { localStorage: null } })) {
+    const page = await loadPage(w);
+    try {
+      const { els } = page;
+      click(els.refresh);
+      await page.settle();
+      assert.equal(els.title.textContent, "Album 11", `${name}: 2026-12-01, first alternative`);
+      page.clock.now = Date.parse("2026-12-02T07:29:00Z");
+      await page.tick();
+      assert.equal(els.title.textContent, "Album 11", `${name}: before 07:30 the previous day is still shown`);
+      page.clock.now = Date.parse("2026-12-02T07:31:00Z");
+      await page.tick();
+      assert.equal(els.title.textContent, "Album 20", `${name}: after 07:30 the new day's pick is shown, not its alternative at the old position`);
+      click(els.refresh);
+      await page.settle();
+      assert.equal(els.title.textContent, "Album 21", `${name}: Refresh steps from the new day's pick`);
+    } finally {
+      page.done();
+    }
   }
 });
 
@@ -259,4 +285,40 @@ test("T-010h when the history blocks every album, the relaxed days rotate by lea
     previous = r.days;
   }
   assert.deepEqual(seen, [2, 1, 3, 2, 1, 3]);
+});
+
+test("T-010j with fewer than 11 eligible albums, the whole collection rotates and the shortlist is full (P6-2, D-004, SC-4, SC-5)", () => {
+  const all = Array.from({ length: 12 }, (_, i) => ALBUM(i + 1));
+  // Albums 2 to 12 were heard on 2026-11-01 to 2026-11-11; album 1 was never heard, so it alone is eligible.
+  const listened = all.slice(1).map((a, i) => ({ date: `2026-11-${String(i + 1).padStart(2, "0")}`, releaseId: a.releaseId }));
+  const s = buildSchedule({ albums: all, picks: [], listened, startDate: "2026-12-01", previous: null });
+  assert.equal(s.days[0].pick, 1, "the album not heard in two years comes first");
+  assert.deepEqual(s.days[0].shortlist, [2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "ten alternatives, least recently heard first");
+  assert.ok(s.days.every((d) => d.relaxed === true));
+  let picks = [];
+  let previous = null;
+  const seen = [];
+  for (let i = 0; i < 6; i++) {
+    const date = `2026-12-0${i + 1}`;
+    const r = buildSchedule({ albums: all, picks, listened, startDate: date, previous });
+    seen.push(r.days[0].pick);
+    picks = picks.filter((p) => p.date !== date).concat(r.picksToRecord).sort((a, b) => a.date.localeCompare(b.date));
+    previous = r.days;
+  }
+  assert.deepEqual(seen, [1, 2, 3, 4, 5, 6], "the pick rotates instead of repeating album 1");
+});
+
+test("T-010k in rotation, an album counts from the later of its last pick and its last listen (P6-4, D-004)", () => {
+  const all = [1, 2, 3].map(ALBUM);
+  const listened = [
+    { date: "2026-11-30", releaseId: 1 },
+    { date: "2025-01-10", releaseId: 2 },
+    { date: "2026-03-01", releaseId: 3 },
+  ];
+  const picks = [{ date: "2026-11-29", releaseId: 2 }];
+  const s = buildSchedule({ albums: all, picks, listened, startDate: "2026-12-01", previous: null });
+  // Later dates: album 1 2026-11-30 (heard), album 2 2026-11-29 (picked), album 3 2026-03-01 (heard).
+  assert.equal(s.days[0].pick, 3, "album 3 has the oldest later date");
+  assert.deepEqual(s.days[0].shortlist, [2, 1], "album 1, heard yesterday but never picked, comes last; album 2's old listen does not outrank its recent pick");
+  assert.equal(s.days[0].relaxed, true);
 });

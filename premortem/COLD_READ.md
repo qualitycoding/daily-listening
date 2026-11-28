@@ -138,3 +138,20 @@ One agent ran both passes, scoped to `git diff 02dbbd9 67a9688`.
   - the R-049 count;
   - this log's round-3 entry.
 - **Dry run:** a prototype of the D-009 rules written from the text passed T-002p and the earlier T-002 tests.
+
+## Re-read after amendment 1 (2E.4, D-024), pass 1
+
+One fresh-context agent ran both passes, scoped to `git diff 54cf7ce 0aa5e2a`, with a merge simulation in a scratch worktree.
+- **Items found:** 12. All were fixed:
+  - R-080 was not committed; it is now;
+  - `premortem/round-6.md` did not exist; it does now;
+  - the PLAN.md risk counts, and R-002's source count, were recounted;
+  - D-013 now says `window.localStorage`, and lists the members the fake DOM provides;
+  - D-003 says `pagination.items` is not checked;
+  - HANDOFF § Amendment 1 now shows the stub's JSDoc with `git show MERGE_HEAD:…`, gives the add and commit commands, and is pushed before the hand-over;
+  - D-026 says why the `import-chat.js` stub was not changed (D-009 is authoritative);
+  - the planted-violation output is recorded, and the red run now covers the full suite;
+  - `.checkpoints/` and the fate of `TEST_CHALLENGE.md` are covered;
+  - S-ADVERSARIAL: action 4 moved, inputs, outputs and lessons completed, and the review kind stated;
+  - R-071 records SC-2 and SC-6 as page behaviours not run under the fake DOM, and the SC rows list S-ADVERSARIAL.
+- **Mechanical checks:** passed (manifest, counts, headers, IDs, no failure-swallowing idioms).
