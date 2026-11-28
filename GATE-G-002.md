@@ -1,5 +1,5 @@
 # GATE G-002 (round 1 of no limit)
-- Status: OPEN
+- Status: ANSWERED
 - Opened: 2026-11-28T23:30:06Z, commit 9b47ab8, step S-013
 - Blocks: S-013 (first public deployment)
 - Continues meanwhile: S-012 (importing the listening history; it waits for your chat export, asked for separately)
@@ -18,7 +18,7 @@
 ## Allowed responses
 deploy, stop
 ## Response
-- Response:
-- Given by:
-- Verbatim:
-- Recorded by:
+- Response: deploy
+- Given by: the owner (qualitycoding), 2026-11-28T23:37:49Z, via chat
+- Verbatim: "Deploy"
+- Recorded by: implementer agent, commit 4774c89
