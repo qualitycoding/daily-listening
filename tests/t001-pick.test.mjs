@@ -139,6 +139,17 @@ test("T-001j missed runs: picks shown for skipped dates are recorded at the next
   ]);
 });
 
+test("T-001o albums shown on missed days count as picked: no repeat while unpicked albums remain (SC-4, SC-7)", () => {
+  const all = albums(30);
+  for (let k = 0; k < 40; k++) {
+    const start = addDays("2026-12-01", k * 3);
+    const first = buildSchedule({ albums: all, picks: [], listened: [], startDate: start, previous: null });
+    const later = buildSchedule({ albums: all, picks: first.picksToRecord, listened: [], startDate: addDays(start, 3), previous: first.days });
+    const shown = [...first.days.slice(0, 3).map((d) => d.pick), ...later.days.map((d) => d.pick)];
+    assert.equal(new Set(shown).size, shown.length, `start ${start}: an album repeats within ${shown.length} days`);
+  }
+});
+
 test("T-001k a collection smaller than the shortlist gives a shorter shortlist, never duplicates", () => {
   const s = buildSchedule({ albums: albums(4), picks: [], listened: [], startDate: "2026-12-01", previous: null });
   for (const day of s.days) {

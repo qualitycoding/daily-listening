@@ -28,7 +28,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - Otherwise: `git fetch origin gen-20261128T001500Z-daily-listening && git checkout -b impl-gen-20261128T001500Z-daily-listening origin/gen-20261128T001500Z-daily-listening`.
   2. Run every command in `plan/ENVIRONMENT.md` § Setup commands. Expected results:
      - `node --version` prints `v22.23.5`;
-     - the TAP test run prints `# tests 81` and `# pass 4`, and the passing tests are T-008h, T-008i, T-008j and T-008k (D-017);
+     - the TAP test run prints `# tests 82` and `# pass 4`, and the passing tests are T-008h, T-008i, T-008j and T-008k (D-017);
      - `sha256sum -c` prints `OK` for every line;
      - the schema check prints `all entries valid`.
      Also run `git --version` and `gh --version`.
@@ -99,8 +99,8 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 ### S-003 Discogs and MusicBrainz clients
 - Tier: T3
 - Profile: software
-- Depends on: S-000
-- Inputs: `src/node/discogs.js`, `src/node/musicbrainz.js`, `src/core/london.js` (for `daysBetween`, from S-001 or written here if S-001 is not done yet); D-003, D-005
+- Depends on: S-001
+- Inputs: `src/node/discogs.js`, `src/node/musicbrainz.js`, `src/core/london.js` (for `daysBetween`, from S-001); D-003, D-005
 - Actions:
   1. Implement `discogsGetJson` and `fetchCollection` exactly per D-003. Mapping follows D-004: `artists` are all `basic_information.artists[].name` with `/ \(\d+\)$/` removed, `year` 0 becomes null, and `coverImage` follows D-004.
   2. Implement `findMbid` and `resolveMbids` per D-005 and their JSDoc.
@@ -108,9 +108,9 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - It reads `DISCOGS_USERNAME` and `DISCOGS_TOKEN`; if either is empty it prints `missing DISCOGS_USERNAME` (or `missing DISCOGS_TOKEN`) and exits 2.
      - It calls `discogsGetJson` for page 1 (`per_page=5`) and prints `item fields: <sorted keys of releases[0]>` and `basic_information fields: <sorted keys>`.
      - It runs `fetchCollection` and prints `albums: <count>`.
-     - For the first 3 albums, it prints `mbid <releaseId>: found|none` from `findMbid`.
-     - For the first album with a `coverImage`, it prints `cover HEAD status: <status>`, from `fetch(url, {method: "HEAD"})` with no authorisation header.
-     - It exits 1 if any Discogs call throws or the count is 0, and 0 otherwise.
+     - For the first 3 albums, it prints `mbid <releaseId>: found|none` from `findMbid`, or `mbid <releaseId>: error <message>` if it throws.
+     - For the first album with a `coverImage`, it prints `cover HEAD status: <status>`, from `fetch(url, {method: "HEAD"})` with no authorisation header, or `cover HEAD status: error <message>` if the fetch throws.
+     - The exit code depends only on the Discogs calls: 1 if any throws or the count is 0, and 0 otherwise.
      - It never prints the token or any value from the item, only key names, counts and statuses.
   4. `node --test --test-reporter=tap tests/t005-discogs.test.mjs tests/t006-images.test.mjs`: T-005 and T-006d to T-006f must pass.
 - Outputs: `src/node/discogs.js`, `src/node/musicbrainz.js`, `src/node/contract-cli.js`
@@ -136,7 +136,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - `mergeListened(existing, matches)` returns `{entries}`; `importChat` adds `importedAt`.
   2. Implement `importChat` per its JSDoc and D-009.
      - An export is inside the tree when `path.relative(repoRoot, path.resolve(exportPath))` does not start with `..` and is not absolute.
-     - Validate the additions before reading anything. Write `listened.json` atomically.
+     - Order: check the export path; read `data/collection.json`; validate every addition (each must parse and name an album in the collection); then read and parse the export. Nothing is written until all of this succeeds. Write `listened.json` atomically.
   3. Create `src/node/import-chat-cli.js`: arguments `<path> [--date-order dmy|mdy] [--add id:date]...`; `repoRoot = process.cwd()`, `dataDir = <repoRoot>/data`, `now = new Date()`, `log = console.log`; exit 1 with the error message on any error.
   4. `node --test --test-reporter=tap tests/t002-whatsapp.test.mjs`: all T-002 tests must pass.
 - Outputs: `src/node/whatsapp.js`, `src/node/import-chat.js`, `src/node/import-chat-cli.js`
@@ -189,7 +189,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - Configuration checks (`username` or `token` empty or undefined) and the parse of every existing state file happen before any write or fetch.
      - The summary line is `daily: <generatedFor> source=<live|cache> albums=<n> exit=<code>`.
   2. Create `src/node/daily-cli.js`: call `runDaily` with `dataDir = "data"`, `siteDataDir = "site/data"`, `now = new Date()`, global `fetch`, `sleep = (ms) => new Promise((r) => setTimeout(r, ms))` and `log = console.log`; then `process.exit(result.exitCode)`.
-  3. Implement `buildSite(root, outDir)`:
+  3. Implement `buildSite({root, outDir})`:
      - Check that `path.basename(outDir) === "_site"`, then `fs.rmSync(outDir, {recursive: true, force: true})`.
      - Copy `site/index.html`, `site/app.js`, `site/style.css`, every `src/core/*.js` into `core/`, and `site/data/today.json` into `data/`.
      - Before copying, throw `Error("missing <relative path>")` for any absent required file; `site/data/today.json` is required.
@@ -258,12 +258,12 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - the owner's settings: the DISCOGS_TOKEN secret, the DISCOGS_USERNAME and DEPLOY_ENABLED variables, and the Pages source;
      - how to import the chat history;
      - a pointer to `plan/OPERATIONS.md`.
-  3. `git add -A` (T-008 reads `git ls-files`), then `node --test --test-reporter=tap "tests/*.test.mjs"`: it must print `# tests 81` and `# fail 0`.
+  3. `git add -A` (T-008 reads `git ls-files`), then `node --test --test-reporter=tap "tests/*.test.mjs"`: it must print `# tests 82` and `# fail 0`.
   4. `sha256sum -c tests/FROZEN_MANIFEST.sha256`
   5. Commit and push. The push of workflow files is the `workflow`-permission test: if it is refused, halt with `BLOCKED.md`.
 - Outputs: the three workflow files and `README.md`
 - Evidence produced: the full suite green (T-008 included)
-- Done when: `# tests 81` and `# fail 0`; the freeze check is OK; the push succeeded
+- Done when: `# tests 82` and `# fail 0`; the freeze check is OK; the push succeeded
 - Checkpoint: `S-008 pass`
 - On failure: fix and retry
 - Gate: none
@@ -361,7 +361,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Checkpoint: `S-INTEGRATE pass`
 - On failure:
   - A red CI run means halt with `BLOCKED.md`.
-  - A red Daily run: read the "Choose albums" exit code (OPERATIONS.md) and apply that rule. Exit 2 means the owner checks the names at G-005 round 2.
+  - A red Daily run: read the "Choose albums" exit code. Exit 2 means the variable or secret is empty: G-005 round 2, then dispatch `daily.yml` with `regenerate=true`. Exit 1 follows the decision rule "The first Daily run on `main` exits 1". Exit 3 means halt with `BLOCKED.md`.
   - Never force-push `main`.
 - Gate: G-INT
 - Relevant decisions/claims: D-011, D-021, C-008
@@ -385,7 +385,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Evidence produced: live confirmation of C-003, C-004 and C-020 (and of C-016 if MBIDs are found)
 - Done when: the run is green and its log has every item in action 2
 - Checkpoint: `S-010 pass`
-- On failure: if the run is red, apply the D-003 rules. A 401 means G-005 round 2
+- On failure: if the run is red, apply the `plan/DECISIONS.md` § Decision rules (the Discogs-shape and MusicBrainz rows). A 401 in the log means G-005 round 2, then repeat this step
 - Gate: none
 - Relevant decisions/claims: C-003, C-004, C-005, C-016, C-020
 - Lessons applied: none
@@ -437,7 +437,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
   - `data/listened.json` on `origin/main` parses with only `importedAt` and `entries`, each entry holding only `date` and `releaseId`;
   - `git ls-files private` prints nothing.
 - Checkpoint: `S-012 pass`, or `S-012 skipped (skip-history)`
-- On failure: a date-order conflict means re-run with `--date-order`; any other error means halt with `BLOCKED.md`
+- On failure: a date-order conflict follows the decision rule for date-order conflicts; any other error means halt with `BLOCKED.md`
 - Gate: G-004
 - Relevant decisions/claims: D-009, A-004, A-018
 - Lessons applied: none

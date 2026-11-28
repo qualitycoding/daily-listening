@@ -19,3 +19,29 @@ Two fresh-context agents ran: a T3 dry run and a T4 mechanical check.
   - the build-site output check fails closed;
   - the guard-script secret literal was removed (lesson L-20261128T014500Z).
 - **Frozen tests:** unchanged.
+
+## Pass 2
+
+Two new fresh-context agents ran.
+- **Items found:** 9 from the dry run and 12 from the mechanical check.
+- **Load-bearing item: missed-run days were not seeded into `lastPicked`.** This could repeat an album within the window. Because a frozen test was missing for it, the freeze was opened:
+  - T-001o was added, red-verified against the stub, and re-frozen;
+  - the prototype in `research/spikes/pick-prototype/` passes the corrected spec on all 14 T-001 tests and fails T-001o on the old spec;
+  - lesson `L-20261128T020500Z-lookahead-missed-days-not-seeded`.
+- **Other fixes:**
+  - the logging of a failed Discogs fetch and the decision rules for exit 1 on the first run;
+  - `buildSite` signature;
+  - import ordering;
+  - date-order rules;
+  - MusicBrainz 4xx;
+  - the cache run leaves `collection.json` unchanged;
+  - contract-check error lines;
+  - G-INT round purposes;
+  - step references in R-001 to R-003 and in the decision rules;
+  - PROFILE uses A-003;
+  - OPERATIONS stale wording;
+  - S-003 now depends on S-001;
+  - interfaces list `--add`;
+  - D-011 classifies every travelling path;
+  - HANDOFF restates software-ci 3.9 items 1 to 3 and explains provenance-only citations.
+- **Suite:** 82 tests.

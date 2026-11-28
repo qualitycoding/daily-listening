@@ -1,0 +1,22 @@
+== corrected spec
+ok 1 - T-001b PRNG is deterministic and well-formed (SC-1)
+ok 2 - T-001c duplicate copies of a release count once, sorted by id (A-017)
+ok 3 - T-001d history window covers date-730 to date inclusive (SC-3 boundary)
+ok 4 - T-001e same input gives the same schedule; schedule shape; constants (SC-1, SC-3, SC-5, SC-7, A-016)
+ok 5 - T-001f listened albums within 730 days are never picked or shortlisted (SC-3)
+ok 6 - T-001g no album is picked twice until every eligible album has been picked; then least recently picked first (SC-4)
+ok 7 - T-001h a published day is reused by later runs while still valid (SC-7)
+ok 8 - T-001i a published day is replaced if its album left the collection or entered the history (SC-3, SC-7)
+ok 9 - T-001j missed runs: picks shown for skipped dates are recorded at the next run (SC-7, SC-4)
+ok 10 - T-001o albums shown on missed days count as picked: no repeat while unpicked albums remain (SC-4, SC-7)
+ok 11 - T-001k a collection smaller than the shortlist gives a shorter shortlist, never duplicates
+ok 12 - T-001l when the history blocks everything, the least recently listened album is used and the day is marked relaxed
+ok 13 - T-001m an empty collection is an error, not an empty schedule
+ok 14 - T-001n performance: 10,000 albums and 730 days of history schedule in under 500 ms (ubuntu-24.04 runner, 4 vCPU; budget gates the build)
+# tests 14
+# pass 14
+# fail 0
+== old spec (BUGGY=1: missed days not seeded into lastPicked)
+not ok 10 - T-001o albums shown on missed days count as picked: no repeat while unpicked albums remain (SC-4, SC-7)
+# pass 13
+# fail 1

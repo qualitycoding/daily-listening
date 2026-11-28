@@ -11,7 +11,7 @@
 ## Monitoring and alerting
 
 - GitHub emails the owner when a workflow run fails (the account's default notification setting). Every failure mode listed below fails the run visibly. No step swallows errors.
-- If the page's data is more than one day old, the page shows "stale" (T-004h).
+- If the date is past the end of the published 7-day schedule, the page labels the last day it has as stale (T-004h). Inside the 7 days a missed run is invisible on the page, by design (SC-7), but the red run e-mails the owner.
 - Exit codes from `npm run daily`:
   - 0: ok.
   - 1: the Discogs fetch failed. The schedule was built from the cache, the run is red, and data is still committed and deployed by the steps that follow under `if: ${{ !cancelled() }}`.
@@ -47,7 +47,7 @@ To take the site offline, set the variable `DEPLOY_ENABLED` to `false` and then 
 
 ## Post-release verification
 
-The deploy job's "Smoke test" step (Appendix W in `plan/PLAN.md`) fetches `<page_url>data/today.json?run=<run id>` up to 5 times, 30 s apart. It passes when the live `generatedFor` equals the `generatedFor` of the `_site` the build job uploaded, and otherwise fails the job. Freshness for the day is shown on the page itself (the stale label, T-004h).
+The deploy job's "Smoke test" step (Appendix W in `plan/PLAN.md`) fetches `<page_url>data/today.json?run=<run id>` up to 5 times, 30 s apart. It passes when the live `generatedFor` equals the `generatedFor` of the `_site` the build job uploaded, and otherwise fails the job. The page labels data as stale only after the 7-day schedule has run out (T-004h).
 
 ## Escalation
 

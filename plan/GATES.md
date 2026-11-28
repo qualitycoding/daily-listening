@@ -4,21 +4,26 @@ Each gate record is written from the template in `HANDOFF.md` (§ Gate record) a
 
 ## G-INT: create `main` (route `merge-after-gate`, D-011)
 
+Round limit: no limit. Rounds are numbered in the order they open, and each gate record states its purpose:
+- **Review rounds** (the first round, and every round after a `hold`) allow `merge`, `hold: <notes>` and `stop`.
+- **Default-branch rounds** (opened only by S-INTEGRATE action 4) allow `default-branch-set` and `stop`.
+
+
 - **Trigger step:** S-INTEGRATE.
 - **Evidence bundle:**
   - the `impl-<run_id>` head commit;
-  - the local `node --test "tests/*.test.mjs"` summary (expected `# tests 81`, `# fail 0`);
+  - the local `node --test "tests/*.test.mjs"` summary (expected `# tests 82`, `# fail 0`);
   - the `sha256sum -c tests/FROZEN_MANIFEST.sha256` output;
   - `reviews/CODE_REVIEW.md` and `reviews/ADVERSARIAL_REVIEW.md`, with every Critical and High finding closed;
   - a diff summary (`git diff --stat` against the generation branch).
 - **Questions:**
   1. May `main` be created from this commit and made the default branch?
   2. Do you accept the following? Pushing `main` starts a Daily run at once, and from then on the 04:17 and 05:17 UTC schedule commits data to `main` every day. Nothing is deployed while `DEPLOY_ENABLED` is unset.
-- **Allowed responses:** `merge`, `hold: <notes>`, `stop`. Round 2, used only when the implementer cannot set the default branch: `default-branch-set` or `stop`.
+- **Allowed responses:** see the round purposes above.
 - **Branches:**
   - `merge` → S-INTEGRATE actions 3 to 5 (push `main`, set the default branch, check the runs).
   - `default-branch-set` → continue S-INTEGRATE action 5.
-  - `hold` → apply the notes through the normal steps and re-open this gate as round 2.
+  - `hold` → apply the notes through the normal steps and re-open this gate as the next review round.
   - `stop` → `S-RETRO`, `S-KNOW`.
 
 ## G-005: credentials

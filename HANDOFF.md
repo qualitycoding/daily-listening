@@ -32,7 +32,7 @@ Follow `plan/ENVIRONMENT.md` § Setup commands (step S-000).
 
 ## The frozen suite and the freeze manifest
 
-- Run the suite: `node --test "tests/*.test.mjs"`. It has 81 tests.
+- Run the suite: `node --test "tests/*.test.mjs"`. It has 82 tests.
 - Verify the freeze: `sha256sum -c tests/FROZEN_MANIFEST.sha256`. Every line must print `OK`.
 
 Before implementation the suite is red, except for the four guard tests named in D-017.
@@ -61,7 +61,7 @@ Before implementation the suite is red, except for the four guard tests named in
 | S-RETRO | Retrospective | |
 | S-KNOW | Push lessons and knowledge | G-003 |
 
-S-001, S-003 and S-004 may run in parallel after S-000. S-005 may run in parallel with S-002. S-012 and S-013 may run in parallel after S-011.
+S-004 may run in parallel with S-001; S-003 and S-005 follow S-001 and may run in parallel with S-002. S-012 and S-013 may run in parallel after S-011.
 
 The plan begins with `S-000`. It includes `S-INTEGRATE`, which is moved before the live steps (D-011, D-021), and it ends with the closing steps `S-RETRO` and `S-KNOW`.
 
@@ -143,9 +143,23 @@ While halted at a gate, you may continue any step that does not depend on that g
 
 Rule 15 is not restated: this plan uses no reference material (nothing is compared against or learned from in the deliverable).
 
+### Protocol section numbers
+
+Section numbers in the plan files (for example 0.3.6, R7, 4.7) refer to the planning protocol core v4.0 and its modules. They record where a decision came from. Everything the implementer must apply is restated in this file; a citation not restated here is provenance only. "Timeless-skill-writing" in the code-review text means: name versions and dates, not words like "latest".
+
+### CI platform matrix (software-ci 3.9, items 1 to 3, verbatim)
+
+The plan specifies the CI runner matrix as a plan artifact (recorded in `plan/ENVIRONMENT.md`, produced by a named step, and mapped in `plan/TRACEABILITY.md`), derived from the supported platforms recorded at intake (0.3.2).
+
+1. **Coverage mapping.** Every operating system and CPU architecture declared supported at intake maps to at least one CI job, or to a `D-###` recording why it is not exercised (for example: no hosted runner exists and no self-hosted runner is available). Every matrix uses `fail-fast: false`, so one platform's failure cannot hide another's.
+2. **Versioned labels, existence-checked.** Pin versioned runner labels, never `-latest`: a `-latest` label migrates between OS versions on a schedule the plan does not control, changing the toolchain under an identical workflow line. Record each label's existence check against the GitHub-hosted runner list at planning time (1.3.6). The labels last observed are a knowledge item (Rule 0.9; tags `tech:github-actions`, `subject:github-hosted-runner-labels`); a label has the shape `<os>-<version>`, with a suffix such as `-arm` or `-intel` where the architecture is not the image's default. A label names an OS image family, not fixed tool versions: when a preinstalled tool version matters, the job prints it and the `Set up job` log's image version as part of the run record.
+3. **Default extras.** Unless intake rules them out with a `D-###`, add:
+   * an ARM64 Linux job (`ubuntu-24.04-arm`) whenever the artifact runs or ships on ARM — native speed, unlike QEMU emulation; its cost on the account is a knowledge item (Rule 0.9);
+   * one libc-variant job using a container on an Ubuntu runner (e.g. `container: alpine:3.x`) for native code or C extensions;
+
 ### Durable surface for this plan
 
-Section 1.5 below speaks of a persistent mount. In this plan the durable surface is the remote implementation branch on GitHub (`.checkpoints/state.json`, `durable_surface`): push after every green step and treat the local disk as disposable.
+Section 1.5 below speaks of a persistent mount. In this plan the durable surface is the remote branches on GitHub: the generation branch for the planner (`.checkpoints/state.json`, `durable_surface`) and `impl-gen-20261128T001500Z-daily-listening` for the implementer: push after every green step and treat the local disk as disposable.
 
 ### Severity rubric (Global Rule 4, verbatim)
 4. **Severity Rubric** `[All]` (used in Phases 1, 4, and 5). Apply every line whose tag matches an active profile.

@@ -2,7 +2,7 @@
 
 **Where things stand:** Phases 1 to 3.5 are drafted: research done, tests frozen and red-verified, PLAN, GATES, HANDOFF, TRACEABILITY, OPERATIONS written.
 
-**Next action:** run cold-read pass 2 with new fresh agents.
+**Next action:** run cold-read pass 3 with new fresh agents.
 
 **Open questions:** whether Discogs cover images display without authentication (C-005, `research/claims.json`); whether GitHub's schedule documentation says exactly what C-008 records.
 

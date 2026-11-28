@@ -32,7 +32,7 @@ Every pin below was checked to exist at planning time (1.3.6). Evidence is in `r
 ```bash
 node --version                      # must print v22.23.5
 npm --version
-node --test --test-reporter=tap "tests/*.test.mjs"   # must print "# tests 81" (red against stubs, 4 guards pass, D-017)
+node --test --test-reporter=tap "tests/*.test.mjs"   # must print "# tests 82" (red against stubs, 4 guards pass, D-017)
 sha256sum -c tests/FROZEN_MANIFEST.sha256
 python3 scripts/check_knowledge_schema.py
 ```

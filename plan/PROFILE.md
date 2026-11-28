@@ -4,7 +4,7 @@
 - **Run:** `gen-20261128T001500Z-daily-listening`
 - **Active profiles:** `software`
 - **Mode flags:** `software.deploys = true` (a GitHub Pages site and a scheduled GitHub Actions workflow that runs every day); `math.exploration = false`; `courseware = false`; `audio = false` (the app neither produces nor shapes sound).
-- **Rigour level:** `standard`. `light` is not eligible: the deliverable handles a credential (the Discogs token, A-005) and personal data (the WhatsApp chat export, A-004).
+- **Rigour level:** `standard`. `light` is not eligible: the deliverable handles a credential (the Discogs token, A-003) and personal data (the WhatsApp chat export, A-004).
 - **Environment class:** `ephemeral` (see `.checkpoints/state.json`, `diagnostic.environment_class_evidence`).
 - **Project nature:** `hobby` (A-013).
 
