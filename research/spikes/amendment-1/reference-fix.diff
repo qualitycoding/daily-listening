@@ -1,0 +1,150 @@
+diff --git a/site/app.js b/site/app.js
+index b89fdb1..5ba1cb1 100644
+--- a/site/app.js
++++ b/site/app.js
+@@ -1,5 +1,5 @@
+ import { revealDate } from "./core/london.js";
+-import { loadIndex, nextIndex, saveIndex } from "./core/refresh.js";
++import { createRefreshState } from "./core/refresh.js";
+ import { viewModel } from "./core/view.js";
+ 
+ // A missing or blocked storage simply disables remembering the position.
+@@ -15,6 +15,8 @@ const formatDate = (date) => {
+ };
+ 
+ let published = null;
++let refresh = null;
++let refreshDate = null;
+ let images = [];
+ let imagePosition = 0;
+ 
+@@ -45,7 +47,8 @@ function render() {
+     return;
+   }
+   const day = published.days.find((d) => d.date === v0.date);
+-  const index = loadIndex(storage, v0.date, day);
++  if (refreshDate !== v0.date) { refresh = createRefreshState(storage, v0.date, day); refreshDate = v0.date; }
++  const index = refresh.current();
+   const v = viewModel(published, now, index);
+ 
+   $("title").textContent = v.album.title;
+@@ -63,9 +66,7 @@ function render() {
+ 
+   $("refresh").disabled = !v.canRefresh;
+   $("refresh").onclick = () => {
+-    const next = nextIndex(day, v.index);
+-    if (next === null) return;
+-    saveIndex(storage, v.date, next);
++    if (refresh.advance() === null) return;
+     render();
+   };
+ 
+diff --git a/src/core/pick.js b/src/core/pick.js
+index c02e8d9..c928658 100644
+--- a/src/core/pick.js
++++ b/src/core/pick.js
+@@ -43,8 +43,7 @@ export function buildSchedule(input) {
+   for (const e of picks) later(lastPicked, e.releaseId, e.date);
+   for (const d of previous ?? []) if (d.date < startDate && !pickedDates.has(d.date)) later(lastPicked, d.pick, d.date);
+ 
+-  const lastListened = new Map();
+-  for (const e of listened) later(lastListened, e.releaseId, e.date);
++  const heardBy = (id, date) => listened.reduce((m, e) => (e.releaseId === id && e.date <= date && e.date > m ? e.date : m), "");
+ 
+   const dates = Array.from({ length: days }, (_, i) => addDays(startDate, i));
+   const blockedOn = new Map(dates.map((d) => [d, blockedByHistory(listened, d)]));
+@@ -66,15 +65,20 @@ export function buildSchedule(input) {
+     const blocked = blockedOn.get(date);
+     const position = new Map(seededShuffle(ids, "daily-listening:" + date).map((id, i) => [id, i]));
+     const eligible = ids.filter((id) => !blocked.has(id));
+-    const relaxed = eligible.length === 0;
++    const relaxed = eligible.length < shortlistSize + 1;
+     const byRank = (a, b) => position.get(a) - position.get(b);
++    const byPicked = (a, b) => {
++      const pa = lastPicked.get(a), pb = lastPicked.get(b);
++      if (pa === pb) return 0;
++      return pa === undefined ? -1 : pb === undefined ? 1 : pa < pb ? -1 : 1;
++    };
+     const ordered = relaxed
+-      ? [...ids].sort((a, b) => (lastListened.get(a) ?? "").localeCompare(lastListened.get(b) ?? "") || byRank(a, b))
+-      : eligible.sort((a, b) => {
+-          const pa = lastPicked.get(a), pb = lastPicked.get(b);
+-          if (pa !== pb) return pa === undefined ? -1 : pb === undefined ? 1 : pa < pb ? -1 : 1;
+-          return byRank(a, b);
+-        });
++      ? [...ids].sort((a, b) => {
++          const ka = [lastPicked.get(a) ?? "", heardBy(a, date)].sort().pop();
++          const kb = [lastPicked.get(b) ?? "", heardBy(b, date)].sort().pop();
++          return ka.localeCompare(kb) || byPicked(a, b) || byRank(a, b);
++        })
++      : eligible.sort((a, b) => byPicked(a, b) || byRank(a, b));
+     const pick = ordered[0];
+     result.push({ date, pick, shortlist: ordered.slice(1, 1 + Math.min(shortlistSize, ordered.length - 1)), relaxed });
+     later(lastPicked, pick, date);
+diff --git a/src/core/refresh.js b/src/core/refresh.js
+index dba14a1..0e2fed2 100644
+--- a/src/core/refresh.js
++++ b/src/core/refresh.js
+@@ -29,3 +29,15 @@ export function saveIndex(storage, date, index) {
+     return false;
+   }
+ }
++/**
++ * Refresh state for one displayed date (D-013, amended by D-026). The index is kept in memory for the page's lifetime;
++ * storage only mirrors it, so a storage failure loses the remembering, never the stepping (SC-5).
++ * current(): the index, starting from loadIndex(storage, date, day). advance(): moves to nextIndex(day, current());
++ * returns the new index after mirroring it with saveIndex (whose result is ignored), or null, leaving the index unchanged, when the shortlist is used up.
++ * @param {{getItem(k: string): string|null, setItem(k: string, v: string): void}|null} storage @param {string} date @param {{pick:number, shortlist:number[]}} day
++ * @returns {{current(): number, advance(): number|null}}
++ */
++export function createRefreshState(storage, date, day) {
++  let index = loadIndex(storage, date, day);
++  return { current: () => index, advance() { const next = nextIndex(day, index); if (next === null) return null; index = next; saveIndex(storage, date, index); return index; } };
++}
+diff --git a/src/node/discogs.js b/src/node/discogs.js
+index e5a1a37..67f86f5 100644
+--- a/src/node/discogs.js
++++ b/src/node/discogs.js
+@@ -76,6 +76,9 @@ export async function fetchCollection(opts) {
+     if (typeof pagination?.page !== "number" || typeof pagination?.pages !== "number") throw new Error("Discogs response malformed: pagination");
+     if (!Array.isArray(body.releases)) throw new Error("Discogs response malformed: releases");
+     if (pagination.pages > MAX_PAGES) throw new Error("Discogs response malformed: pages");
++    if (pagination.page !== n) throw new Error("Discogs response malformed: pagination");
++    if (n > 1 && pagination.pages !== pages) throw new Error("Discogs response malformed: pagination");
++    if (pagination.pages <= 0 && body.releases.length > 0) throw new Error("Discogs response malformed: pagination");
+     pages = pagination.pages;
+     for (const item of body.releases) albums.push(toAlbum(item));
+   }
+diff --git a/src/node/import-chat.js b/src/node/import-chat.js
+index 82135a7..a62dc69 100644
+--- a/src/node/import-chat.js
++++ b/src/node/import-chat.js
+@@ -82,12 +82,14 @@ export async function importChat(opts) {
+   fs.writeFileSync(tmp, JSON.stringify(out, null, 2) + "\n");
+   fs.renameSync(tmp, listenedFile);
+ 
+-  log(`matched ${matches.length}, unmatched ${unmatched.length}, ambiguous ${ambiguous.length}, added ${added}`);
++  const system = messages.filter((m) => m.system).length;
++  log(`matched ${matches.length}, unmatched ${unmatched.length}, ambiguous ${ambiguous.length}, system ${system}, added ${added}`);
+   log(`covers ${dates[0]} to ${dates.at(-1)}`);
+   return {
+     matched: matches.length,
+     unmatched: unmatched.length,
+     ambiguous: ambiguous.length,
++    system,
+     added,
+     reviewLines: [...unmatched, ...ambiguous.map((a) => a.message)].map(reviewLine),
+   };
+diff --git a/src/node/whatsapp.js b/src/node/whatsapp.js
+index b9751b4..5762800 100644
+--- a/src/node/whatsapp.js
++++ b/src/node/whatsapp.js
+@@ -50,7 +50,7 @@ export function parseExport(text, opts) {
+     return { date: `${year}-${pad(month)}-${pad(day)}`, time: `${pad(hour)}:${m[5]}`, sender, text: body.trim() };
+   });
+ 
+-  const chatName = raw.find((r) => r.sender !== null && r.text.startsWith(ENCRYPTION_NOTICE))?.sender ?? null;
++  const chatName = raw.length > 0 && raw[0].sender !== null && raw[0].text.startsWith(ENCRYPTION_NOTICE) ? raw[0].sender : null;
+   return raw.map((r) => {
+     const system = r.sender === null || (chatName !== null && r.sender === chatName);
+     return { date: r.date, time: r.time, sender: system ? null : r.sender, text: r.text, system };

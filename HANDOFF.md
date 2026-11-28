@@ -78,6 +78,25 @@ While halted at a gate, you may continue any step that does not depend on that g
   - Test Challenge Rule (protocol 2E.4, verbatim):
     **Test Challenge Rule:** If a frozen test or statement is found invalid during planning, discard the freeze and return to Phase 1 (re-research the claim behind it), then redo Phases 2–4. If found invalid during implementation, the implementer halts and writes `TEST_CHALLENGE.md` (item ID, evidence, proposed fix). The planning agent then runs an **amendment**: it re-runs only the challenged item and everything that depends on it (found through `plan/TRACEABILITY.md`), starting from the earliest phase the challenge affects (usually re-researching the claim in Phase 1), then re-freezes, re-runs the Phase 3.6 cold read and a Phase 4 pre-mortem round on the changed steps, and records the amendment as a decision `D-###`. The protocol is re-run from Phase 0 only if the challenge invalidates the Goal, Profiles, or Success Criteria.
 
+## Amendment 1 (D-026), for S-ADVERSARIAL
+
+The planner answered `TEST_CHALLENGE.md` (AD-001 to AD-004) and pre-mortem round 6 (P6-1 to P6-4) with amendment 1. To take it up, on `impl-gen-20261128T001500Z-daily-listening` with a clean working tree:
+
+1. Merge the generation branch:
+   ```
+   git fetch origin
+   git merge origin/gen-20261128T001500Z-daily-listening
+   ```
+   Two conflicts are expected. Resolve them like this and in no other way:
+   - `src/core/refresh.js`: keep your implementation with `git checkout --ours src/core/refresh.js`, then read the stub's JSDoc with `git show MERGE_HEAD:src/core/refresh.js` and add `createRefreshState` exactly as it describes, copying the JSDoc above it.
+   - `premortem/RISK_REGISTER.md`: take the generation branch's version with `git checkout --theirs premortem/RISK_REGISTER.md`. It carries your rows R-071 to R-079 word for word (R-071 and R-077 to R-079 with updated mitigations and statuses), the planner's R-063 wording from `54cf7ce`, R-002's corrected source count (83 of 93), and R-080 to R-084.
+   - Any conflict in a frozen file (`tests/`, `tests/fixtures/`, `tests/FROZEN_MANIFEST.sha256`): take the generation branch's version with `git checkout --theirs <path>` and `git add <path>`. Never edit it.
+
+   Then `git add src/core/refresh.js premortem/RISK_REGISTER.md` and `git commit --no-edit`, and run `sha256sum -c tests/FROZEN_MANIFEST.sha256`: every line must say `OK`. The merge also brings the planner's `.checkpoints/` files: they record the planner's state after amendment 1, not your progress, so leave them as they are.
+2. Change the code as the amended decisions now read: D-003 (pagination consistency), the D-004 Pick algorithm (below 11 eligible albums the whole collection rotates by each album's later date, ties going to the album picked longer ago), D-009 (the chat name from the first header line only; the `system N` count in the summary line and the return value), and D-013 (`createRefreshState`, a new state when the displayed date changes, `window.localStorage`, and the page's DOM contract). The new tests are T-010a to T-010l in `tests/t010-amendment-1.test.mjs`; T-001f and T-002l are amended. Only `refresh.js` has a new stub; for the other files the decision text is the interface.
+3. `research/spikes/amendment-1/reference-fix.diff` is the throwaway fix the planner used to show that the 99 tests can all pass together (`green-with-reference-fix.tap`). It was made against d7a1fb7 before the merge, so after step 1 its `refresh.js` hunk no longer applies. It is evidence, not a patch to apply unread: write or adapt your own fix, and have the changed lines reviewed by a fresh-context reviewer, as S-REVIEW does.
+4. Run the full suite (`node --test --test-reporter=tap "tests/*.test.mjs"`, 99 tests) and the freeze check, record the outcome in `EXECUTION_LOG.md`, update the dispositions of AD-001 to AD-004 in `reviews/ADVERSARIAL_REVIEW.md`, add a first line to `TEST_CHALLENGE.md` saying it was resolved by D-026 (keep the file), and close S-ADVERSARIAL as its Done when says.
+
 ## Fixes after `main` exists
 
 Every code change after S-INTEGRATE reaches `main` by pull request. The owner merges; the implementer never merges.

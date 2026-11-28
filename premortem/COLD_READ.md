@@ -138,3 +138,46 @@ One agent ran both passes, scoped to `git diff 02dbbd9 67a9688`.
   - the R-049 count;
   - this log's round-3 entry.
 - **Dry run:** a prototype of the D-009 rules written from the text passed T-002p and the earlier T-002 tests.
+
+## Re-read after amendment 1 (2E.4, D-024), pass 1
+
+One fresh-context agent ran both passes, scoped to `git diff 54cf7ce 0aa5e2a`, with a merge simulation in a scratch worktree.
+- **Items found:** 12. All were fixed:
+  - R-080 was not committed; it is now;
+  - `premortem/round-6.md` did not exist; it does now;
+  - the PLAN.md risk counts, and R-002's source count, were recounted;
+  - D-013 now says `window.localStorage`, and lists the members the fake DOM provides;
+  - D-003 says `pagination.items` is not checked;
+  - HANDOFF § Amendment 1 now shows the stub's JSDoc with `git show MERGE_HEAD:…`, gives the add and commit commands, and is pushed before the hand-over;
+  - D-026 says why the `import-chat.js` stub was not changed (D-009 is authoritative);
+  - the planted-violation output is recorded, and the red run now covers the full suite;
+  - `.checkpoints/` and the fate of `TEST_CHALLENGE.md` are covered;
+  - S-ADVERSARIAL: action 4 moved, inputs, outputs and lessons completed, and the review kind stated;
+  - R-071 records SC-2 and SC-6 as page behaviours not run under the fake DOM, and the SC rows list S-ADVERSARIAL.
+- **Mechanical checks:** passed (manifest, counts, headers, IDs, no failure-swallowing idioms).
+
+## Re-read after amendment 1, pass 2
+
+A new fresh-context agent ran both passes on `8a62f0b`, following HANDOFF step 1 literally in a scratch worktree (exactly two conflicts; the freeze check 15 of 15 OK; 98 of 98 with the reference fix). All pass-1 items were confirmed fixed.
+- **Items found:** 8. All were fixed:
+  - D-013 now states every limit of the fake DOM (globals, `document`, element members, the interval, the import folder);
+  - `.checkpoints/` updated for amendment 1;
+  - the T-010h title and its section comment now describe the later-date order (re-frozen);
+  - HANDOFF: R-002 in the register bullet, the reference fix's stale `refresh.js` hunk, copying the JSDoc, and `git add` for a frozen-file conflict;
+  - G-004 question 2 now uses the allowed `accept` response;
+  - OPERATIONS cites R-083 for a wrong `system`, separately from R-040;
+  - the Pick algorithm says that only listens on or before `D` count, and that a collection under 11 albums is always relaxed.
+- **Mechanical checks:** passed.
+
+## Re-read after amendment 1, pass 3
+
+A new fresh-context agent checked `008cd5b`. All eight pass-2 items were confirmed fixed; the HANDOFF dry run gave exactly two conflicts, the freeze check 15 of 15 OK, and 98 of 98 with the reference fix. Mechanical checks, including the `.checkpoints/` hashes, passed.
+- **Items found:** 1, fixed: in the relaxed branch, an album picked on the start date tied with albums heard that day and could repeat inside the week (SC-4). The relaxed order now breaks ties by `lastPicked` before `rank(D)`, and T-010l (red on the previous reference fix: picks 4,7,6,5,1,2,4 from 2026-12-03) checks 28 start dates.
+
+## Re-read after amendment 1, pass 4
+
+A new fresh-context agent checked `git diff 008cd5b 035dfed` (the relaxed tie-break, T-010l and the counts).
+- **Items found:** zero. The cold-read gate is passed for amendment 1.
+- **Dry run:** the merge into `origin/impl` gave the two expected conflicts; with the reference fix, 99 of 99 passed and the freeze check passed.
+- **Falsification attempt:** about 10,000 random schedules (7 to 30 albums, random past listens and picks, chained runs with `previous` reuse) showed no repeated pick inside any 7-day schedule and no duplicate shortlist.
+- **Mechanical checks:** passed (counts, manifest, `.checkpoints/` hashes).

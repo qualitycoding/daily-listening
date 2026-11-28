@@ -49,12 +49,13 @@ Answer in chat only, with the allowed response and `id:date` pairs. Do not quote
 
 - **Trigger step:** S-012.
 - **Evidence bundle:**
-  - the importer's summary (matched, unmatched, ambiguous and added counts);
+  - the importer's summary (matched, unmatched, ambiguous, system and added counts);
   - the date range covered.
   The unmatched and ambiguous messages are shown to the owner in chat only. They are never written to the gate record or to any file other than the git-ignored `private/import-review.txt`, which is deleted with `private/` (D-023).
 - **Questions:**
   1. Do the matched counts look right for the last two years, and does the `covers` range start at least 730 days back (or is the chat younger than that)? An export that starts later than you expect may have been cut short.
-  2. Should any unmatched or ambiguous post be added by release id? Answer as `id:date` pairs only. Please do not quote messages, because the answer is recorded in a public file.
+  2. Is `system` what you expect: about 1 for an Android export, and for an iOS export the chat's own notices (group changes) and nothing more? A `system` of 0 on an iOS export that has group changes means the export did not start with the encryption notice (R-083), so a group notice that quotes an album title may count as a listen. If so, answer `accept` as usual: the import is still usable, and R-083 already records the effect.
+  3. Should any unmatched or ambiguous post be added by release id? Answer as `id:date` pairs only. Please do not quote messages, because the answer is recorded in a public file.
 - **Allowed responses:** `accept`, `accept-with-additions: <id:date, …>`, `re-export: <notes>`, `skip-history`.
 - **Branches:**
   - `accept` → commit `data/listened.json` through a pull request.

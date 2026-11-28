@@ -29,3 +29,24 @@ export function saveIndex(storage, date, index) {
     return false;
   }
 }
+/**
+ * Refresh state for one displayed date (D-013, amended by D-026). The index is kept in memory for the page's lifetime;
+ * storage only mirrors it, so a storage failure loses the remembering, never the stepping (SC-5).
+ * current(): the index, starting from loadIndex(storage, date, day). advance(): moves to nextIndex(day, current());
+ * returns the new index after mirroring it with saveIndex (whose result is ignored), or null, leaving the index unchanged, when the shortlist is used up.
+ * @param {{getItem(k: string): string|null, setItem(k: string, v: string): void}|null} storage @param {string} date @param {{pick:number, shortlist:number[]}} day
+ * @returns {{current(): number, advance(): number|null}}
+ */
+export function createRefreshState(storage, date, day) {
+  let index = loadIndex(storage, date, day);
+  return {
+    current: () => index,
+    advance() {
+      const next = nextIndex(day, index);
+      if (next === null) return null;
+      index = next;
+      saveIndex(storage, date, index);
+      return index;
+    },
+  };
+}

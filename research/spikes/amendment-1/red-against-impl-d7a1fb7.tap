@@ -1,0 +1,855 @@
+TAP version 13
+# Subtest: T-001b PRNG is deterministic and well-formed (SC-1)
+ok 1 - T-001b PRNG is deterministic and well-formed (SC-1)
+  ---
+  duration_ms: 1.941461
+  type: 'test'
+  ...
+# Subtest: T-001c duplicate copies of a release count once, sorted by id (A-017)
+ok 2 - T-001c duplicate copies of a release count once, sorted by id (A-017)
+  ---
+  duration_ms: 0.221879
+  type: 'test'
+  ...
+# Subtest: T-001d history window covers date-730 to date inclusive (SC-3 boundary)
+ok 3 - T-001d history window covers date-730 to date inclusive (SC-3 boundary)
+  ---
+  duration_ms: 0.36917
+  type: 'test'
+  ...
+# Subtest: T-001e same input gives the same schedule; schedule shape; constants (SC-1, SC-3, SC-5, SC-7, A-016)
+ok 4 - T-001e same input gives the same schedule; schedule shape; constants (SC-1, SC-3, SC-5, SC-7, A-016)
+  ---
+  duration_ms: 2.478534
+  type: 'test'
+  ...
+# Subtest: T-001f listened albums within 730 days are never picked or shortlisted (SC-3)
+ok 5 - T-001f listened albums within 730 days are never picked or shortlisted (SC-3)
+  ---
+  duration_ms: 0.740556
+  type: 'test'
+  ...
+# Subtest: T-001g no album is picked twice until every eligible album has been picked; then least recently picked first (SC-4)
+ok 6 - T-001g no album is picked twice until every eligible album has been picked; then least recently picked first (SC-4)
+  ---
+  duration_ms: 2.154376
+  type: 'test'
+  ...
+# Subtest: T-001h a published day is reused by later runs while still valid (SC-7)
+ok 7 - T-001h a published day is reused by later runs while still valid (SC-7)
+  ---
+  duration_ms: 0.50486
+  type: 'test'
+  ...
+# Subtest: T-001i a published day is replaced if its album left the collection or entered the history (SC-3, SC-7)
+ok 8 - T-001i a published day is replaced if its album left the collection or entered the history (SC-3, SC-7)
+  ---
+  duration_ms: 0.5109
+  type: 'test'
+  ...
+# Subtest: T-001j missed runs: picks shown for skipped dates are recorded at the next run (SC-7, SC-4)
+ok 9 - T-001j missed runs: picks shown for skipped dates are recorded at the next run (SC-7, SC-4)
+  ---
+  duration_ms: 1.319677
+  type: 'test'
+  ...
+# Subtest: T-001o albums shown on missed days count as picked: no repeat while unpicked albums remain (SC-4, SC-7)
+ok 10 - T-001o albums shown on missed days count as picked: no repeat while unpicked albums remain (SC-4, SC-7)
+  ---
+  duration_ms: 9.623089
+  type: 'test'
+  ...
+# Subtest: T-001k a collection smaller than the shortlist gives a shorter shortlist, never duplicates
+ok 11 - T-001k a collection smaller than the shortlist gives a shorter shortlist, never duplicates
+  ---
+  duration_ms: 0.219597
+  type: 'test'
+  ...
+# Subtest: T-001l when the history blocks everything, the least recently listened album is used and the day is marked relaxed
+ok 12 - T-001l when the history blocks everything, the least recently listened album is used and the day is marked relaxed
+  ---
+  duration_ms: 0.114258
+  type: 'test'
+  ...
+# Subtest: T-001m an empty collection is an error, not an empty schedule
+ok 13 - T-001m an empty collection is an error, not an empty schedule
+  ---
+  duration_ms: 0.326801
+  type: 'test'
+  ...
+# Subtest: T-001n performance: 10,000 albums and 730 days of history schedule in under 500 ms (ubuntu-24.04 runner, 4 vCPU; budget gates the build)
+ok 14 - T-001n performance: 10,000 albums and 730 days of history schedule in under 500 ms (ubuntu-24.04 runner, 4 vCPU; budget gates the build)
+  ---
+  duration_ms: 87.153412
+  type: 'test'
+  ...
+# Subtest: T-002b iOS export: headers, 12-hour times, continuation lines, U+200E (C-011, C-021)
+ok 15 - T-002b iOS export: headers, 12-hour times, continuation lines, U+200E (C-011, C-021)
+  ---
+  duration_ms: 3.986936
+  type: 'test'
+  ...
+# Subtest: T-002c Android export: dashes, two-digit years, 12-hour pm, system lines (C-011, C-012)
+ok 16 - T-002c Android export: dashes, two-digit years, 12-hour pm, system lines (C-011, C-012)
+  ---
+  duration_ms: 0.686741
+  type: 'test'
+  ...
+# Subtest: T-002d date order: auto-detects month-first exports and rejects contradictory files
+ok 17 - T-002d date order: auto-detects month-first exports and rejects contradictory files
+  ---
+  duration_ms: 0.874876
+  type: 'test'
+  ...
+# Subtest: T-002e normalise: case, diacritics, punctuation, '&', leading 'the', Discogs '(2)' suffix
+ok 18 - T-002e normalise: case, diacritics, punctuation, '&', leading 'the', Discogs '(2)' suffix
+  ---
+  duration_ms: 1.86655
+  type: 'test'
+  ...
+# Subtest: T-002f matching needs title and first artist; duplicates of the same title and artist all match; others are reported (A-018)
+ok 19 - T-002f matching needs title and first artist; duplicates of the same title and artist all match; others are reported (A-018)
+  ---
+  duration_ms: 2.033905
+  type: 'test'
+  ...
+# Subtest: T-002g artist mentioned only by surname still matches when the surname is the artist's last word
+ok 20 - T-002g artist mentioned only by surname still matches when the surname is the artist's last word
+  ---
+  duration_ms: 0.376985
+  type: 'test'
+  ...
+# Subtest: T-002h matching is by whole words; a title found only inside another matched title's words is dropped; separate matches are ambiguous
+ok 21 - T-002h matching is by whole words; a title found only inside another matched title's words is dropped; separate matches are ambiguous
+  ---
+  duration_ms: 0.590451
+  type: 'test'
+  ...
+# Subtest: T-002i system messages never match
+ok 22 - T-002i system messages never match
+  ---
+  duration_ms: 0.387994
+  type: 'test'
+  ...
+# Subtest: T-002j merged history holds only {date, releaseId}, sorted and unique: no names or text (SC-8)
+ok 23 - T-002j merged history holds only {date, releaseId}, sorted and unique: no names or text (SC-8)
+  ---
+  duration_ms: 11.0573
+  type: 'test'
+  ...
+# Subtest: T-002k malformed input: empty file and a file with no headers give no messages, never a throw
+ok 24 - T-002k malformed input: empty file and a file with no headers give no messages, never a throw
+  ---
+  duration_ms: 0.413041
+  type: 'test'
+  ...
+# Subtest: T-002l importChat writes listened.json with only ids and dates, and logs counts (D-009, D-026, SC-8)
+not ok 25 - T-002l importChat writes listened.json with only ids and dates, and logs counts (D-009, D-026, SC-8)
+  ---
+  duration_ms: 3.052097
+  type: 'test'
+  location: '/tmp/redv/tests/t002-whatsapp.test.mjs:131:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the iOS fixture has no system messages (amended by D-026, AD-004)
+    
+    undefined !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/redv/tests/t002-whatsapp.test.mjs:136:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T-002o importChat refuses an export in which no message header is recognised, and writes nothing (R-040)
+ok 26 - T-002o importChat refuses an export in which no message header is recognised, and writes nothing (R-040)
+  ---
+  duration_ms: 1.034037
+  type: 'test'
+  ...
+# Subtest: T-002m importChat additions: valid ids are added; unknown ids and bad dates are rejected before writing
+ok 27 - T-002m importChat additions: valid ids are added; unknown ids and bad dates are rejected before writing
+  ---
+  duration_ms: 2.940258
+  type: 'test'
+  ...
+# Subtest: T-002n importChat refuses an export inside the working tree unless it is under private/ (SC-8)
+ok 28 - T-002n importChat refuses an export inside the working tree unless it is under private/ (SC-8)
+  ---
+  duration_ms: 1.84806
+  type: 'test'
+  ...
+# Subtest: T-002p senders lose invisible format characters and a leading '~ ' (non-contacts), so containment checks can match them (R-050)
+ok 29 - T-002p senders lose invisible format characters and a leading '~ ' (non-contacts), so containment checks can match them (R-050)
+  ---
+  duration_ms: 0.561572
+  type: 'test'
+  ...
+# Subtest: T-003a index 0 is the pick, then the shortlist in order, each exactly once (SC-5)
+ok 30 - T-003a index 0 is the pick, then the shortlist in order, each exactly once (SC-5)
+  ---
+  duration_ms: 1.092029
+  type: 'test'
+  ...
+# Subtest: T-003b out-of-range indices are rejected
+ok 31 - T-003b out-of-range indices are rejected
+  ---
+  duration_ms: 0.320544
+  type: 'test'
+  ...
+# Subtest: T-003c the position is remembered per date on this device
+ok 32 - T-003c the position is remembered per date on this device
+  ---
+  duration_ms: 0.277188
+  type: 'test'
+  ...
+# Subtest: T-003d storage failures and bad stored values fall back to the pick, never throw
+ok 33 - T-003d storage failures and bad stored values fall back to the pick, never throw
+  ---
+  duration_ms: 0.190804
+  type: 'test'
+  ...
+# Subtest: T-003e storage key is namespaced and holds only the index
+ok 34 - T-003e storage key is namespaced and holds only the index
+  ---
+  duration_ms: 0.935661
+  type: 'test'
+  ...
+# Subtest: T-004b London wall clock in GMT and BST and on both change days; constants (C-010)
+ok 35 - T-004b London wall clock in GMT and BST and on both change days; constants (C-010)
+  ---
+  duration_ms: 1.65354
+  type: 'test'
+  ...
+# Subtest: T-004c date arithmetic across months, years and leap days
+ok 36 - T-004c date arithmetic across months, years and leap days
+  ---
+  duration_ms: 0.479927
+  type: 'test'
+  ...
+# Subtest: T-004d reveal at 07:30:00 London in GMT and BST (SC-2)
+ok 37 - T-004d reveal at 07:30:00 London in GMT and BST (SC-2)
+  ---
+  duration_ms: 0.409298
+  type: 'test'
+  ...
+# Subtest: T-004e view: today from 07:30, yesterday before, labelled (SC-2)
+ok 38 - T-004e view: today from 07:30, yesterday before, labelled (SC-2)
+  ---
+  duration_ms: 0.986242
+  type: 'test'
+  ...
+# Subtest: T-004f view is identical for the same data and instant (SC-1)
+ok 39 - T-004f view is identical for the same data and instant (SC-1)
+  ---
+  duration_ms: 0.445818
+  type: 'test'
+  ...
+# Subtest: T-004g view: refresh index selects the shortlist; canRefresh false at the end (SC-5)
+ok 40 - T-004g view: refresh index selects the shortlist; canRefresh false at the end (SC-5)
+  ---
+  duration_ms: 0.598648
+  type: 'test'
+  ...
+# Subtest: T-004h view: when the date is past the published schedule, the last day is shown and marked stale (SC-7)
+ok 41 - T-004h view: when the date is past the published schedule, the last day is shown and marked stale (SC-7)
+  ---
+  duration_ms: 0.256819
+  type: 'test'
+  ...
+# Subtest: T-004i view: image candidates are CAA, then Discogs, then a placeholder (SC-6)
+ok 42 - T-004i view: image candidates are CAA, then Discogs, then a placeholder (SC-6)
+  ---
+  duration_ms: 0.30624
+  type: 'test'
+  ...
+# Subtest: T-004j HTML escaping
+ok 43 - T-004j HTML escaping
+  ---
+  duration_ms: 0.231702
+  type: 'test'
+  ...
+# Subtest: T-004l view reports how old the collection data is, from collectionFetchedAt (R-027)
+ok 44 - T-004l view reports how old the collection data is, from collectionFetchedAt (R-027)
+  ---
+  duration_ms: 2.017497
+  type: 'test'
+  ...
+# Subtest: T-004k view reports how late the daily data is, from generatedFor (R-015, R-016)
+ok 45 - T-004k view reports how late the daily data is, from generatedFor (R-015, R-016)
+  ---
+  duration_ms: 0.333647
+  type: 'test'
+  ...
+# Subtest: T-005a pages through folder 0 with per_page=100, token header and User-Agent (C-001, C-003)
+ok 46 - T-005a pages through folder 0 with per_page=100, token header and User-Agent (C-001, C-003)
+  ---
+  duration_ms: 17.876789
+  type: 'test'
+  ...
+# Subtest: T-005b field mapping: title, all artists without '(n)' suffix, year 0 as null, spacer images as null (C-004, C-020)
+ok 47 - T-005b field mapping: title, all artists without '(n)' suffix, year 0 as null, spacer images as null (C-004, C-020)
+  ---
+  duration_ms: 0.447073
+  type: 'test'
+  ...
+# Subtest: T-005c throttles to at most one request per second (C-002)
+ok 48 - T-005c throttles to at most one request per second (C-002)
+  ---
+  duration_ms: 0.771393
+  type: 'test'
+  ...
+# Subtest: T-005d HTTP 429 is retried after waiting at least 60 s, at most 3 times, then fails loudly (C-002, Rule 14)
+ok 49 - T-005d HTTP 429 is retried after waiting at least 60 s, at most 3 times, then fails loudly (C-002, Rule 14)
+  ---
+  duration_ms: 1.32275
+  type: 'test'
+  ...
+# Subtest: T-005e HTTP 5xx and network errors are retried 3 times with backoff; 401, 403 and 404 fail at once
+ok 50 - T-005e HTTP 5xx and network errors are retried 3 times with backoff; 401, 403 and 404 fail at once
+  ---
+  duration_ms: 0.665574
+  type: 'test'
+  ...
+# Subtest: T-005f the token never appears in error messages or stacks (SC-8)
+ok 51 - T-005f the token never appears in error messages or stacks (SC-8)
+  ---
+  duration_ms: 0.502786
+  type: 'test'
+  ...
+# Subtest: T-005g malformed responses fail loudly: non-JSON body, missing pagination, wrong shapes
+ok 52 - T-005g malformed responses fail loudly: non-JSON body, missing pagination, wrong shapes
+  ---
+  duration_ms: 1.135398
+  type: 'test'
+  ...
+# Subtest: T-005h configuration errors: missing username or token
+ok 53 - T-005h configuration errors: missing username or token
+  ---
+  duration_ms: 0.228475
+  type: 'test'
+  ...
+# Subtest: T-005i an empty collection is returned as an empty list (the caller decides)
+ok 54 - T-005i an empty collection is returned as an empty list (the caller decides)
+  ---
+  duration_ms: 0.392649
+  type: 'test'
+  ...
+# Subtest: T-006a candidate order: CAA front-500, Discogs URL unchanged, placeholder (SC-6, C-005, C-017)
+ok 55 - T-006a candidate order: CAA front-500, Discogs URL unchanged, placeholder (SC-6, C-005, C-017)
+  ---
+  duration_ms: 1.353871
+  type: 'test'
+  ...
+# Subtest: T-006b an MBID that is not a UUID is ignored (no URL built from untrusted text)
+ok 56 - T-006b an MBID that is not a UUID is ignored (no URL built from untrusted text)
+  ---
+  duration_ms: 0.23902
+  type: 'test'
+  ...
+# Subtest: T-006c placeholder escapes XML and shows title and artist
+ok 57 - T-006c placeholder escapes XML and shows title and artist
+  ---
+  duration_ms: 0.116308
+  type: 'test'
+  ...
+# Subtest: T-006d MusicBrainz lookup uses the exact Discogs URL form and the User-Agent (C-016)
+ok 58 - T-006d MusicBrainz lookup uses the exact Discogs URL form and the User-Agent (C-016)
+  ---
+  duration_ms: 18.552672
+  type: 'test'
+  ...
+# Subtest: T-006e 404 and an empty relation list give null; 503 is retried 3 times then null with a warning; other errors throw
+ok 59 - T-006e 404 and an empty relation list give null; 503 is retried 3 times then null with a warning; other errors throw
+  ---
+  duration_ms: 1.547309
+  type: 'test'
+  ...
+# Subtest: T-006f resolveMbids: cache reuse, 1.1 s spacing, nulls re-checked after 90 days
+ok 60 - T-006f resolveMbids: cache reuse, 1.1 s spacing, nulls re-checked after 90 days
+  ---
+  duration_ms: 1.127398
+  type: 'test'
+  ...
+# Subtest: T-007a first run writes collection, picks, mbids and today.json with the published shape (D-015)
+ok 61 - T-007a first run writes collection, picks, mbids and today.json with the published shape (D-015)
+  ---
+  duration_ms: 29.509151
+  type: 'test'
+  ...
+# Subtest: T-007b a second run the same day after a live run changes nothing (idempotent resume)
+ok 62 - T-007b a second run the same day after a live run changes nothing (idempotent resume)
+  ---
+  duration_ms: 5.86672
+  type: 'test'
+  ...
+# Subtest: T-007c Discogs down: the cached collection is used, today.json still written, exit code 1; the next run retries live
+ok 63 - T-007c Discogs down: the cached collection is used, today.json still written, exit code 1; the next run retries live
+  ---
+  duration_ms: 8.67436
+  type: 'test'
+  ...
+# Subtest: T-007d an empty live collection is treated as a failure, not as an empty schedule
+ok 64 - T-007d an empty live collection is treated as a failure, not as an empty schedule
+  ---
+  duration_ms: 8.581317
+  type: 'test'
+  ...
+# Subtest: T-007e Discogs down with no cache: exit code 1, nothing written
+ok 65 - T-007e Discogs down with no cache: exit code 1, nothing written
+  ---
+  duration_ms: 0.822736
+  type: 'test'
+  ...
+# Subtest: T-007f MusicBrainz failures do not fail the run: albums are published without an MBID (SC-6)
+ok 66 - T-007f MusicBrainz failures do not fail the run: albums are published without an MBID (SC-6)
+  ---
+  duration_ms: 5.178148
+  type: 'test'
+  ...
+# Subtest: T-007g configuration errors give exit code 2 and write nothing
+ok 67 - T-007g configuration errors give exit code 2 and write nothing
+  ---
+  duration_ms: 0.600548
+  type: 'test'
+  ...
+# Subtest: T-007h a corrupt state file gives exit code 3 and leaves every file untouched
+ok 68 - T-007h a corrupt state file gives exit code 3 and leaves every file untouched
+  ---
+  duration_ms: 3.478489
+  type: 'test'
+  ...
+# Subtest: T-007i the token is never written anywhere and never logged (SC-8)
+ok 69 - T-007i the token is never written anywhere and never logged (SC-8)
+  ---
+  duration_ms: 9.346614
+  type: 'test'
+  ...
+# Subtest: T-007j a week of daily runs: no repeats, each day's shown album recorded once (SC-4, SC-7)
+ok 70 - T-007j a week of daily runs: no repeats, each day's shown album recorded once (SC-4, SC-7)
+  ---
+  duration_ms: 12.51139
+  type: 'test'
+  ...
+# Subtest: T-007k state files are written atomically: no temporary files left behind
+ok 71 - T-007k state files are written atomically: no temporary files left behind
+  ---
+  duration_ms: 2.996039
+  type: 'test'
+  ...
+# Subtest: T-008a the three workflows exist
+ok 72 - T-008a the three workflows exist
+  ---
+  duration_ms: 1.628124
+  type: 'test'
+  ...
+# Subtest: T-008b every action is pinned to the verified commit with its tag as a comment (C-014, 1.3.6)
+ok 73 - T-008b every action is pinned to the verified commit with its tag as a comment (C-014, 1.3.6)
+  ---
+  duration_ms: 0.730217
+  type: 'test'
+  ...
+# Subtest: T-008c no failure-swallowing idioms and no -latest runner labels (Rule 14, 3.9)
+ok 74 - T-008c no failure-swallowing idioms and no -latest runner labels (Rule 14, 3.9)
+  ---
+  duration_ms: 0.245004
+  type: 'test'
+  ...
+# Subtest: T-008d triggers: no pull_request_target anywhere; contract runs on dispatch only; CI has no secrets
+ok 75 - T-008d triggers: no pull_request_target anywhere; contract runs on dispatch only; CI has no secrets
+  ---
+  duration_ms: 0.322445
+  type: 'test'
+  ...
+# Subtest: T-008e the Discogs token is referenced only where needed (SC-8)
+ok 76 - T-008e the Discogs token is referenced only where needed (SC-8)
+  ---
+  duration_ms: 8.211366
+  type: 'test'
+  ...
+# Subtest: T-008f daily.yml: schedule, dispatch with regenerate input, push to main, concurrency, least privilege, deploy job gated by DEPLOY_ENABLED, keep-alive (D-007, D-010, D-021)
+ok 77 - T-008f daily.yml: schedule, dispatch with regenerate input, push to main, concurrency, least privilege, deploy job gated by DEPLOY_ENABLED, keep-alive (D-007, D-010, D-021)
+  ---
+  duration_ms: 0.21556
+  type: 'test'
+  ...
+# Subtest: T-008g ci.yml runs the suite and the freeze check on pull requests and pushes
+ok 78 - T-008g ci.yml runs the suite and the freeze check on pull requests and pushes
+  ---
+  duration_ms: 0.133332
+  type: 'test'
+  ...
+# Subtest: T-008h no raw chat export is tracked: no file outside tests/fixtures and research/spikes (synthetic samples) has 3 or more WhatsApp header lines (SC-8)
+ok 79 - T-008h no raw chat export is tracked: no file outside tests/fixtures and research/spikes (synthetic samples) has 3 or more WhatsApp header lines (SC-8)
+  ---
+  duration_ms: 7.405381
+  type: 'test'
+  ...
+# Subtest: T-008i .gitignore keeps exports and build output out; no dependencies in package.json (D-001)
+ok 80 - T-008i .gitignore keeps exports and build output out; no dependencies in package.json (D-001)
+  ---
+  duration_ms: 0.355003
+  type: 'test'
+  ...
+# Subtest: T-008j tracked files contain no credential patterns (SC-8)
+ok 81 - T-008j tracked files contain no credential patterns (SC-8)
+  ---
+  duration_ms: 7.048451
+  type: 'test'
+  ...
+# Subtest: T-008k committed history files hold only the allowed fields, and data/ and site/data/ hold only the known files (SC-8, D-009, R-049)
+ok 82 - T-008k committed history files hold only the allowed fields, and data/ and site/data/ hold only the known files (SC-8, D-009, R-049)
+  ---
+  duration_ms: 3.987764
+  type: 'test'
+  ...
+# Subtest: T-008l no tracked file holds importer-style chat lines or a bare token next to the word token (SC-8, R-009, R-011)
+ok 83 - T-008l no tracked file holds importer-style chat lines or a bare token next to the word token (SC-8, R-009, R-011)
+  ---
+  duration_ms: 7.928296
+  type: 'test'
+  ...
+# Subtest: T-009a index.html: module script, refresh button, image, attribution, CSP (D-008, D-013)
+ok 84 - T-009a index.html: module script, refresh button, image, attribution, CSP (D-008, D-013)
+  ---
+  duration_ms: 0.981928
+  type: 'test'
+  ...
+# Subtest: T-009b app.js imports only the shared core and never uses innerHTML (XSS)
+ok 85 - T-009b app.js imports only the shared core and never uses innerHTML (XSS)
+  ---
+  duration_ms: 0.347158
+  type: 'test'
+  ...
+# Subtest: T-009c buildSite copies exactly the site files, the core modules and today.json (D-010)
+ok 86 - T-009c buildSite copies exactly the site files, the core modules and today.json (D-010)
+  ---
+  duration_ms: 2.718975
+  type: 'test'
+  ...
+# Subtest: T-009d buildSite fails loudly when today.json is missing or a required file is absent (Rule 14)
+ok 87 - T-009d buildSite fails loudly when today.json is missing or a required file is absent (Rule 14)
+  ---
+  duration_ms: 0.769562
+  type: 'test'
+  ...
+# Subtest: T-010a createRefreshState steps through the shortlist when storage fails, and stops at the end (AD-001, SC-5, A-007)
+not ok 88 - T-010a createRefreshState steps through the shortlist when storage fails, and stops at the end (AD-001, SC-5, A-007)
+  ---
+  duration_ms: 0.845388
+  type: 'test'
+  location: '/tmp/redv/tests/t010-amendment-1.test.mjs:26:1'
+  failureType: 'testCodeFailure'
+  error: 'not implemented'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    createRefreshState (file:///tmp/redv/src/core/refresh.js:40:64)
+    TestContext.<anonymous> (file:///tmp/redv/tests/t010-amendment-1.test.mjs:28:15)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: T-010b createRefreshState mirrors each step to working storage and resumes from it (AD-001, SC-5)
+not ok 89 - T-010b createRefreshState mirrors each step to working storage and resumes from it (AD-001, SC-5)
+  ---
+  duration_ms: 0.151902
+  type: 'test'
+  location: '/tmp/redv/tests/t010-amendment-1.test.mjs:39:1'
+  failureType: 'testCodeFailure'
+  error: 'not implemented'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    createRefreshState (file:///tmp/redv/src/core/refresh.js:40:64)
+    TestContext.<anonymous> (file:///tmp/redv/tests/t010-amendment-1.test.mjs:41:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: T-010c the page's 'Pick another' steps through the shortlist when browser storage is unavailable (AD-001, SC-5)
+not ok 90 - T-010c the page's 'Pick another' steps through the shortlist when browser storage is unavailable (AD-001, SC-5)
+  ---
+  duration_ms: 32.614553
+  type: 'test'
+  location: '/tmp/redv/tests/t010-amendment-1.test.mjs:109:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the localStorage getter throws: first click shows the first alternative
+    + actual - expected
+    
+    + 'Album 10'
+    - 'Album 11'
+              ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Album 11'
+  actual: 'Album 10'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/redv/tests/t010-amendment-1.test.mjs:123:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T-010d with working storage the page steps, and a reload keeps the position (SC-5, A-007)
+ok 91 - T-010d with working storage the page steps, and a reload keeps the position (SC-5, A-007)
+  ---
+  duration_ms: 16.897473
+  type: 'test'
+  ...
+# Subtest: T-010i when the day changes at 07:30 with the page open, the new day's pick is shown and Refresh starts again from it (P6-1, D-013, SC-5)
+not ok 92 - T-010i when the day changes at 07:30 with the page open, the new day's pick is shown and Refresh starts again from it (P6-1, D-013, SC-5)
+  ---
+  duration_ms: 19.032692
+  type: 'test'
+  location: '/tmp/redv/tests/t010-amendment-1.test.mjs:157:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    storage is null: 2026-12-01, first alternative
+    + actual - expected
+    
+    + 'Album 10'
+    - 'Album 11'
+              ^
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Album 11'
+  actual: 'Album 10'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/redv/tests/t010-amendment-1.test.mjs:164:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T-010e fetchCollection throws on inconsistent pagination instead of returning a short list (AD-003, Rule 14)
+not ok 93 - T-010e fetchCollection throws on inconsistent pagination instead of returning a short list (AD-003, Rule 14)
+  ---
+  duration_ms: 3.634478
+  type: 'test'
+  location: '/tmp/redv/tests/t010-amendment-1.test.mjs:192:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected rejection: page number differs from the one requested'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    async TestContext.<anonymous> (file:///tmp/redv/tests/t010-amendment-1.test.mjs:200:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T-010f a header-shaped notice line after the first cannot turn another sender's messages into system messages (AD-004)
+not ok 94 - T-010f a header-shaped notice line after the first cannot turn another sender's messages into system messages (AD-004)
+  ---
+  duration_ms: 1.365654
+  type: 'test'
+  location: '/tmp/redv/tests/t010-amendment-1.test.mjs:223:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    message 2 from Ann stays an ordinary message
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/redv/tests/t010-amendment-1.test.mjs:228:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T-010g importChat reports how many messages it treated as system messages (AD-004, D-009, R-028)
+not ok 95 - T-010g importChat reports how many messages it treated as system messages (AD-004, D-009, R-028)
+  ---
+  duration_ms: 2.565007
+  type: 'test'
+  location: '/tmp/redv/tests/t010-amendment-1.test.mjs:245:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    only the real notice is a system message
+    
+    undefined !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/redv/tests/t010-amendment-1.test.mjs:256:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T-010h when the history blocks every album, the relaxed days rotate by the later of last pick and last listen (AD-002, D-004, SC-4)
+not ok 96 - T-010h when the history blocks every album, the relaxed days rotate by the later of last pick and last listen (AD-002, D-004, SC-4)
+  ---
+  duration_ms: 3.184328
+  type: 'test'
+  location: '/tmp/redv/tests/t010-amendment-1.test.mjs:265:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        2,
+    -   1,
+    -   3,
+        2,
+    -   1,
+    -   3,
+        2,
+    +   2,
+    +   2,
+    +   2,
+    +   2
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 2
+    1: 1
+    2: 3
+    3: 2
+    4: 1
+    5: 3
+    6: 2
+  actual:
+    0: 2
+    1: 2
+    2: 2
+    3: 2
+    4: 2
+    5: 2
+    6: 2
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/redv/tests/t010-amendment-1.test.mjs:273:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T-010j with fewer than 11 eligible albums, the whole collection rotates and the shortlist is full (P6-2, D-004, SC-4, SC-5)
+not ok 97 - T-010j with fewer than 11 eligible albums, the whole collection rotates and the shortlist is full (P6-2, D-004, SC-4, SC-5)
+  ---
+  duration_ms: 0.84145
+  type: 'test'
+  location: '/tmp/redv/tests/t010-amendment-1.test.mjs:290:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ten alternatives, least recently heard first
+    + actual - expected
+    
+    + []
+    - [
+    -   2,
+    -   3,
+    -   4,
+    -   5,
+    -   6,
+    -   7,
+    -   8,
+    -   9,
+    -   10,
+    -   11
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 2
+    1: 3
+    2: 4
+    3: 5
+    4: 6
+    5: 7
+    6: 8
+    7: 9
+    8: 10
+    9: 11
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/redv/tests/t010-amendment-1.test.mjs:296:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T-010k in rotation, an album counts from the later of its last pick and its last listen (P6-4, D-004)
+not ok 98 - T-010k in rotation, an album counts from the later of its last pick and its last listen (P6-4, D-004)
+  ---
+  duration_ms: 0.562163
+  type: 'test'
+  location: '/tmp/redv/tests/t010-amendment-1.test.mjs:311:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    album 3 has the oldest later date
+    
+    2 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/redv/tests/t010-amendment-1.test.mjs:321:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: T-010l in rotation, a tie on the later date goes to the album picked longer ago, so the week never repeats (cold read 3, D-004, SC-4)
+not ok 99 - T-010l in rotation, a tie on the later date goes to the album picked longer ago, so the week never repeats (cold read 3, D-004, SC-4)
+  ---
+  duration_ms: 0.552705
+  type: 'test'
+  location: '/tmp/redv/tests/t010-amendment-1.test.mjs:326:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    start 2026-12-01: picks 4,7,5,6,4,7,5 repeat inside the week
+    
+    4 !== 7
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 7
+  actual: 4
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/redv/tests/t010-amendment-1.test.mjs:334:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..99
+# tests 99
+# suites 0
+# pass 87
+# fail 12
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1002.174785

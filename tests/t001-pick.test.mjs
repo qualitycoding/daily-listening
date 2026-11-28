@@ -67,7 +67,8 @@ test("T-001e same input gives the same schedule; schedule shape; constants (SC-1
 });
 
 test("T-001f listened albums within 730 days are never picked or shortlisted (SC-3)", () => {
-  const all = albums(30);
+  // Amended by D-026: 40 albums, so 20 stay eligible, above the relaxed threshold of 11.
+  const all = albums(40);
   const listened = all.slice(0, 20).map((a, i) => ({ date: addDays("2026-12-01", -10 - i * 30), releaseId: a.releaseId }));
   const s = buildSchedule({ albums: all, picks: [], listened, startDate: "2026-12-01", previous: null });
   const blocked = new Set(listened.filter((l) => l.date >= addDays("2026-12-07", -730)).map((l) => l.releaseId));
