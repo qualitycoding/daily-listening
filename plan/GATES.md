@@ -53,7 +53,7 @@ Answer in chat only, with the allowed response and `id:date` pairs. Do not quote
   - the date range covered.
   The unmatched and ambiguous messages are shown to the owner in chat only. They are never written to the gate record or to any file other than the git-ignored `private/import-review.txt`, which is deleted with `private/` (D-023).
 - **Questions:**
-  1. Do the matched counts look right for the last two years, and does the `covers` range start at least 730 days back (or at the chat's first message)?
+  1. Do the matched counts look right for the last two years, and does the `covers` range start at least 730 days back (or is the chat younger than that)? An export that starts later than you expect may have been cut short.
   2. Should any unmatched or ambiguous post be added by release id? Answer as `id:date` pairs only. Please do not quote messages, because the answer is recorded in a public file.
 - **Allowed responses:** `accept`, `accept-with-additions: <id:date, …>`, `re-export: <notes>`, `skip-history`.
 - **Branches:**

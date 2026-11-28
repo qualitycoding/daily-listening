@@ -40,16 +40,16 @@
   gh pr create --base main --title "Re-import listening history" --body "Release ids and dates only; matched <n>, unmatched <n>."   # put the real counts in
   ```
 
-  Never paste importer output or messages into a pull request, commit message or issue. Once the pull request is merged, delete `private/` (R-028).
+  Never paste importer output or messages into a pull request, commit message or issue. Once the pull request is merged, delete `private/` (R-028). The new history takes effect from the next scheduled run.
 - **Re-import monthly.** Refresh choices are remembered only on the device, so an album chosen with Refresh counts as played only after the next chat import. Re-importing about once a month keeps the two-year rule accurate (R-014).
 - **Branch rules on `main`.** If you add a ruleset or branch protection to `main`, list GitHub Actions as a bypass actor. Otherwise the daily data commit is rejected; the job then goes red and stops deploying (R-013).
 - **Bump a pinned action or Node version.** The frozen hygiene tests assert the exact pins (T-008b, T-008f, T-008i). To bump a pin, edit the workflow, the `PINS` table in `tests/t008-hygiene.test.mjs` and `package.json` together, regenerate `tests/FROZEN_MANIFEST.sha256` with `sha256sum tests/*.test.mjs tests/fixtures/* > tests/FROZEN_MANIFEST.sha256`, and open a pull request. This is an owner change to frozen tests (R-020).
-- **Day-50 check.** About 50 days after launch, run `gh api repos/qualitycoding/daily-listening/actions/workflows/daily.yml --jq .state` (expect `active`) and check that the latest scheduled run is under a day old (R-005, R-033).
+- **Day-50 check.** About 50 days after launch, run `gh api repos/qualitycoding/daily-listening/actions/workflows/daily.yml --jq .state` (expect `active`) and check that the latest scheduled run is under a day old: `gh run list --workflow daily.yml --event schedule --limit 1 --json createdAt` (R-005, R-033).
 - **Rotate the Discogs token.** Generate a new token on Discogs, update the `DISCOGS_TOKEN` secret, then dispatch `contract.yml`.
 
 ## Rollback (D-020)
 
-A bad **data** commit (wrong albums) is not reverted, because the push would regenerate the same data. Follow D-020: set `DEPLOY_ENABLED` to `false`; merge a fix pull request that corrects the input and deletes `site/data/today.json`; check the regenerated `site/data/today.json`; set `DEPLOY_ENABLED` to `true`; dispatch `daily.yml` with `regenerate=false`. For a bad **code** change:
+A bad **data** commit (wrong albums) is not reverted, because the push would regenerate the same data. Follow D-020: set `DEPLOY_ENABLED` to `false`; merge a fix pull request that corrects the input and deletes `site/data/today.json`; dispatch `daily.yml` with `regenerate=true` (the merge itself starts no run); check the regenerated `site/data/today.json`; set `DEPLOY_ENABLED` to `true`; dispatch `daily.yml` with `regenerate=false`. For a bad **code** change:
 
 ```bash
 # 1. Find the commit that broke the site.

@@ -32,7 +32,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - `sha256sum -c` prints `OK` for every line;
      - the schema check prints `all entries valid`.
      Also run `git --version`, `gh --version` and `python3 --version` (3.9 or later).
-  3. Re-check the action pins: for each pin in `plan/ENVIRONMENT.md`, `git ls-remote https://github.com/<action>.git refs/tags/<tag>` must print the pinned commit; otherwise halt with `BLOCKED.md` (R-069). Try to read the stores: `git ls-remote https://github.com/qualitycoding/Lessons.git` and the same for `knowledge`. If readable, apply `research/PRIOR_KNOWLEDGE.md` § What the implementer must do, which writes `research/PRIOR_KNOWLEDGE-impl.md`.
+  3. Re-check the action pins: for each row of `plan/ENVIRONMENT.md` § GitHub Actions, `git ls-remote https://github.com/<action>.git refs/tags/<tag>` must print the pinned commit; otherwise halt with `BLOCKED.md` (R-069). Try to read the stores: `git ls-remote https://github.com/qualitycoding/Lessons.git` and the same for `knowledge`. If readable, apply `research/PRIOR_KNOWLEDGE.md` § What the implementer must do, which writes `research/PRIOR_KNOWLEDGE-impl.md`.
   4. Create `EXECUTION_LOG.md` with the header `| UTC time | step | attempt | outcome | commit | note |`, and `DEVIATIONS.md` with the header `| UTC time | step | substitution | reason |`.
   5. Commit and push, then verify the push:
      - `git add EXECUTION_LOG.md DEVIATIONS.md` (plus `research/PRIOR_KNOWLEDGE-impl.md` if written);
@@ -133,7 +133,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
   1. Implement `parseExport`, `normalise`, `matchMessages` and `mergeListened` per D-009.
      - `normalise`: NFKD; strip marks `/\p{M}/gu`; lower-case; `&` becomes ` and `; remove a trailing ` (n)`; replace every character that is not a letter or digit (`/[^\p{L}\p{N}]+/gu`) with a space; collapse spaces; trim; drop a leading `the `.
      - Whole-word containment of a phrase: `(" " + text + " ").includes(" " + phrase + " ")`.
-     - The artist test: the normalised text contains the normalised first artist, or that artist's last word when the word has at least 4 letters.
+     - The artist test: the normalised text contains, as whole words, the normalised first artist, or that artist's last word when the word has at least 4 letters.
      - `mergeListened(existing, matches)` returns `{entries}`; `importChat` adds `importedAt`.
   2. Implement `importChat` per its JSDoc and D-009.
      - An export is inside the tree when `path.relative(repoRoot, path.resolve(exportPath))` does not start with `..` and is not absolute.
@@ -444,7 +444,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - `git push -u origin history-import`;
      - `gh pr create --base main --head history-import --title "Import listening history" --body "Imported from the Daily Listening export; release ids and dates only."`
      If `gh pr create` is refused, give the owner the compare URL `https://github.com/qualitycoding/daily-listening/compare/main...history-import`. The owner merges.
-  5. Delete `../dl-history/private/` (the export and the archive), then run `git worktree remove --force ../dl-history` from the main checkout. Do this after the merge for `accept` and `accept-with-additions`, immediately for `skip-history`, and before using the new file for `re-export`. If deletion is impossible, tell the owner the path.
+  5. The new history takes effect from the next scheduled run (merging data files starts no run, D-025). Delete `../dl-history/private/` (the export and the archive), then run `git worktree remove --force ../dl-history` from the main checkout. Do this after the merge for `accept` and `accept-with-additions`, immediately for `skip-history`, and before using the new file for `re-export`. If deletion is impossible, tell the owner the path.
 - Outputs: `data/listened.json` on `main` (via pull request)
 - Evidence produced: SC-3 enforced on real data
 - Done when:

@@ -76,3 +76,21 @@
 **Totals for pass 1:** 6 falsified (A-003, A-018, A-019, D-009, TP-06, and the D-007/D-014 rationales counted together), 21 unverifiable (each mapped to a mitigation), and the rest confirmed.
 
 **Iteration:** the falsified items led to D-025. Pass 2 re-audits the changed set.
+
+## Pass 2 (changed set)
+
+A fresh agent re-audited the changed set, cold-read it and ran a pre-mortem on it.
+
+**Re-audit verdicts:**
+- A-003, A-019 (including `paths-ignore` semantics from the GitHub workflow-syntax page), D-007, the T-007c amendment, the S-000 pin re-check and the S-REVIEW file-name rule: confirmed.
+- A-018: confirmed, with a wording mismatch that has now been aligned.
+- D-014 rationale: falsified in its wording (keep-alive and day count); corrected.
+- D-009 system-message rule: unverifiable; narrowed to lines starting with the encryption notice, with two passes and `sender: null`.
+- G-004 question 1: falsified as a check; reworded.
+- Day-50 check: given a command.
+
+**Pre-mortem:**
+- One High finding (borderline Medium): after D-025, a D-020 fix merge starts no run. D-020 and OPERATIONS now dispatch a regeneration.
+- No Critical findings.
+
+**Iteration:** these amendments are wording and procedure only, with no test change. A third audit pass (the bound is 3) was not run; the residual is recorded as R-070.
