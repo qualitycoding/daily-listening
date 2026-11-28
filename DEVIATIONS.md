@@ -1,0 +1,3 @@
+| UTC time | step | substitution | reason |
+|---|---|---|---|
+| 2026-11-28T16:54:06Z | S-000 | Node v22.23.5 taken from nodejs.org (checksum verified) into the session scratchpad and put first on PATH, instead of the sandbox default v26.13.0 | the plan pins v22.23.5; the sandbox default differs. The system install is unchanged. |
