@@ -8,3 +8,4 @@
 | 2026-11-28T17:02:41Z | S-005 | 1 | pass | 2c744c2 | T-003, T-004, T-006a-c green |
 | 2026-11-28T17:04:31Z | S-006 | 1 | pass | aa865e1 | T-007 11/11, T-009c-d green |
 | 2026-11-28T17:06:56Z | S-007 | 1 | pass | 7acfa58 | T-009a/b green; no browser run (playwright module not found); G-002 covers it |
+| 2026-11-28T17:07:22Z | S-008 | 1 | pass | 35aa943 | 87/87 pass, freeze OK, workflow push accepted (workflow_scope=yes) |
