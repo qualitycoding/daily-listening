@@ -9,7 +9,7 @@ for case in h i j k; do
   case $case in
     h) printf '01/12/2025, 07:31 - Sam: a\n02/12/2025, 07:31 - Sam: b\n03/12/2025, 07:31 - Sam: c\n' > "$w/data/notes.md" ;;
     i) sed -i 's/"private": true,/"private": true, "dependencies": {"left-pad": "1.3.0"},/' "$w/package.json" ;;
-    j) echo "token: ghp_abcdefghijklmnopqrstuvwxyz0123" > "$w/data/oops.md" ;;
+    j) printf "token: %s%s\n" "gh""p_" "abcdefghijklmnopqrstuvwxyz0123" > "$w/data/oops.md" ;;  # built at run time so this script itself never matches the pattern
     k) echo '{"importedAt":"x","entries":[{"date":"2025-12-01","releaseId":1,"sender":"Sam"}]}' > "$w/data/listened.json" ;;
   esac
   (cd "$w" && git init -q && git add -A -f && git -c user.name=x -c user.email=x@x commit -q -m x)

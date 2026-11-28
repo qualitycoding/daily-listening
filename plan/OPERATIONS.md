@@ -47,13 +47,7 @@ To take the site offline, set the variable `DEPLOY_ENABLED` to `false` and then 
 
 ## Post-release verification
 
-The smoke step in `daily.yml` runs after the deploy job:
-
-```bash
-curl -fsS "<page_url>data/today.json"
-```
-
-It checks that `generatedFor` equals the London date computed by `node -e` with `londonParts`. If not, the step fails.
+The deploy job's "Smoke test" step (Appendix W in `plan/PLAN.md`) fetches `<page_url>data/today.json?run=<run id>` up to 5 times, 30 s apart. It passes when the live `generatedFor` equals the `generatedFor` of the `_site` the build job uploaded, and otherwise fails the job. Freshness for the day is shown on the page itself (the stale label, T-004h).
 
 ## Escalation
 

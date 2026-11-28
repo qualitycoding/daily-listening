@@ -5,11 +5,11 @@
 | Requirement | Tests | Steps |
 |---|---|---|
 | SC-1 deterministic album for a date | T-001b, T-001e, T-004f, T-007a | S-001, S-002, S-005, S-006 |
-| SC-2 reveal at 07:30 London, label before | T-004b, T-004d, T-004e, T-009a | S-001, S-005, S-007, S-012 (owner checklist) |
-| SC-3 no album from the 730-day history | T-001d, T-001f, T-001i, T-002b to T-002i, T-002l | S-002, S-004, S-010 |
+| SC-2 reveal at 07:30 London, label before | T-004b, T-004d, T-004e, T-009a | S-001, S-005, S-007, S-013 (owner checklist) |
+| SC-3 no album from the 730-day history | T-001d, T-001f, T-001i, T-002b to T-002i, T-002l | S-002, S-004, S-012 |
 | SC-4 no repeats until exhausted, then least recent | T-001e, T-001g, T-001j, T-007j | S-002, S-006 |
-| SC-5 refresh through up to 10 alternatives, remembered | T-001e, T-001k, T-003a to T-003e, T-004g, T-009a | S-005, S-007, S-012 |
-| SC-6 always a picture, with fallbacks | T-004i, T-006a to T-006f, T-007f, T-009b | S-003, S-005, S-007, S-012 |
+| SC-5 refresh through up to 10 alternatives, remembered | T-001e, T-001k, T-003a to T-003e, T-004g, T-009a | S-005, S-007, S-013 |
+| SC-6 always a picture, with fallbacks | T-004i, T-006a to T-006f, T-007f, T-009b | S-003, S-005, S-007, S-013 |
 | SC-7 7-day lookahead and reuse | T-001h, T-001i, T-001j, T-004h, T-007b, T-007c, T-007j | S-002, S-006 |
 | SC-8 no token or raw chat anywhere | T-002j, T-002l, T-002n, T-005f, T-007i, T-008e, T-008h, T-008j, T-008k | S-003, S-004, S-006, S-008, S-REVIEW |
 
@@ -36,7 +36,7 @@
 | Operational (startup, configuration errors, exhaustion, shutdown, resume) | T-007b (resume and idempotency), T-007c to T-007e (degraded mode), T-007g (configuration), T-007h (corrupt state), T-007k (atomic writes), T-005d (rate-limit exhaustion). A graceful shutdown has no meaning for a one-shot job: an interrupted run leaves only complete files (T-007k) |
 | Security | T-005f, T-007i, T-008b to T-008e, T-008h to T-008k, T-009a (CSP), T-009b (no `innerHTML`), T-006b, T-006c. Dependency scan: none needed while T-008i holds |
 | Performance | T-001n (500 ms budget on `ubuntu-24.04`, gating) |
-| Deployment (`software.deploys`) | T-008f (permissions, environment, deploy gate, keep-alive). The post-deploy smoke step is in `daily.yml` (S-012). Rollback: D-020, rehearsed in S-012 action 3. Health and monitoring: failed-run e-mail plus the stale banner (T-004h) |
+| Deployment (`software.deploys`) | T-008f (permissions, environment, deploy gate, keep-alive). The post-deploy smoke step is in `daily.yml` (S-013). Rollback: D-020, rehearsed in S-013 action 3. Health and monitoring: failed-run e-mail plus the stale banner (T-004h) |
 
 ## CI platform mapping (3.9)
 

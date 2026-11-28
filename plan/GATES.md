@@ -13,30 +13,32 @@ Each gate record is written from the template in `HANDOFF.md` (§ Gate record) a
   - a diff summary (`git diff --stat` against the generation branch).
 - **Questions:**
   1. May `main` be created from this commit and made the default branch?
-  2. Do you accept that, once `main` exists, the 04:17 and 05:17 UTC schedule starts committing data to `main` (but not deploying, because `DEPLOY_ENABLED` is unset)?
-- **Allowed responses:** `merge`, `hold: <notes>`, `stop`.
+  2. Do you accept the following? Pushing `main` starts a Daily run at once, and from then on the 04:17 and 05:17 UTC schedule commits data to `main` every day. Nothing is deployed while `DEPLOY_ENABLED` is unset.
+- **Allowed responses:** `merge`, `hold: <notes>`, `stop`. Round 2, used only when the implementer cannot set the default branch: `default-branch-set` or `stop`.
 - **Branches:**
-  - `merge` → push `main`, then continue with S-009.
+  - `merge` → S-INTEGRATE actions 3 to 5 (push `main`, set the default branch, check the runs).
+  - `default-branch-set` → continue S-INTEGRATE action 5.
   - `hold` → apply the notes through the normal steps and re-open this gate as round 2.
   - `stop` → `S-RETRO`, `S-KNOW`.
 
 ## G-005: credentials
 
-- **Trigger step:** S-009.
+- **Trigger step:** S-009 (before S-INTEGRATE, because the first push of `main` runs the daily job).
 - **Evidence bundle:** the exact settings to create (names only, never values): Actions secret `DISCOGS_TOKEN` (a Discogs personal access token from https://www.discogs.com/settings/developers) and Actions variable `DISCOGS_USERNAME`.
 - **Questions:**
   1. Have you created the secret and the variable?
   2. Is your Discogs collection public or private? Either works, because the token is always sent.
 - **Allowed responses:** `credentials-set`, `stop`.
 - **Branches:**
-  - `credentials-set` → S-009 continues: dispatch `contract.yml`.
+  - `credentials-set` → S-INTEGRATE.
+  - Round 2 (after a red run in S-INTEGRATE or S-010 caused by a wrong name or token): the same responses.
   - `stop` → `S-RETRO`, `S-KNOW`.
 
 ## G-004: listening history import
 
-- **Trigger step:** S-010.
+- **Trigger step:** S-012.
 - **Evidence bundle:**
-  - the importer's summary (matched, unmatched and ambiguous counts);
+  - the importer's summary (matched, unmatched, ambiguous and added counts);
   - the date range covered;
   - the unmatched and ambiguous messages, shown in chat only and never committed.
 - **Questions:**
@@ -48,15 +50,15 @@ Each gate record is written from the template in `HANDOFF.md` (§ Gate record) a
   - `accept-with-additions` → add the pairs with the importer's `--add` option, then commit.
   - `re-export` → wait for a new file; round 2.
   - `skip-history` → no `data/listened.json`; SC-3 is then vacuous, recorded in `DEVIATIONS.md`.
-- **Precondition:** the owner supplies the export file. If no file arrives, the gate stays open; S-011 and S-012 may continue meanwhile.
+- **Precondition:** the owner attaches the export file to the implementer's session (S-012 action 1). The gate is opened only once the summary exists. Until then S-012 waits and S-013 may proceed. To close the run without history, the owner answers `skip-history`.
 
 ## G-002: first public deployment (external action)
 
-- **Trigger step:** S-012.
+- **Trigger step:** S-013.
 - **Evidence bundle:**
-  - the S-011 run URL and its data commit;
+  - the S-INTEGRATE or S-011 Daily run URL and its data commit;
   - `site/data/today.json` from `main`;
-  - the contract-check output from S-009;
+  - the contract-check output from S-010;
   - the residual risks (R-003, R-004, R-005).
 - **Questions:**
   1. Have you set Settings → Pages → Source to "GitHub Actions" and created the Actions variable `DEPLOY_ENABLED` with value `true`?

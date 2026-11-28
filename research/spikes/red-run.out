@@ -2,7 +2,7 @@ TAP version 13
 # Subtest: T-001b PRNG is deterministic and well-formed (SC-1)
 not ok 1 - T-001b PRNG is deterministic and well-formed (SC-1)
   ---
-  duration_ms: 2.49051
+  duration_ms: 1.969512
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:12:1'
   failureType: 'testCodeFailure'
@@ -19,7 +19,7 @@ not ok 1 - T-001b PRNG is deterministic and well-formed (SC-1)
 # Subtest: T-001c duplicate copies of a release count once, sorted by id (A-017)
 not ok 2 - T-001c duplicate copies of a release count once, sorted by id (A-017)
   ---
-  duration_ms: 0.30011
+  duration_ms: 0.220435
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:29:1'
   failureType: 'testCodeFailure'
@@ -38,7 +38,7 @@ not ok 2 - T-001c duplicate copies of a release count once, sorted by id (A-017)
 # Subtest: T-001d history window covers date-730 to date inclusive (SC-3 boundary)
 not ok 3 - T-001d history window covers date-730 to date inclusive (SC-3 boundary)
   ---
-  duration_ms: 0.156761
+  duration_ms: 0.101838
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:34:1'
   failureType: 'testCodeFailure'
@@ -57,7 +57,7 @@ not ok 3 - T-001d history window covers date-730 to date inclusive (SC-3 boundar
 # Subtest: T-001e same input gives the same schedule; schedule shape; constants (SC-1, SC-3, SC-5, SC-7, A-016)
 not ok 4 - T-001e same input gives the same schedule; schedule shape; constants (SC-1, SC-3, SC-5, SC-7, A-016)
   ---
-  duration_ms: 0.436029
+  duration_ms: 0.262934
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:49:1'
   failureType: 'testCodeFailure'
@@ -76,7 +76,7 @@ not ok 4 - T-001e same input gives the same schedule; schedule shape; constants 
 # Subtest: T-001f listened albums within 730 days are never picked or shortlisted (SC-3)
 not ok 5 - T-001f listened albums within 730 days are never picked or shortlisted (SC-3)
   ---
-  duration_ms: 0.265583
+  duration_ms: 0.15208
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:69:1'
   failureType: 'testCodeFailure'
@@ -97,7 +97,7 @@ not ok 5 - T-001f listened albums within 730 days are never picked or shortliste
 # Subtest: T-001g no album is picked twice until every eligible album has been picked; then least recently picked first (SC-4)
 not ok 6 - T-001g no album is picked twice until every eligible album has been picked; then least recently picked first (SC-4)
   ---
-  duration_ms: 0.188222
+  duration_ms: 0.110703
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:82:1'
   failureType: 'testCodeFailure'
@@ -116,7 +116,7 @@ not ok 6 - T-001g no album is picked twice until every eligible album has been p
 # Subtest: T-001h a published day is reused by later runs while still valid (SC-7)
 not ok 7 - T-001h a published day is reused by later runs while still valid (SC-7)
   ---
-  duration_ms: 0.228934
+  duration_ms: 0.236184
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:100:1'
   failureType: 'testCodeFailure'
@@ -135,7 +135,7 @@ not ok 7 - T-001h a published day is reused by later runs while still valid (SC-
 # Subtest: T-001i a published day is replaced if its album left the collection or entered the history (SC-3, SC-7)
 not ok 8 - T-001i a published day is replaced if its album left the collection or entered the history (SC-3, SC-7)
   ---
-  duration_ms: 0.175075
+  duration_ms: 0.12205
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:111:1'
   failureType: 'testCodeFailure'
@@ -154,7 +154,7 @@ not ok 8 - T-001i a published day is replaced if its album left the collection o
 # Subtest: T-001j missed runs: picks shown for skipped dates are recorded at the next run (SC-7, SC-4)
 not ok 9 - T-001j missed runs: picks shown for skipped dates are recorded at the next run (SC-7, SC-4)
   ---
-  duration_ms: 0.494839
+  duration_ms: 0.346044
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:131:1'
   failureType: 'testCodeFailure'
@@ -173,7 +173,7 @@ not ok 9 - T-001j missed runs: picks shown for skipped dates are recorded at the
 # Subtest: T-001k a collection smaller than the shortlist gives a shorter shortlist, never duplicates
 not ok 10 - T-001k a collection smaller than the shortlist gives a shorter shortlist, never duplicates
   ---
-  duration_ms: 0.392798
+  duration_ms: 0.349421
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:142:1'
   failureType: 'testCodeFailure'
@@ -192,7 +192,7 @@ not ok 10 - T-001k a collection smaller than the shortlist gives a shorter short
 # Subtest: T-001l when the history blocks everything, the least recently listened album is used and the day is marked relaxed
 not ok 11 - T-001l when the history blocks everything, the least recently listened album is used and the day is marked relaxed
   ---
-  duration_ms: 0.247563
+  duration_ms: 0.16734
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:150:1'
   failureType: 'testCodeFailure'
@@ -211,7 +211,7 @@ not ok 11 - T-001l when the history blocks everything, the least recently listen
 # Subtest: T-001m an empty collection is an error, not an empty schedule
 not ok 12 - T-001m an empty collection is an error, not an empty schedule
   ---
-  duration_ms: 1.114663
+  duration_ms: 0.805231
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:162:1'
   failureType: 'testCodeFailure'
@@ -249,7 +249,7 @@ not ok 12 - T-001m an empty collection is an error, not an empty schedule
 # Subtest: T-001n performance: 10,000 albums and 730 days of history schedule in under 500 ms (ubuntu-24.04 runner, 4 vCPU; budget gates the build)
 not ok 13 - T-001n performance: 10,000 albums and 730 days of history schedule in under 500 ms (ubuntu-24.04 runner, 4 vCPU; budget gates the build)
   ---
-  duration_ms: 7.599945
+  duration_ms: 6.578976
   type: 'test'
   location: '/home/claude/daily-listening/tests/t001-pick.test.mjs:166:1'
   failureType: 'testCodeFailure'
@@ -270,7 +270,7 @@ not ok 13 - T-001n performance: 10,000 albums and 730 days of history schedule i
 # Subtest: T-002b iOS export: headers, 12-hour times, continuation lines, U+200E (C-011, C-021)
 not ok 14 - T-002b iOS export: headers, 12-hour times, continuation lines, U+200E (C-011, C-021)
   ---
-  duration_ms: 1.669052
+  duration_ms: 1.223476
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:24:1'
   failureType: 'testCodeFailure'
@@ -287,7 +287,7 @@ not ok 14 - T-002b iOS export: headers, 12-hour times, continuation lines, U+200
 # Subtest: T-002c Android export: dashes, two-digit years, 12-hour pm, system lines (C-011, C-012)
 not ok 15 - T-002c Android export: dashes, two-digit years, 12-hour pm, system lines (C-011, C-012)
   ---
-  duration_ms: 0.270478
+  duration_ms: 0.224668
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:39:1'
   failureType: 'testCodeFailure'
@@ -306,7 +306,7 @@ not ok 15 - T-002c Android export: dashes, two-digit years, 12-hour pm, system l
 # Subtest: T-002d date order: auto-detects month-first exports and rejects contradictory files
 not ok 16 - T-002d date order: auto-detects month-first exports and rejects contradictory files
   ---
-  duration_ms: 0.213719
+  duration_ms: 0.119667
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:50:1'
   failureType: 'testCodeFailure'
@@ -325,7 +325,7 @@ not ok 16 - T-002d date order: auto-detects month-first exports and rejects cont
 # Subtest: T-002e normalise: case, diacritics, punctuation, '&', leading 'the', Discogs '(2)' suffix
 not ok 17 - T-002e normalise: case, diacritics, punctuation, '&', leading 'the', Discogs '(2)' suffix
   ---
-  duration_ms: 0.136519
+  duration_ms: 0.09314
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:61:1'
   failureType: 'testCodeFailure'
@@ -344,7 +344,7 @@ not ok 17 - T-002e normalise: case, diacritics, punctuation, '&', leading 'the',
 # Subtest: T-002f matching needs title and first artist; duplicates of the same title and artist all match; others are reported (A-018)
 not ok 18 - T-002f matching needs title and first artist; duplicates of the same title and artist all match; others are reported (A-018)
   ---
-  duration_ms: 0.307922
+  duration_ms: 0.224031
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:69:1'
   failureType: 'testCodeFailure'
@@ -363,7 +363,7 @@ not ok 18 - T-002f matching needs title and first artist; duplicates of the same
 # Subtest: T-002g artist mentioned only by surname still matches when the surname is the artist's last word
 not ok 19 - T-002g artist mentioned only by surname still matches when the surname is the artist's last word
   ---
-  duration_ms: 0.108978
+  duration_ms: 0.083218
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:83:1'
   failureType: 'testCodeFailure'
@@ -382,7 +382,7 @@ not ok 19 - T-002g artist mentioned only by surname still matches when the surna
 # Subtest: T-002h matching is by whole words; a title found only inside another matched title's words is dropped; separate matches are ambiguous
 not ok 20 - T-002h matching is by whole words; a title found only inside another matched title's words is dropped; separate matches are ambiguous
   ---
-  duration_ms: 0.148908
+  duration_ms: 0.120629
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:88:1'
   failureType: 'testCodeFailure'
@@ -401,7 +401,7 @@ not ok 20 - T-002h matching is by whole words; a title found only inside another
 # Subtest: T-002i system messages never match
 not ok 21 - T-002i system messages never match
   ---
-  duration_ms: 0.146891
+  duration_ms: 0.147366
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:101:1'
   failureType: 'testCodeFailure'
@@ -420,7 +420,7 @@ not ok 21 - T-002i system messages never match
 # Subtest: T-002j merged history holds only {date, releaseId}, sorted and unique: no names or text (SC-8)
 not ok 22 - T-002j merged history holds only {date, releaseId}, sorted and unique: no names or text (SC-8)
   ---
-  duration_ms: 0.382151
+  duration_ms: 0.421633
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:106:1'
   failureType: 'testCodeFailure'
@@ -439,7 +439,7 @@ not ok 22 - T-002j merged history holds only {date, releaseId}, sorted and uniqu
 # Subtest: T-002k malformed input: empty file and a file with no headers give no messages, never a throw
 not ok 23 - T-002k malformed input: empty file and a file with no headers give no messages, never a throw
   ---
-  duration_ms: 0.336321
+  duration_ms: 0.265442
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:115:1'
   failureType: 'testCodeFailure'
@@ -458,7 +458,7 @@ not ok 23 - T-002k malformed input: empty file and a file with no headers give n
 # Subtest: T-002l importChat writes listened.json with only ids and dates, and logs counts (D-009, SC-8)
 not ok 24 - T-002l importChat writes listened.json with only ids and dates, and logs counts (D-009, SC-8)
   ---
-  duration_ms: 1.094668
+  duration_ms: 1.189591
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:131:1'
   failureType: 'testCodeFailure'
@@ -477,7 +477,7 @@ not ok 24 - T-002l importChat writes listened.json with only ids and dates, and 
 # Subtest: T-002m importChat additions: valid ids are added; unknown ids and bad dates are rejected before writing
 not ok 25 - T-002m importChat additions: valid ids are added; unknown ids and bad dates are rejected before writing
   ---
-  duration_ms: 0.751328
+  duration_ms: 0.567258
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:143:1'
   failureType: 'testCodeFailure'
@@ -496,7 +496,7 @@ not ok 25 - T-002m importChat additions: valid ids are added; unknown ids and ba
 # Subtest: T-002n importChat refuses an export inside the working tree unless it is under private/ (SC-8)
 not ok 26 - T-002n importChat refuses an export inside the working tree unless it is under private/ (SC-8)
   ---
-  duration_ms: 1.666352
+  duration_ms: 1.219545
   type: 'test'
   location: '/home/claude/daily-listening/tests/t002-whatsapp.test.mjs:156:1'
   failureType: 'testCodeFailure'
@@ -528,7 +528,7 @@ not ok 26 - T-002n importChat refuses an export inside the working tree unless i
 # Subtest: T-003a index 0 is the pick, then the shortlist in order, each exactly once (SC-5)
 not ok 27 - T-003a index 0 is the pick, then the shortlist in order, each exactly once (SC-5)
   ---
-  duration_ms: 0.987054
+  duration_ms: 0.730045
   type: 'test'
   location: '/home/claude/daily-listening/tests/t003-refresh.test.mjs:10:1'
   failureType: 'testCodeFailure'
@@ -545,7 +545,7 @@ not ok 27 - T-003a index 0 is the pick, then the shortlist in order, each exactl
 # Subtest: T-003b out-of-range indices are rejected
 not ok 28 - T-003b out-of-range indices are rejected
   ---
-  duration_ms: 1.026012
+  duration_ms: 0.677731
   type: 'test'
   location: '/home/claude/daily-listening/tests/t003-refresh.test.mjs:17:1'
   failureType: 'testCodeFailure'
@@ -569,7 +569,7 @@ not ok 28 - T-003b out-of-range indices are rejected
 # Subtest: T-003c the position is remembered per date on this device
 not ok 29 - T-003c the position is remembered per date on this device
   ---
-  duration_ms: 0.194592
+  duration_ms: 0.167587
   type: 'test'
   location: '/home/claude/daily-listening/tests/t003-refresh.test.mjs:23:1'
   failureType: 'testCodeFailure'
@@ -588,7 +588,7 @@ not ok 29 - T-003c the position is remembered per date on this device
 # Subtest: T-003d storage failures and bad stored values fall back to the pick, never throw
 not ok 30 - T-003d storage failures and bad stored values fall back to the pick, never throw
   ---
-  duration_ms: 0.168939
+  duration_ms: 0.111056
   type: 'test'
   location: '/home/claude/daily-listening/tests/t003-refresh.test.mjs:31:1'
   failureType: 'testCodeFailure'
@@ -607,7 +607,7 @@ not ok 30 - T-003d storage failures and bad stored values fall back to the pick,
 # Subtest: T-003e storage key is namespaced and holds only the index
 not ok 31 - T-003e storage key is namespaced and holds only the index
   ---
-  duration_ms: 0.132022
+  duration_ms: 0.086001
   type: 'test'
   location: '/home/claude/daily-listening/tests/t003-refresh.test.mjs:43:1'
   failureType: 'testCodeFailure'
@@ -626,7 +626,7 @@ not ok 31 - T-003e storage key is namespaced and holds only the index
 # Subtest: T-004b London wall clock in GMT and BST and on both change days; constants (C-010)
 not ok 32 - T-004b London wall clock in GMT and BST and on both change days; constants (C-010)
   ---
-  duration_ms: 1.119824
+  duration_ms: 1.220735
   type: 'test'
   location: '/home/claude/daily-listening/tests/t004-time-view.test.mjs:8:1'
   failureType: 'testCodeFailure'
@@ -643,7 +643,7 @@ not ok 32 - T-004b London wall clock in GMT and BST and on both change days; con
 # Subtest: T-004c date arithmetic across months, years and leap days
 not ok 33 - T-004c date arithmetic across months, years and leap days
   ---
-  duration_ms: 0.158129
+  duration_ms: 0.317357
   type: 'test'
   location: '/home/claude/daily-listening/tests/t004-time-view.test.mjs:18:1'
   failureType: 'testCodeFailure'
@@ -662,7 +662,7 @@ not ok 33 - T-004c date arithmetic across months, years and leap days
 # Subtest: T-004d reveal at 07:30:00 London in GMT and BST (SC-2)
 not ok 34 - T-004d reveal at 07:30:00 London in GMT and BST (SC-2)
   ---
-  duration_ms: 0.224455
+  duration_ms: 0.225954
   type: 'test'
   location: '/home/claude/daily-listening/tests/t004-time-view.test.mjs:28:1'
   failureType: 'testCodeFailure'
@@ -681,7 +681,7 @@ not ok 34 - T-004d reveal at 07:30:00 London in GMT and BST (SC-2)
 # Subtest: T-004e view: today from 07:30, yesterday before, labelled (SC-2)
 not ok 35 - T-004e view: today from 07:30, yesterday before, labelled (SC-2)
   ---
-  duration_ms: 0.297075
+  duration_ms: 0.351864
   type: 'test'
   location: '/home/claude/daily-listening/tests/t004-time-view.test.mjs:48:1'
   failureType: 'testCodeFailure'
@@ -701,7 +701,7 @@ not ok 35 - T-004e view: today from 07:30, yesterday before, labelled (SC-2)
 # Subtest: T-004f view is identical for the same data and instant (SC-1)
 not ok 36 - T-004f view is identical for the same data and instant (SC-1)
   ---
-  duration_ms: 0.140114
+  duration_ms: 0.171592
   type: 'test'
   location: '/home/claude/daily-listening/tests/t004-time-view.test.mjs:60:1'
   failureType: 'testCodeFailure'
@@ -721,7 +721,7 @@ not ok 36 - T-004f view is identical for the same data and instant (SC-1)
 # Subtest: T-004g view: refresh index selects the shortlist; canRefresh false at the end (SC-5)
 not ok 37 - T-004g view: refresh index selects the shortlist; canRefresh false at the end (SC-5)
   ---
-  duration_ms: 0.120802
+  duration_ms: 0.199565
   type: 'test'
   location: '/home/claude/daily-listening/tests/t004-time-view.test.mjs:65:1'
   failureType: 'testCodeFailure'
@@ -741,7 +741,7 @@ not ok 37 - T-004g view: refresh index selects the shortlist; canRefresh false a
 # Subtest: T-004h view: when the date is past the published schedule, the last day is shown and marked stale (SC-7)
 not ok 38 - T-004h view: when the date is past the published schedule, the last day is shown and marked stale (SC-7)
   ---
-  duration_ms: 0.233944
+  duration_ms: 0.281102
   type: 'test'
   location: '/home/claude/daily-listening/tests/t004-time-view.test.mjs:75:1'
   failureType: 'testCodeFailure'
@@ -761,7 +761,7 @@ not ok 38 - T-004h view: when the date is past the published schedule, the last 
 # Subtest: T-004i view: image candidates are CAA, then Discogs, then a placeholder (SC-6)
 not ok 39 - T-004i view: image candidates are CAA, then Discogs, then a placeholder (SC-6)
   ---
-  duration_ms: 0.124442
+  duration_ms: 0.172699
   type: 'test'
   location: '/home/claude/daily-listening/tests/t004-time-view.test.mjs:83:1'
   failureType: 'testCodeFailure'
@@ -781,7 +781,7 @@ not ok 39 - T-004i view: image candidates are CAA, then Discogs, then a placehol
 # Subtest: T-004j HTML escaping
 not ok 40 - T-004j HTML escaping
   ---
-  duration_ms: 0.400184
+  duration_ms: 0.501287
   type: 'test'
   location: '/home/claude/daily-listening/tests/t004-time-view.test.mjs:93:1'
   failureType: 'testCodeFailure'
@@ -800,7 +800,7 @@ not ok 40 - T-004j HTML escaping
 # Subtest: T-005a pages through folder 0 with per_page=100, token header and User-Agent (C-001, C-003)
 not ok 41 - T-005a pages through folder 0 with per_page=100, token header and User-Agent (C-001, C-003)
   ---
-  duration_ms: 24.9765
+  duration_ms: 35.665973
   type: 'test'
   location: '/home/claude/daily-listening/tests/t005-discogs.test.mjs:24:1'
   failureType: 'testCodeFailure'
@@ -817,7 +817,7 @@ not ok 41 - T-005a pages through folder 0 with per_page=100, token header and Us
 # Subtest: T-005b field mapping: title, all artists without '(n)' suffix, year 0 as null, spacer images as null (C-004, C-020)
 not ok 42 - T-005b field mapping: title, all artists without '(n)' suffix, year 0 as null, spacer images as null (C-004, C-020)
   ---
-  duration_ms: 0.369123
+  duration_ms: 0.696831
   type: 'test'
   location: '/home/claude/daily-listening/tests/t005-discogs.test.mjs:40:1'
   failureType: 'testCodeFailure'
@@ -836,7 +836,7 @@ not ok 42 - T-005b field mapping: title, all artists without '(n)' suffix, year 
 # Subtest: T-005c throttles to at most one request per second (C-002)
 not ok 43 - T-005c throttles to at most one request per second (C-002)
   ---
-  duration_ms: 0.403827
+  duration_ms: 0.94126
   type: 'test'
   location: '/home/claude/daily-listening/tests/t005-discogs.test.mjs:48:1'
   failureType: 'testCodeFailure'
@@ -855,7 +855,7 @@ not ok 43 - T-005c throttles to at most one request per second (C-002)
 # Subtest: T-005d HTTP 429 is retried after waiting at least 60 s, at most 3 times, then fails loudly (C-002, Rule 14)
 not ok 44 - T-005d HTTP 429 is retried after waiting at least 60 s, at most 3 times, then fails loudly (C-002, Rule 14)
   ---
-  duration_ms: 0.276474
+  duration_ms: 0.661022
   type: 'test'
   location: '/home/claude/daily-listening/tests/t005-discogs.test.mjs:57:1'
   failureType: 'testCodeFailure'
@@ -874,7 +874,7 @@ not ok 44 - T-005d HTTP 429 is retried after waiting at least 60 s, at most 3 ti
 # Subtest: T-005e HTTP 5xx and network errors are retried 3 times with backoff; 401, 403 and 404 fail at once
 not ok 45 - T-005e HTTP 5xx and network errors are retried 3 times with backoff; 401, 403 and 404 fail at once
   ---
-  duration_ms: 0.546029
+  duration_ms: 1.070766
   type: 'test'
   location: '/home/claude/daily-listening/tests/t005-discogs.test.mjs:68:1'
   failureType: 'testCodeFailure'
@@ -893,7 +893,7 @@ not ok 45 - T-005e HTTP 5xx and network errors are retried 3 times with backoff;
 # Subtest: T-005f the token never appears in error messages or stacks (SC-8)
 not ok 46 - T-005f the token never appears in error messages or stacks (SC-8)
   ---
-  duration_ms: 0.63549
+  duration_ms: 1.074734
   type: 'test'
   location: '/home/claude/daily-listening/tests/t005-discogs.test.mjs:78:1'
   failureType: 'testCodeFailure'
@@ -911,7 +911,7 @@ not ok 46 - T-005f the token never appears in error messages or stacks (SC-8)
 # Subtest: T-005g malformed responses fail loudly: non-JSON body, missing pagination, wrong shapes
 not ok 47 - T-005g malformed responses fail loudly: non-JSON body, missing pagination, wrong shapes
   ---
-  duration_ms: 0.618329
+  duration_ms: 1.385894
   type: 'test'
   location: '/home/claude/daily-listening/tests/t005-discogs.test.mjs:90:1'
   failureType: 'testCodeFailure'
@@ -943,7 +943,7 @@ not ok 47 - T-005g malformed responses fail loudly: non-JSON body, missing pagin
 # Subtest: T-005h configuration errors: missing username or token
 not ok 48 - T-005h configuration errors: missing username or token
   ---
-  duration_ms: 0.211948
+  duration_ms: 0.468654
   type: 'test'
   location: '/home/claude/daily-listening/tests/t005-discogs.test.mjs:97:1'
   failureType: 'testCodeFailure'
@@ -975,7 +975,7 @@ not ok 48 - T-005h configuration errors: missing username or token
 # Subtest: T-005i an empty collection is returned as an empty list (the caller decides)
 not ok 49 - T-005i an empty collection is returned as an empty list (the caller decides)
   ---
-  duration_ms: 0.406015
+  duration_ms: 0.711938
   type: 'test'
   location: '/home/claude/daily-listening/tests/t005-discogs.test.mjs:102:1'
   failureType: 'testCodeFailure'
@@ -994,7 +994,7 @@ not ok 49 - T-005i an empty collection is returned as an empty list (the caller 
 # Subtest: T-006a candidate order: CAA front-500, Discogs URL unchanged, placeholder (SC-6, C-005, C-017)
 not ok 50 - T-006a candidate order: CAA front-500, Discogs URL unchanged, placeholder (SC-6, C-005, C-017)
   ---
-  duration_ms: 0.714015
+  duration_ms: 1.152918
   type: 'test'
   location: '/home/claude/daily-listening/tests/t006-images.test.mjs:12:1'
   failureType: 'testCodeFailure'
@@ -1011,7 +1011,7 @@ not ok 50 - T-006a candidate order: CAA front-500, Discogs URL unchanged, placeh
 # Subtest: T-006b an MBID that is not a UUID is ignored (no URL built from untrusted text)
 not ok 51 - T-006b an MBID that is not a UUID is ignored (no URL built from untrusted text)
   ---
-  duration_ms: 0.124086
+  duration_ms: 0.263682
   type: 'test'
   location: '/home/claude/daily-listening/tests/t006-images.test.mjs:20:1'
   failureType: 'testCodeFailure'
@@ -1030,7 +1030,7 @@ not ok 51 - T-006b an MBID that is not a UUID is ignored (no URL built from untr
 # Subtest: T-006c placeholder escapes XML and shows title and artist
 not ok 52 - T-006c placeholder escapes XML and shows title and artist
   ---
-  duration_ms: 0.095579
+  duration_ms: 0.167466
   type: 'test'
   location: '/home/claude/daily-listening/tests/t006-images.test.mjs:24:1'
   failureType: 'testCodeFailure'
@@ -1049,7 +1049,7 @@ not ok 52 - T-006c placeholder escapes XML and shows title and artist
 # Subtest: T-006d MusicBrainz lookup uses the exact Discogs URL form and the User-Agent (C-016)
 not ok 53 - T-006d MusicBrainz lookup uses the exact Discogs URL form and the User-Agent (C-016)
   ---
-  duration_ms: 1.080051
+  duration_ms: 1.563918
   type: 'test'
   location: '/home/claude/daily-listening/tests/t006-images.test.mjs:35:1'
   failureType: 'testCodeFailure'
@@ -1068,7 +1068,7 @@ not ok 53 - T-006d MusicBrainz lookup uses the exact Discogs URL form and the Us
 # Subtest: T-006e 404 and an empty relation list give null; 503 is retried 3 times then null with a warning; other errors throw
 not ok 54 - T-006e 404 and an empty relation list give null; 503 is retried 3 times then null with a warning; other errors throw
   ---
-  duration_ms: 0.212672
+  duration_ms: 0.35577
   type: 'test'
   location: '/home/claude/daily-listening/tests/t006-images.test.mjs:48:1'
   failureType: 'testCodeFailure'
@@ -1087,7 +1087,7 @@ not ok 54 - T-006e 404 and an empty relation list give null; 503 is retried 3 ti
 # Subtest: T-006f resolveMbids: cache reuse, 1.1 s spacing, nulls re-checked after 90 days
 not ok 55 - T-006f resolveMbids: cache reuse, 1.1 s spacing, nulls re-checked after 90 days
   ---
-  duration_ms: 0.197903
+  duration_ms: 0.336179
   type: 'test'
   location: '/home/claude/daily-listening/tests/t006-images.test.mjs:57:1'
   failureType: 'testCodeFailure'
@@ -1106,7 +1106,7 @@ not ok 55 - T-006f resolveMbids: cache reuse, 1.1 s spacing, nulls re-checked af
 # Subtest: T-007a first run writes collection, picks, mbids and today.json with the published shape (D-015)
 not ok 56 - T-007a first run writes collection, picks, mbids and today.json with the published shape (D-015)
   ---
-  duration_ms: 2.556291
+  duration_ms: 2.646431
   type: 'test'
   location: '/home/claude/daily-listening/tests/t007-daily.test.mjs:39:1'
   failureType: 'testCodeFailure'
@@ -1123,7 +1123,7 @@ not ok 56 - T-007a first run writes collection, picks, mbids and today.json with
 # Subtest: T-007b a second run the same day after a live run changes nothing (idempotent resume)
 not ok 57 - T-007b a second run the same day after a live run changes nothing (idempotent resume)
   ---
-  duration_ms: 0.366238
+  duration_ms: 0.411643
   type: 'test'
   location: '/home/claude/daily-listening/tests/t007-daily.test.mjs:56:1'
   failureType: 'testCodeFailure'
@@ -1142,7 +1142,7 @@ not ok 57 - T-007b a second run the same day after a live run changes nothing (i
 # Subtest: T-007c Discogs down: the cached collection is used, today.json still written, exit code 1; the next run retries live
 not ok 58 - T-007c Discogs down: the cached collection is used, today.json still written, exit code 1; the next run retries live
   ---
-  duration_ms: 0.300397
+  duration_ms: 0.313614
   type: 'test'
   location: '/home/claude/daily-listening/tests/t007-daily.test.mjs:67:1'
   failureType: 'testCodeFailure'
@@ -1161,7 +1161,7 @@ not ok 58 - T-007c Discogs down: the cached collection is used, today.json still
 # Subtest: T-007d an empty live collection is treated as a failure, not as an empty schedule
 not ok 59 - T-007d an empty live collection is treated as a failure, not as an empty schedule
   ---
-  duration_ms: 0.262235
+  duration_ms: 0.353399
   type: 'test'
   location: '/home/claude/daily-listening/tests/t007-daily.test.mjs:81:1'
   failureType: 'testCodeFailure'
@@ -1180,7 +1180,7 @@ not ok 59 - T-007d an empty live collection is treated as a failure, not as an e
 # Subtest: T-007e Discogs down with no cache: exit code 1, nothing written
 not ok 60 - T-007e Discogs down with no cache: exit code 1, nothing written
   ---
-  duration_ms: 0.280533
+  duration_ms: 0.330038
   type: 'test'
   location: '/home/claude/daily-listening/tests/t007-daily.test.mjs:90:1'
   failureType: 'testCodeFailure'
@@ -1199,7 +1199,7 @@ not ok 60 - T-007e Discogs down with no cache: exit code 1, nothing written
 # Subtest: T-007f MusicBrainz failures do not fail the run: albums are published without an MBID (SC-6)
 not ok 61 - T-007f MusicBrainz failures do not fail the run: albums are published without an MBID (SC-6)
   ---
-  duration_ms: 0.252038
+  duration_ms: 0.394117
   type: 'test'
   location: '/home/claude/daily-listening/tests/t007-daily.test.mjs:97:1'
   failureType: 'testCodeFailure'
@@ -1218,7 +1218,7 @@ not ok 61 - T-007f MusicBrainz failures do not fail the run: albums are publishe
 # Subtest: T-007g configuration errors give exit code 2 and write nothing
 not ok 62 - T-007g configuration errors give exit code 2 and write nothing
   ---
-  duration_ms: 0.3889
+  duration_ms: 0.3038
   type: 'test'
   location: '/home/claude/daily-listening/tests/t007-daily.test.mjs:106:1'
   failureType: 'testCodeFailure'
@@ -1237,7 +1237,7 @@ not ok 62 - T-007g configuration errors give exit code 2 and write nothing
 # Subtest: T-007h a corrupt state file gives exit code 3 and leaves every file untouched
 not ok 63 - T-007h a corrupt state file gives exit code 3 and leaves every file untouched
   ---
-  duration_ms: 0.227365
+  duration_ms: 0.236267
   type: 'test'
   location: '/home/claude/daily-listening/tests/t007-daily.test.mjs:116:1'
   failureType: 'testCodeFailure'
@@ -1256,7 +1256,7 @@ not ok 63 - T-007h a corrupt state file gives exit code 3 and leaves every file 
 # Subtest: T-007i the token is never written anywhere and never logged (SC-8)
 not ok 64 - T-007i the token is never written anywhere and never logged (SC-8)
   ---
-  duration_ms: 0.418072
+  duration_ms: 0.609323
   type: 'test'
   location: '/home/claude/daily-listening/tests/t007-daily.test.mjs:126:1'
   failureType: 'testCodeFailure'
@@ -1275,7 +1275,7 @@ not ok 64 - T-007i the token is never written anywhere and never logged (SC-8)
 # Subtest: T-007j a week of daily runs: no repeats, each day's shown album recorded once (SC-4, SC-7)
 not ok 65 - T-007j a week of daily runs: no repeats, each day's shown album recorded once (SC-4, SC-7)
   ---
-  duration_ms: 0.620564
+  duration_ms: 0.657191
   type: 'test'
   location: '/home/claude/daily-listening/tests/t007-daily.test.mjs:134:1'
   failureType: 'testCodeFailure'
@@ -1294,7 +1294,7 @@ not ok 65 - T-007j a week of daily runs: no repeats, each day's shown album reco
 # Subtest: T-007k state files are written atomically: no temporary files left behind
 not ok 66 - T-007k state files are written atomically: no temporary files left behind
   ---
-  duration_ms: 0.288841
+  duration_ms: 0.478072
   type: 'test'
   location: '/home/claude/daily-listening/tests/t007-daily.test.mjs:147:1'
   failureType: 'testCodeFailure'
@@ -1313,7 +1313,7 @@ not ok 66 - T-007k state files are written atomically: no temporary files left b
 # Subtest: T-008a the three workflows exist
 not ok 67 - T-008a the three workflows exist
   ---
-  duration_ms: 1.255955
+  duration_ms: 2.147808
   type: 'test'
   location: '/home/claude/daily-listening/tests/t008-hygiene.test.mjs:19:1'
   failureType: 'testCodeFailure'
@@ -1333,7 +1333,7 @@ not ok 67 - T-008a the three workflows exist
 # Subtest: T-008b every action is pinned to the verified commit with its tag as a comment (C-014, 1.3.6)
 not ok 68 - T-008b every action is pinned to the verified commit with its tag as a comment (C-014, 1.3.6)
   ---
-  duration_ms: 0.387552
+  duration_ms: 0.721529
   type: 'test'
   location: '/home/claude/daily-listening/tests/t008-hygiene.test.mjs:21:1'
   failureType: 'testCodeFailure'
@@ -1353,7 +1353,7 @@ not ok 68 - T-008b every action is pinned to the verified commit with its tag as
 # Subtest: T-008c no failure-swallowing idioms and no -latest runner labels (Rule 14, 3.9)
 not ok 69 - T-008c no failure-swallowing idioms and no -latest runner labels (Rule 14, 3.9)
   ---
-  duration_ms: 0.181549
+  duration_ms: 0.398961
   type: 'test'
   location: '/home/claude/daily-listening/tests/t008-hygiene.test.mjs:35:1'
   failureType: 'testCodeFailure'
@@ -1373,7 +1373,7 @@ not ok 69 - T-008c no failure-swallowing idioms and no -latest runner labels (Ru
 # Subtest: T-008d triggers: no pull_request_target anywhere; contract runs on dispatch only; CI has no secrets
 not ok 70 - T-008d triggers: no pull_request_target anywhere; contract runs on dispatch only; CI has no secrets
   ---
-  duration_ms: 0.164495
+  duration_ms: 0.327718
   type: 'test'
   location: '/home/claude/daily-listening/tests/t008-hygiene.test.mjs:45:1'
   failureType: 'testCodeFailure'
@@ -1395,7 +1395,7 @@ not ok 70 - T-008d triggers: no pull_request_target anywhere; contract runs on d
 # Subtest: T-008e the Discogs token is referenced only where needed (SC-8)
 not ok 71 - T-008e the Discogs token is referenced only where needed (SC-8)
   ---
-  duration_ms: 7.00124
+  duration_ms: 12.833591
   type: 'test'
   location: '/home/claude/daily-listening/tests/t008-hygiene.test.mjs:52:1'
   failureType: 'testCodeFailure'
@@ -1428,7 +1428,7 @@ not ok 71 - T-008e the Discogs token is referenced only where needed (SC-8)
 # Subtest: T-008f daily.yml: schedule, dispatch with regenerate input, push to main, concurrency, least privilege, deploy job gated by DEPLOY_ENABLED, keep-alive (D-007, D-010, D-021)
 not ok 72 - T-008f daily.yml: schedule, dispatch with regenerate input, push to main, concurrency, least privilege, deploy job gated by DEPLOY_ENABLED, keep-alive (D-007, D-010, D-021)
   ---
-  duration_ms: 0.170922
+  duration_ms: 0.329201
   type: 'test'
   location: '/home/claude/daily-listening/tests/t008-hygiene.test.mjs:58:1'
   failureType: 'testCodeFailure'
@@ -1450,7 +1450,7 @@ not ok 72 - T-008f daily.yml: schedule, dispatch with regenerate input, push to 
 # Subtest: T-008g ci.yml runs the suite and the freeze check on pull requests and pushes
 not ok 73 - T-008g ci.yml runs the suite and the freeze check on pull requests and pushes
   ---
-  duration_ms: 0.14651
+  duration_ms: 0.261557
   type: 'test'
   location: '/home/claude/daily-listening/tests/t008-hygiene.test.mjs:68:1'
   failureType: 'testCodeFailure'
@@ -1472,31 +1472,31 @@ not ok 73 - T-008g ci.yml runs the suite and the freeze check on pull requests a
 # Subtest: T-008h no raw chat export is tracked: no file outside tests/fixtures and research/spikes (synthetic samples) has 3 or more WhatsApp header lines (SC-8)
 ok 74 - T-008h no raw chat export is tracked: no file outside tests/fixtures and research/spikes (synthetic samples) has 3 or more WhatsApp header lines (SC-8)
   ---
-  duration_ms: 5.252836
+  duration_ms: 10.774424
   type: 'test'
   ...
 # Subtest: T-008i .gitignore keeps exports and build output out; no dependencies in package.json (D-001)
 ok 75 - T-008i .gitignore keeps exports and build output out; no dependencies in package.json (D-001)
   ---
-  duration_ms: 0.374327
+  duration_ms: 0.401816
   type: 'test'
   ...
 # Subtest: T-008j tracked files contain no credential patterns (SC-8)
 ok 76 - T-008j tracked files contain no credential patterns (SC-8)
   ---
-  duration_ms: 5.088869
+  duration_ms: 8.569386
   type: 'test'
   ...
 # Subtest: T-008k committed history files hold only the allowed fields (SC-8, D-009)
 ok 77 - T-008k committed history files hold only the allowed fields (SC-8, D-009)
   ---
-  duration_ms: 0.221961
+  duration_ms: 0.43543
   type: 'test'
   ...
 # Subtest: T-009a index.html: module script, refresh button, image, attribution, CSP (D-008, D-013)
 not ok 78 - T-009a index.html: module script, refresh button, image, attribution, CSP (D-008, D-013)
   ---
-  duration_ms: 1.141456
+  duration_ms: 1.447743
   type: 'test'
   location: '/home/claude/daily-listening/tests/t009-site.test.mjs:14:1'
   failureType: 'testCodeFailure'
@@ -1516,7 +1516,7 @@ not ok 78 - T-009a index.html: module script, refresh button, image, attribution
 # Subtest: T-009b app.js imports only the shared core and never uses innerHTML (XSS)
 not ok 79 - T-009b app.js imports only the shared core and never uses innerHTML (XSS)
   ---
-  duration_ms: 0.209923
+  duration_ms: 0.279699
   type: 'test'
   location: '/home/claude/daily-listening/tests/t009-site.test.mjs:27:1'
   failureType: 'testCodeFailure'
@@ -1538,7 +1538,7 @@ not ok 79 - T-009b app.js imports only the shared core and never uses innerHTML 
 # Subtest: T-009c buildSite copies exactly the site files, the core modules and today.json (D-010)
 not ok 80 - T-009c buildSite copies exactly the site files, the core modules and today.json (D-010)
   ---
-  duration_ms: 1.686567
+  duration_ms: 1.932512
   type: 'test'
   location: '/home/claude/daily-listening/tests/t009-site.test.mjs:38:1'
   failureType: 'testCodeFailure'
@@ -1557,7 +1557,7 @@ not ok 80 - T-009c buildSite copies exactly the site files, the core modules and
 # Subtest: T-009d buildSite fails loudly when today.json is missing or a required file is absent (Rule 14)
 not ok 81 - T-009d buildSite fails loudly when today.json is missing or a required file is absent (Rule 14)
   ---
-  duration_ms: 0.746094
+  duration_ms: 0.790914
   type: 'test'
   location: '/home/claude/daily-listening/tests/t009-site.test.mjs:52:1'
   failureType: 'testCodeFailure'
@@ -1594,5 +1594,5 @@ not ok 81 - T-009d buildSite fails loudly when today.json is missing or a requir
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 619.143411
+# duration_ms 739.465428
 exit 1

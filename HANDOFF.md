@@ -22,6 +22,7 @@ Build a GitHub Pages app, `qualitycoding/daily-listening`, that shows one album 
 8. `plan/TRACEABILITY.md`.
 9. `plan/OPERATIONS.md`.
 10. `plan/TEMPLATES.md`.
+11. `.checkpoints/state.json` (the planning diagnostic).
 
 Then read every `GATE-*.md` at the repository root, if any exist. Any gate marked `OPEN` means you are halted.
 
@@ -51,17 +52,18 @@ Before implementation the suite is red, except for the four guard tests named in
 | S-008 | Workflows and README | |
 | S-REVIEW | Code review | |
 | S-ADVERSARIAL | Adversarial review | |
+| S-009 | Credentials | G-005 |
 | S-INTEGRATE | Create `main` | G-INT |
-| S-009 | Credentials and live contract check | G-005 |
-| S-011 | First data run, no deployment | |
-| S-010 | Import the listening history | G-004 |
-| S-012 | First public deployment | G-002 |
+| S-010 | Live contract check | |
+| S-011 | Confirm the daily data run | |
+| S-012 | Import the listening history | G-004 |
+| S-013 | First public deployment | G-002 |
 | S-RETRO | Retrospective | |
 | S-KNOW | Push lessons and knowledge | G-003 |
 
-S-001, S-003 and S-004 may run in parallel after S-000. S-005 may run in parallel with S-002.
+S-001, S-003 and S-004 may run in parallel after S-000. S-005 may run in parallel with S-002. S-012 and S-013 may run in parallel after S-011.
 
-The plan begins with `S-000`. It includes `S-INTEGRATE`, which is moved before the deployment steps (D-011, 3.12 item 7), and it ends with the closing steps `S-RETRO` and `S-KNOW`.
+The plan begins with `S-000`. It includes `S-INTEGRATE`, which is moved before the live steps (D-011, D-021), and it ends with the closing steps `S-RETRO` and `S-KNOW`.
 
 While halted at a gate, you may continue any step that does not depend on that gate's outcome. Never take an external or irreversible action (`G-002`) without sign-off.
 
@@ -140,6 +142,105 @@ While halted at a gate, you may continue any step that does not depend on that g
     * **Implementer.** `HANDOFF.md` restates this rule verbatim (3.5).
 
 Rule 15 is not restated: this plan uses no reference material (nothing is compared against or learned from in the deliverable).
+
+### Durable surface for this plan
+
+Section 1.5 below speaks of a persistent mount. In this plan the durable surface is the remote implementation branch on GitHub (`.checkpoints/state.json`, `durable_surface`): push after every green step and treat the local disk as disposable.
+
+### Severity rubric (Global Rule 4, verbatim)
+4. **Severity Rubric** `[All]` (used in Phases 1, 4, and 5). Apply every line whose tag matches an active profile.
+   * **Critical:**
+     * `[All]` Data loss or corruption; silently wrong results; unrecoverable state; a verification that reported success without having run (swallowed failure, missing artifact, non-gating budget — Rule 14), which is treated as a silently wrong result.
+     * `[software]` Security exposure.
+     * `[math, publication]` A false theorem, lemma, or derivation intended for publication.
+     * `[computational, publication]` A wrong published number or figure; a headline result that cannot be reproduced.
+     * `[publication]` Fabricated, altered, or misattributed data, images, or citations; undisclosed AI use where the venue requires disclosure; plagiarism.
+   * **High:**
+     * `[All]` The implementer is blocked or forced to guess; a frozen test proves invalid.
+     * `[software]` A feature fails with no workaround.
+     * `[math, publication]` A rigor gap a referee would treat as fatal; loss of novelty (prior art found).
+     * `[publication]` A figure contradicts the text; the manuscript violates venue requirements in a way that forces desk rejection.
+   * **Medium:**
+     * `[All]` Degraded behavior or presentation with a documented workaround.
+     * `[publication]` A non-fatal referee objection; a missing but recoverable citation.
+   * **Low:**
+     * `[All]` Cosmetic, typographic, or documentation-only.
+
+   A finding that matches lines at more than one severity takes the highest.
+
+### Code review steps (software-ci 3.8, items 1 and 2, verbatim)
+1. **`S-REVIEW` Traditional code review (T2).** Reviews the full diff of the implementation branch for:
+   * bad code and anti-patterns: dead code, duplication, hidden mutation, unclear naming, unjustified complexity, leaked abstractions;
+   * untested code: every new code path maps to at least one frozen test; coverage gaps are named, not waved through;
+   * security issues and vulnerabilities: injection, unsafe file and memory handling, secrets in code or config, unsafe deserialization, missing input validation at boundaries;
+   * outdated or superseded dependencies: every dependency is checked against its current release and deprecation notices (fixed-date wording per the timeless-skill-writing principle — compare versions, not "latest").
+
+   Findings are severity-classified per Global Rule 4. Critical/High findings are fixed before any later delivery step proceeds. Output: `reviews/CODE_REVIEW.md`, with every finding linked to its fix commit or to a `R-###` risk entry if accepted.
+2. **`S-ADVERSARIAL` Adversarial review (T2 or T1).** Tries to break the application. It challenges the assumptions the code embodies (including every `A-###` expressed in code), throws hostile and malformed input at every boundary, exercises abuse and misuse flows, probes resource exhaustion and error-handling paths, and simulates dependency failure modes. Every confirmed break becomes either a new frozen test (via the Phase 2 machinery) or a documented accepted risk with severity per Rule 4; Critical/High breaks block release. Output: `reviews/ADVERSARIAL_REVIEW.md`.
+
+### Adding a test after freeze (the "Phase 2 machinery": 2B.3, 2B.5 and 2E, verbatim)
+
+To add a test after freeze:
+1. Write `TEST_CHALLENGE.md` naming the new test and the break it covers, and halt for the planner's amendment (2E.4). The planner unfreezes, adds the test, red-verifies it against the code before the fix, and re-freezes.
+2. Then fix the code.
+
+The rules the planner applies:
+
+3. **Generate Tests** (`T-###`) `[software]`: Tests are derived from the Success Criteria and cited claims. Each test:
+   * has a docstring citing the requirement, claim, and statement IDs it enforces;
+   * uses deterministic inputs (fixed seeds, fixed clocks, recorded fixtures; no live network);
+   * states explicit tolerances and their justification for any numeric assertion (`[computational]` derived from the discretization error estimate, conditioning, or machine epsilon; never chosen arbitrarily);
+   * covers boundary cases, invalid input, and failure/recovery paths, not just the happy path.
+
+   **Required categories** `[software]`:
+   * **Unit tests.**
+   * **Integration tests.**
+   * **Operational tests:** startup, configuration errors, resource exhaustion, graceful shutdown, and resume after interruption.
+   * **Security tests**, per the threat model: input validation, authentication and authorization boundaries, secret handling, and a dependency vulnerability scan command.
+   * **Performance tests**, against the intake targets, with a pinned benchmark harness and stated variance tolerance.
+   * `[software, if software.deploys]` **Deployment tests:** a staging deploy smoke test, a rollback test, and health-check and monitoring-alert tests.
+
+
+5. **Red Verification** `[software]`: Run the suite. Every test must fail cleanly against the stubs (assertion or not-implemented errors), never from syntax errors, missing fixtures, or broken test code. Fix the tests until this holds.
+
+### 2E Traceability & Freeze `[All]`
+1. **Traceability:** Fill `plan/TRACEABILITY.md` so that:
+   * `[All]` every Success Criterion maps to at least one test or statement, and every test maps to a requirement;
+   * `[math]` every `M-###` maps to a deliverable location;
+   * `[computational, publication]` every `F-###` maps to a deliverable location;
+   * `[publication]` every manuscript claim maps back to evidence.
+2. **Freeze:** Write SHA-256 hashes to `tests/FROZEN_MANIFEST.sha256` for:
+   * all applicable test files and fixtures;
+   * `math/STATEMENTS.md` and `math/NOTATION.md` (if present);
+   * `figures/SPEC.md` (if present);
+   * `manuscript/OUTLINE.md` and `manuscript/CHECKLIST.md` (if present).
+
+   Add a `FROZEN — DO NOT MODIFY` header to each test file. Add a CI check (or a documented verification command such as `sha256sum -c tests/FROZEN_MANIFEST.sha256`) that fails if any hash changes. Commit.
+3. **Immutability Rule:** Implementing agents cannot modify, skip, mark as expected-failure, or weaken frozen tests. `[math]` They cannot upgrade a statement's evidence class without the evidence that class requires. Downgrading an evidence class is permitted when evidence fails, provided it is logged in `DEVIATIONS.md` and the wording is changed to match.
+4. **Test Challenge Rule:** If a frozen test or statement is found invalid during planning, discard the freeze and return to Phase 1 (re-research the claim behind it), then redo Phases 2–4. If found invalid during implementation, the implementer halts and writes `TEST_CHALLENGE.md` (item ID, evidence, proposed fix). The planning agent then runs an **amendment**: it re-runs only the challenged item and everything that depends on it (found through `plan/TRACEABILITY.md`), starting from the earliest phase the challenge affects (usually re-researching the claim in Phase 1), then re-freezes, re-runs the Phase 3.6 cold read and a Phase 4 pre-mortem round on the changed steps, and records the amendment as a decision `D-###`. The protocol is re-run from Phase 0 only if the challenge invalidates the Goal, Profiles, or Success Criteria.
+
+### Command and pin verification (1.3.6, verbatim)
+#### 1.3.6 Command & Pin Verification `[All]`
+
+Before any literal command, flag, or version pin enters `plan/PLAN.md` or `plan/ENVIRONMENT.md`:
+
+1. **Pins must exist.** Every pinned version (tool, package, action, tag) is looked up at planning time against its registry or tag list; the lookup result (and, for git tags, the commit hash) is recorded in `plan/ENVIRONMENT.md`. A pin that does not exist is replaced before freeze — never "fix at implementation time". If only pre-releases exist for a required tool, the plan either pins the pre-release *and says so explicitly*, or chooses a different tool.
+2. **Commands must be verified.** Every literal command in the plan is either (a) executed in a planning spike under `research/spikes/` with its output committed, or (b) verified against the *pinned version's own* documentation, with the doc locator recorded in `research/SOURCES.md`. "Worked on another version" is not verification: flags, config-file locations, and output paths are version-specific (e.g., an option that moved from the CLI into a config file between releases).
+3. **Tool config is part of the pin.** Where a tool reads a config file, the plan specifies the config file's name, location, and contents (or a generator command), and the spike or doc check confirms the tool reads it.
+4. **Unverifiable invocations** are removed or replaced with a verified alternative; if neither is possible, the step carries an explicit spike as its first action and a decision rule for the spike failing.
+
+### Integration (3.12, verbatim)
+### 3.12 Integration `[All]`
+Work that stays on `impl-<run_id>` is not delivered: default-branch CI never sees it, and the next plan starts from a stale base. Every plan includes step `S-INTEGRATE` after all delivery, review, listening and learner-trial steps, and before `S-RETRO`.
+
+1. **Base check.** Fetch the default branch. If it has moved since the generation branch was cut, merge it into `impl-<run_id>`, then re-run the full frozen suite and the freeze-manifest check. A conflict in a frozen file is a `TEST_CHALLENGE.md` (2E.4), never resolved by editing the test.
+2. **Planning artifacts.** `plan/DECISIONS.md` records, as a `D-###` made at planning time, which planning artifacts travel to the default branch (default: `HANDOFF.md`, `plan/`, `tests/`, `EXECUTION_LOG.md`, `DEVIATIONS.md`) and which stay on the generation and implementation branches only (default: `research/`, `premortem/`, `.checkpoints/`, `lessons/`, `knowledge/`, and `RETROSPECTIVE.md`, which is written after this step). Neither branch is deleted; the pull request description links to both.
+3. **Route `pull-request`.** Open a pull request from `impl-<run_id>` to the default branch. Its description lists the steps completed, the gate records, the deviations and the review reports. Wait for every required check to finish; a failing, missing or pending required check fails this step. The implementer does not merge. **Done when:** the pull request exists, every required check is green on its head commit, and its URL is in `EXECUTION_LOG.md`.
+4. **Route `merge-after-gate`.** Do everything in item 3, then halt at `G-INT` with the pull request URL, the check results and a diff summary. Allowed responses: `merge`, `hold: <notes>`, `stop`. On `merge`, merge without squashing (`EXECUTION_LOG.md` cites the step commits by hash), verify with `ls-remote` that the default branch contains the head commit, and wait for the default-branch CI run on the merge commit. **Done when:** that run is green, or its failure is recorded and reported as a failure of this step.
+5. **Route `leave-on-branch`.** Record the reason and the head commit in `EXECUTION_LOG.md`. `RETROSPECTIVE.md` states that the work is not on the default branch.
+6. **No default branch yet.** The plan names the branch that becomes the default and creates it in `S-INTEGRATE` under route `merge-after-gate`. Setting a default branch is a repository setting and is probed in 0.1.
+7. **Deployment needed earlier.** When a step before `S-INTEGRATE` needs the work deployed from the default branch (for example a learner trial on a site published from it), the plan either moves `S-INTEGRATE` before that step or deploys a preview from the implementation branch. The choice is a `D-###`.
+8. **Never.** No force-push to the default branch, no bypass of branch protection, and no merge with a required check skipped or pending.
 
 ### Human gates and the gate record (3.3)
 Each module read may define gates of its own (for example the listening gate of 3.10 and `G-LEARN` of 3.11); `plan/GATES.md` defines every one. Gates are pre-planned so the implementer never improvises a question. While halted at a gate, the implementer may continue any step that does not depend on the gate's outcome, but never an external or irreversible action (`G-002`). `G-003` always applies. If no other gate applies (e.g., a `software`-only plan with no external release), record "no other gates required" with justification.

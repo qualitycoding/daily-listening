@@ -12,7 +12,7 @@ Every pin below was checked to exist at planning time (1.3.6). Evidence is in `r
 | Third-party npm packages | none (D-001). There is no lockfile because there are no dependencies; `package.json` is the manifest | T-008i |
 | Python | 3.13 on the planner's side only, for `scripts/check_knowledge_schema.py` and the planning tools; `ubuntu-24.04` runners ship Python 3 | sandbox `python3 --version` → 3.13.18 |
 | `sha256sum` | GNU coreutils on `ubuntu-24.04` and in the sandbox | `research/spikes/freeze-check.out` |
-| `git`, `gh` | as installed on the runner image; the implementer prints `git --version` and `gh --version` in S-000 | — |
+| `git`, `gh` | as installed in the implementer's environment; S-000 action 2 prints `git --version` and `gh --version` | — |
 
 ## GitHub Actions
 
@@ -23,7 +23,7 @@ Every pin below was checked to exist at planning time (1.3.6). Evidence is in `r
 | `actions/upload-pages-artifact` | `fc324d3547104276b827a68afc52ff2a11cc49c9` | v5.0.0 | same |
 | `actions/deploy-pages` | `368f82528645a54fb793d4d04e342629a3f51346` | v5.0.1 | same; README at the tag gives the permissions |
 
-**Runner label:** `ubuntu-24.04` only (software-ci 3.9 item 2). The label is not existence-checked from this sandbox, because the runner-images listing could not be fetched. S-000 checks it with a first CI run (`ci.yml` on the implementation branch's pull request). If that run's `Set up job` log does not show an Ubuntu 24.04 image, S-000 halts with `BLOCKED.md`. The image version printed in the log is recorded in `EXECUTION_LOG.md`.
+**Runner label:** `ubuntu-24.04` only (software-ci 3.9 item 2). The label could not be existence-checked from the planning sandbox, because the runner-images listing could not be fetched. The first `ci.yml` run on `main` (S-INTEGRATE action 5) is the check: if its `Set up job` log does not show an Ubuntu 24.04 image, halt with `BLOCKED.md`. The image version printed in that log is recorded in `EXECUTION_LOG.md`.
 
 **CI matrix (3.9):** one job, `ubuntu-24.04` x64. The deliverable is a static web page plus a Node script that only ever runs on GitHub-hosted Linux, so there is nothing to build per platform. Browser coverage is handled by D-018, and the waivers are recorded in D-019.
 
@@ -32,7 +32,7 @@ Every pin below was checked to exist at planning time (1.3.6). Evidence is in `r
 ```bash
 node --version                      # must print v22.23.5
 npm --version
-node --test "tests/*.test.mjs"      # must report "# tests 81" (red against stubs before implementation)
+node --test --test-reporter=tap "tests/*.test.mjs"   # must print "# tests 81" (red against stubs, 4 guards pass, D-017)
 sha256sum -c tests/FROZEN_MANIFEST.sha256
 python3 scripts/check_knowledge_schema.py
 ```
@@ -53,3 +53,5 @@ In the planning sandbox:
 | Workflow permissions | default `GITHUB_TOKEN` permissions may stay read-only; each job declares what it needs | — | — |
 
 No sandbox target exists for Discogs. Dry runs use the recorded fixtures in `tests/`.
+
+**Implementer's GitHub credential.** It must push branches, including workflow files (the `workflow` permission); read `qualitycoding/Lessons` and `qualitycoding/knowledge`; and use `gh api`, `gh workflow run` and `gh pr create` on `qualitycoding/daily-listening`. S-000 probes each one. The fallbacks are in `plan/PLAN.md` (§ GitHub access).

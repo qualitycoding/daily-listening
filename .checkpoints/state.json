@@ -1,7 +1,7 @@
 {
   "run_id": "gen-20261128T001500Z-daily-listening",
   "branch": "gen-20261128T001500Z-daily-listening",
-  "sequence": 3,
+  "sequence": 4,
   "protocol_versions": {
     "protocols/planning-protocol.md": "core v4.0",
     "protocols/modules/software-ci.md": "v1.0",
@@ -50,12 +50,12 @@
   },
   "tier_substitutions": [],
   "phase": "3",
-  "subphase": "3.5",
+  "subphase": "3.6-pass1",
   "rounds": {
     "research": 5,
     "exploration": 0,
     "proof_review": 0,
-    "cold_read": 0,
+    "cold_read": 1,
     "premortem": 0,
     "audit": 0
   },
@@ -88,7 +88,7 @@
   ],
   "artifacts": {
     ".gitignore": "83fb1aa037e7b80d3b5d8b1fa75ffbc1590a648017363d7c3ead7d573b14af85",
-    "HANDOFF.md": "78bb44105fbb918b1bf76ddba4ff56e23b7ac9e525014120a45e16081af238d4",
+    "HANDOFF.md": "3fd69f2a70a3422b9b154c8acf8c2d220a3f75d40ffd52f55f0c176d1de79815",
     "knowledge/K-20261128T002000Z-discogs-token-auth.md": "8fb47b9ef5bc184b908b69849b54f5a7ceff739927a629d880edc87bc7e60a52",
     "knowledge/K-20261128T002001Z-discogs-rate-limit.md": "ee5395ca1f051cc12752c92d8d10829be1d0b748f1b51bb22eebb9657b03fca8",
     "knowledge/K-20261128T002002Z-discogs-collection-endpoint.md": "e8baa34ca4b7977066cfb4af4ef9e1ce51bca2cac1093f5b6e8feeac693185db",
@@ -118,17 +118,19 @@
     "lessons/L-20261128T004000Z-whatsapp-spike-missed-12-hour.md": "f110ea72aa93bdf201fb18d8ec6e63131090040737cd7368eed54d88915842b1",
     "lessons/L-20261128T004100Z-personal-wiki-page-cited-as-docs.md": "f1cbd5400f31dc4cc92ec0060809661df20f440d485b7cbc2ae514e3c543058c",
     "lessons/L-20261128T012000Z-node-test-directory-argument.md": "e258f13f835d87e0375050daaabfc8aa36669b947302006eaf1cb26d85fcba68",
+    "lessons/L-20261128T014500Z-planted-secret-in-negative-control.md": "b9c0ae2060bdeffa0fe8aee96ea84f4565f4c65fc240d7bac65f492f07e65830",
     "package.json": "fa682aa735afc17ed437f6bdef96c909b3fec9877f5d85a5c5f23928bc44d809",
-    "plan/ASSUMPTIONS.md": "67abeac19e6aa85292a0a3d82f5552d8d27e3bc549f961a9996c4274fa2f5e4c",
-    "plan/DECISIONS.md": "f08d489a8ea258163c3322b8833a69897b7198ba6d24a8be690c96fcd13ab53a",
-    "plan/ENVIRONMENT.md": "93b57dd2560067dd1dfd152bddf665476c0e2f621c4dd66a38c34d36c49c7e38",
-    "plan/GATES.md": "3c53c324dcd132577c3974852d4edaad2316a09b59a9364e364c36b6cd39ce47",
-    "plan/OPERATIONS.md": "14a9267211f4bac2b11e99b6b7091eed388839b84739b7653324c0749af0a3fb",
-    "plan/PLAN.md": "9ad4f818858112f400af7ad2f977871934157b137c2dca8ff64b27a0b56943bb",
+    "plan/ASSUMPTIONS.md": "a428a564b6e1fd2ce301467f411986ca348cee9855ee6ce686a5d0b01d8fecdd",
+    "plan/DECISIONS.md": "4bfd47149532c76708141d144fd8fc6215cea5f88950874b100b56f9e09aae5b",
+    "plan/ENVIRONMENT.md": "d10aa2f651768651cc2675663997a5a1af18d2c1dffad25de06801dc928d417b",
+    "plan/GATES.md": "92cab339ca8bd7f3d64a1f3ef083fe2adf59f9c80a820f4faae3ad0b7858be01",
+    "plan/OPERATIONS.md": "55142adfd9d48ed722e01c0ec05ffbf2fe1326371e62cb8d047e67f4f811fb10",
+    "plan/PLAN.md": "b6f72eee448ed55acf42cda063eaa4b8686eb5b4cd820ffa108c48d63cd5bd64",
     "plan/PROFILE.md": "83b23fd13d6ce735d38351443db5ef879324b6c695db4e4dd657b3606a3fbfed",
     "plan/TEMPLATES.md": "bf76b90fefdadad32892cf678341e27672aaf95e359e510d6b23c313ef8defa7",
-    "plan/TRACEABILITY.md": "828a20bc70f2aa17fc59a4c9700349b8ab2a316cc70ddc63c5245f73b3e535cb",
-    "premortem/RISK_REGISTER.md": "b6493f08ad8af185179c86ccbf46135fdb189e070f26d517c21a4ea1b45e9219",
+    "plan/TRACEABILITY.md": "8d07617f3f7d86146eeee66c96db86610aa5133ac6b449e1fc0468247a866604",
+    "premortem/COLD_READ.md": "d0e5c92f3e93338c1b881d477372d767468da2199efb531857f99ad6740d80cf",
+    "premortem/RISK_REGISTER.md": "79b2077ec7d5ee7e936c0cf0aeafd03ecebb9fe0b2ffc0860b71ab14dd4646ce",
     "research/PRIOR_KNOWLEDGE.md": "ac5ec95c36b2ececcd9096bd4370e84de4d47e7560047f3a3edd09ca82149741",
     "research/QUESTIONS.md": "0eb4de74723b7ae2fbc72ded0fe2785992e44d2bf615b869010c208799ed26e7",
     "research/SOURCES.md": "bb608dd5ffa109f5c5f15b4cb9059388ee538a59e4e34c7bbc6e3c3782ebd0f4",
@@ -139,13 +141,14 @@
     "research/rounds/round-4.md": "bf2cf16508a33821a134b55c8840567950494cb86796ba1075b64565d85433cd",
     "research/rounds/round-5.md": "caf14e05e2771aebd25a80253fe2f277f8081bf7c06ad5f1b82674479f92a392",
     "research/spikes/action-tags.txt": "9f7b2062a6b164b36024f9fdc75ad147974984bcc5f39f143998538cda5453d3",
+    "research/spikes/appendix-w-hygiene.out": "d11c6e80e135b90928b66c4e2a18ff1c09892bddab1c551be738a43983baf5ab",
     "research/spikes/build_claims.py": "4547e9743e9a35273d92744885d3a0bdea7bb1c061acb30427bc9cf9f5492354",
     "research/spikes/build_register.py": "cfa1072a8a735b4bef8ed03cd903d1ad116b47a5a13e626ede5020e4442cb285",
     "research/spikes/freeze-check.out": "a9bcb319890fe640b1f17732704f1346e56bcee9bb8e6fd3c62e862048a2c14f",
-    "research/spikes/guard-negative-controls.out": "c925878fe2ed129c3b2c9653674c6f1e37d417a99d6d2f3a6de551d27ba09a53",
-    "research/spikes/guard-negative-controls.sh": "f08e0d910b0a91703827c8188db1a8e173b8677801041b16a0a43831150e3950",
+    "research/spikes/guard-negative-controls.out": "eefa5b644351d2830716c4044c7917d8c3d3867f82b91484b1bb85fa5301ddf0",
+    "research/spikes/guard-negative-controls.sh": "fb783c81f72a2f881d38114cb4a88f7ec9efa3071d2b7b569ad0010082b1785d",
     "research/spikes/reachability.out": "740a731cbe5b2a483593c433af9a37eb5d53a2d1dd9a4e3ca238c9cb526aae3d",
-    "research/spikes/red-run.out": "f372759cf05b617dd02cc84ca3fe09c371fc23ee665eb268a09775c431325725",
+    "research/spikes/red-run.out": "be272ed0a00d16a5978a1befb5a0547adf9b1411fc83c3fcdb454110ff0adfe1",
     "research/spikes/spike-london-time.mjs": "64148ba56aa68d033559381f74fd22ebe83fe95237001e9ad2d77b2399041c03",
     "research/spikes/spike-london-time.out": "e1bf306b8f99772f28610844ff68933ee50370f7b303825675c81ca8faa2ac59",
     "research/spikes/spike-whatsapp-regex-2.mjs": "27035fb312440b70ce3a16c89804230515ce1055c5a728f4099d427f26bd6015",
@@ -162,9 +165,9 @@
     "src/core/view.js": "e74f99e4a1f2cbbac593030b6ef9c19ec66d4aad80542aabc3ba04bdaecc38f5",
     "src/node/build-site.js": "d5a0837762fc44418bbd7e6f053e73b9ec0c31dc2bbbb350c79e399dcc956354",
     "src/node/daily.js": "2e1a23571194d8b6223889ce25432fad3631067d16cc455cc24f75a02151bc1f",
-    "src/node/discogs.js": "448c11fa5b4489a452bf6fc3b9a40707323ddec0d41346ac109ee2431ed83edf",
+    "src/node/discogs.js": "c0afd80a42e3a9d8ad74571075b457601c1bd223ac032cfa069f45fad4774fbf",
     "src/node/import-chat.js": "f57f4a2bf3ff12703340c9755bdd8cff80ea08aa6944324169514386cbde41f5",
-    "src/node/musicbrainz.js": "44fc9b65a7465c99110c8d4646c76bbf422b2109b8b83c8274fe3a019de18234",
+    "src/node/musicbrainz.js": "af07525dd6eec3bd1e1ae12c578e5061b27ba7a24da923a0e615726ae6afa036",
     "src/node/whatsapp.js": "fd06f36736d2f350fbea7fc79513629ce0d30ac5bb89055dbf029fe06b05066f",
     "tests/FROZEN_MANIFEST.sha256": "beb30209aadc991fd6561468a159e3d68c471598e388bee3b104df10d4648bde",
     "tests/fixtures/chat-android.txt": "cad2cdaf5a05ef77d148f2b3aa255411fad7ce6e5a796ce89d739a9e8f542b8e",
@@ -195,7 +198,9 @@
   "lessons_loaded": [],
   "lessons_recorded": [
     "L-20261128T004000Z-whatsapp-spike-missed-12-hour",
-    "L-20261128T004100Z-personal-wiki-page-cited-as-docs"
+    "L-20261128T004100Z-personal-wiki-page-cited-as-docs",
+    "L-20261128T012000Z-node-test-directory-argument",
+    "L-20261128T014500Z-planted-secret-in-negative-control"
   ],
   "knowledge_added": [
     "K-20261128T002000Z-discogs-token-auth",
@@ -224,5 +229,5 @@
     "K-20261128T002023Z-actions-enable-workflow-endpoint",
     "K-20261128T005900Z-source-register-daily-listening"
   ],
-  "updated_at": "2026-11-28T00:35:42Z"
+  "updated_at": "2026-11-28T00:48:48Z"
 }
