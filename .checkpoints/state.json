@@ -1,7 +1,7 @@
 {
   "run_id": "gen-20261128T001500Z-daily-listening",
   "branch": "gen-20261128T001500Z-daily-listening",
-  "sequence": 18,
+  "sequence": 21,
   "protocol_versions": {
     "protocols/planning-protocol.md": "core v4.0",
     "protocols/modules/software-ci.md": "v1.0",
@@ -69,14 +69,13 @@
     "2B",
     "2E",
     "3",
+    "4",
     "4.1",
     "4.4",
     "4.7",
     "5"
   ],
-  "pending": [
-    "4"
-  ],
+  "pending": [],
   "not_applicable": [
     "0.3.3",
     "0.3.4",
@@ -129,19 +128,20 @@
     "lessons/L-20261128T150100Z-ios-system-lines-have-a-sender.md": "0cfe4954c6a50cdeb3be919e8870d099f9d3ddaa77d0db77da1c40e634589831",
     "lessons/L-20261128T150200Z-records-not-updated-when-design-changed.md": "55b778c31f1c2f45818650f7015babc389d8f1519b83640d956089f92bc3dd84",
     "lessons/L-20261128T150300Z-url-resolution-of-repo-paths.md": "cfc066a3d7404abb6633084f81efa5baa1e1d226fd9e0bace339efd075a3d66c",
+    "lessons/L-20261128T165500Z-checkpoint-status-not-verified-after-write.md": "ebfa9c6b624df7ab53262ac80dc96d4ea2c46d1b089b51810213f73b8fb5ce27",
     "package.json": "fa682aa735afc17ed437f6bdef96c909b3fec9877f5d85a5c5f23928bc44d809",
     "plan/ASSUMPTIONS.md": "aac4eb5742ba04241d65581b7784e8dc03e0c26eb3d703abe0098d5d4c363d7c",
     "plan/DECISIONS.md": "63764c4352c60ae868625431ae70915ad6193e671d5e28f0c801d19d87fc4834",
     "plan/ENVIRONMENT.md": "0eb7f0d84b205979ab7e9e35436d790fc12f5f9627c57755a1baadbe675918d4",
     "plan/GATES.md": "2e4b47cfee4a2d6886617b8b6724b95b69d39408def5479e9bcb1979bc0b8ed0",
     "plan/OPERATIONS.md": "3bea9b82956f0dde704d7855b5910dc6e691b5b9672729fd748b7c9755d4b10a",
-    "plan/PLAN.md": "103ab0951e74d9500f13a2e3602a0cd4506e2766d1b5dbdf5e7572ab1a6f46d9",
+    "plan/PLAN.md": "c9b7ad5e44ff81d97dd954cabb189cff60e8431077aa218032cc9b774a10119e",
     "plan/PROFILE.md": "01c959a13c74add8828efc796168b6f9f259e3819f6fde4c08741f6ce57f6a3e",
     "plan/TEMPLATES.md": "bf76b90fefdadad32892cf678341e27672aaf95e359e510d6b23c313ef8defa7",
     "plan/TRACEABILITY.md": "5c197817940f8976bd1c29cfdfc51e94662a5affbeb900064c7b7b61f1b3998a",
     "premortem/ASSUMPTION_AUDIT.md": "2aba932fac9b4751fcd2c75d988ffe3c46132b4d3b10e812eded75e1333289b0",
     "premortem/COLD_READ.md": "3a7354da9dc10397618352e8c0035e339371e0f3140be1c416d06a73b6dba01f",
-    "premortem/RISK_REGISTER.md": "ac7e0baec01f7d9d980e68cf0aaa5b64b91bf98de14ffa5e09e557cb9278a692",
+    "premortem/RISK_REGISTER.md": "9b09972e73bd5d5c5c0323d8f9bf64df7445eedd262e9eae4dc93fd34d1099bf",
     "premortem/round-1.md": "28047af24c0df273842689e1b5ac5c6f890fbee4e659e520061e97f8884fdb02",
     "premortem/round-2.md": "acfe3f0529ee56d49ed3744302cbec756248952e5700434ea2074a07b17d7993",
     "premortem/round-3.md": "fc51a0794698c97d6337d4307f5c434a6614b26d6413b360fe3d14d690217d93",
@@ -229,7 +229,8 @@
     "L-20261128T150000Z-fallback-argument-not-checked-in-degraded-mode",
     "L-20261128T150100Z-ios-system-lines-have-a-sender",
     "L-20261128T150200Z-records-not-updated-when-design-changed",
-    "L-20261128T150300Z-url-resolution-of-repo-paths"
+    "L-20261128T150300Z-url-resolution-of-repo-paths",
+    "L-20261128T165500Z-checkpoint-status-not-verified-after-write"
   ],
   "knowledge_added": [
     "K-20261128T002000Z-discogs-token-auth",
@@ -260,6 +261,6 @@
     "K-20261128T150400Z-ios-export-system-line-sender",
     "K-20261128T150500Z-node-url-resolution-of-file-names"
   ],
-  "updated_at": "2026-11-28T16:45:04Z",
-  "status": "READY (D1 accepted by owner)"
+  "updated_at": "2026-11-28T16:50:38Z",
+  "status": "READY (D1 accepted by the owner on 2026-11-28 16:44 Europe/London)"
 }
