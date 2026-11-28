@@ -19,3 +19,4 @@
 | 2026-11-28T23:40:48Z | S-013 | 1 | note | 8768f3f | deploy run 46202560208 green (smoke: live data for 2026-11-28); rehearsal run 46202631904 green; G-002 round 2 (checklist) opened |
 | 2026-11-28T23:40:48Z | S-012 | 1 | note | 8768f3f | import run locally: matched 45, unmatched 1239, ambiguous 5, system 50; G-004 opened |
 | 2026-11-28T23:46:00Z | S-013 | 1 | pass | bee0716 | G-002 round 2 checklist-passed (owner, chat); deploy and rehearsal runs green |
+| 2026-11-28T23:47:43Z | S-012 | 1 | note | 9bd7311 | G-004 accept (owner, chat); pull request https://github.com/qualitycoding/daily-listening/pull/1 opened with data/listened.json only; waiting for the owner to merge |
