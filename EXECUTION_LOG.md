@@ -4,3 +4,4 @@
 | 2026-11-28T16:57:13Z | S-001 | 1 | pass | c3de198 | T-001b, T-004b/c/d green |
 | 2026-11-28T16:57:44Z | S-002 | 1 | pass | 5b633eb | T-001 14/14 green incl T-001n |
 | 2026-11-28T16:59:18Z | S-003 | 1 | pass | b4c3bab | T-005 9/9, T-006d-f 3/3; contract-cli exits 2 on missing config |
+| 2026-11-28T17:01:34Z | S-004 | 1 | pass | 649a0c2 | T-002 15/15 green |
