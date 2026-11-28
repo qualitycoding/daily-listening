@@ -82,7 +82,7 @@ While halted at a gate, you may continue any step that does not depend on that g
 
 Every code change after S-INTEGRATE reaches `main` by pull request. The owner merges; the implementer never merges.
 1. `git fetch origin main && git worktree add ../dl-fix-<n> -B fix-<n> origin/main`.
-2. Make the change there, limited to deliverable paths (`src/`, `site/`, `.github/`, `README.md`, `package.json`, and `tests/` only through an amendment). For a D-020 data rollback, `data/` and `site/data/` are also allowed, and for a history re-import `data/listened.json` (OPERATIONS § Routine tasks). Branch from the current `main` and get it merged before the next 04:17 UTC run; if the daily run changes the same files first, re-create the branch from the new `main` and redo the change. Run the full suite (TAP) and the freeze check; both must pass.
+2. Make the change there, limited to deliverable paths (`src/`, `site/`, `.github/`, `README.md`, `package.json`, and `tests/` only through an amendment). For a D-020 data rollback, `data/` and `site/data/` are also allowed. A history re-import during this run is S-012; the OPERATIONS § Routine tasks recipe is for after the run. Branch from the current `main` and get it merged before the next 04:17 UTC run; if the daily run changes the same files first, re-create the branch from the new `main` and redo the change. Run the full suite (TAP) and the freeze check; both must pass.
 3. Commit, push `fix-<n>` and run `gh pr create --base main --head fix-<n>`. If that is refused, give the owner the compare URL.
 4. After the merge, run `git worktree remove ../dl-fix-<n>`, and record the fix commit in `EXECUTION_LOG.md` on the implementation branch.
 

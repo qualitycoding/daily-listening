@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|
 | F-1 | R-047 | new | High | plausible | mitigated |
 | F-2 | R-041 | residual (R-030) | High | remote | mitigated (T-008h and T-008j amended) |
-| F-3 | R-027 (amended) | residual (R-027) | High | remote | mitigated (T-009b asserts `lateDays` and `collectionAgeDays` in app.js) |
+| F-3 | R-027 (row amended in the register) | residual (R-027) | High | remote | mitigated (T-009b asserts `lateDays` and `collectionAgeDays` in app.js) |
 | F-4 | R-042 | residual (R-028) | Critical | remote | mitigated (T-002l amended) |
 | F-5 | R-043 | residual (R-029) | Critical | remote | mitigated |
 | F-6 | R-040 | new | Medium | plausible | mitigated (T-002o) |

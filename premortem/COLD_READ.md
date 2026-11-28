@@ -119,3 +119,12 @@ A dry run and a mechanical pass were scoped to `git diff c8fd93c 7c84a07`.
   - G-002 rounds numbered by purpose, with a `settings-fixed` branch;
   - round-2 N-7 wording;
   - TRACEABILITY citations.
+
+## Re-read after pre-mortem round 3 (D-024)
+
+One agent ran both passes, scoped to `git diff 7c84a07 02dbbd9`.
+- **Items found:** 4. All were fixed:
+  - the OPERATIONS re-import recipe was rewritten: no duplicate import, the count check comes before `git add`, the suite runs before commit, and it is scoped to after the run;
+  - HANDOFF Fixes no longer points re-imports at OPERATIONS;
+  - the R-027 row names T-009b.
+- **Mechanical checks:** all passed.
