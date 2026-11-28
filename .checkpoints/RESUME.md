@@ -1,13 +1,13 @@
 # Resume note
 
-**Where things stand:** Phases 1 to 3.5 are drafted: research done, tests frozen and red-verified, PLAN, GATES, HANDOFF, TRACEABILITY, OPERATIONS written.
+**Where things stand:** Phase 5 is complete. The plan status is BLOCKED — HUMAN DECISION REQUIRED, with one decision, D1 (R-063), in the status header of `plan/PLAN.md`.
 
-**Next action:** 4.7 assumption audit with a fresh agent, then Phase 5 final check. Pre-mortem did not converge (R-063): the plan status will be BLOCKED pending the owner decision.
+**Next action:** apply the owner's answer to D1.
+- **(a) accept:** change the status header to READY, set `R-063` to `accepted (owner)`, commit and push.
+- **(b) one more round:** run one pre-mortem round scoped to R-056, R-057 and R-058, then repeat Phase 5.
 
-**Open questions:** whether Discogs cover images display without authentication (C-005, `research/claims.json`); whether GitHub's schedule documentation says exactly what C-008 records.
+**Open questions:** none besides D1.
 
-**Candidate decisions:** none outside `plan/DECISIONS.md` yet; the design leanings are in `research/rounds/round-1.md` (R3 gaps).
+**Do not redo:** research, the freeze, cold reads, pre-mortem rounds 1 to 5 or the audit.
 
-**Do not redo:** the action pin checks (`research/spikes/action-tags.txt`), and the time and regex spikes (`research/spikes/*.out`). Live Discogs, MusicBrainz and Cover Art Archive calls cannot run in this sandbox; do not retry them.
-
-**Human answers still to apply:** none; the only answer (repository name) is in A-001.
+**Human answers still to apply:** D1.

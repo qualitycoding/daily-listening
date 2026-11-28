@@ -1,6 +1,27 @@
 # Plan: daily-listening
 
-<!-- STATUS HEADER: written in Phase 5 -->
+**Status: BLOCKED — HUMAN DECISION REQUIRED** (decision D1 below; everything else is ready)
+
+- **Profiles:** `software` (`software.deploys = true`). Rigour `standard`. Environment `ephemeral`.
+- **Claims:** 24 in total: 7 verified, 10 corroborated, 4 single-source, 3 inferred.
+- **Tests:** 87 frozen.
+  - Unit: t001 to t006, 60 tests.
+  - Integration and operational: t002l to t002o and t007, 15.
+  - Security and deployment hygiene: t008, 12.
+  - Site and build: t009, 4.
+  - Performance: T-001n, inside the unit count.
+- **Steps:** 19 (S-000 to S-008, S-REVIEW, S-ADVERSARIAL, S-009, S-INTEGRATE, S-010 to S-013, S-RETRO, S-KNOW).
+- **Gates:** G-INT, G-005, G-004, G-002 and G-003, plus G-HIST, which opens only on a leak.
+- **Reviews planned:** S-REVIEW and S-ADVERSARIAL. S-MUTATE is opted out (D-019).
+- **Risks:** 70 (17 Critical, 10 High, 25 Medium, 18 Low).
+  - 54 mitigated, 14 accepted, 1 speculative.
+  - 1 open: R-063.
+- **Assumption audit (pass 1 rows):** 33 confirmed, 8 falsified (all amended under D-025), 23 unverifiable (each mapped to a mitigation).
+
+**D1 (R-063).** The pre-mortem reached its 5-round limit. Round 5 found three Critical findings, all at remote likelihood (R-056, R-057, R-058), and they were mitigated by plan text. No further round was allowed to review those mitigations. The owner's options:
+- (a) accept the round-5 mitigations as written, and the plan becomes READY;
+- (b) authorise one more pre-mortem round on them.
+
 
 Read `HANDOFF.md` first. Paths are relative to the repository root. Every step appends one line per attempt to `EXECUTION_LOG.md`, and pushes after it turns green (Rule 6).
 

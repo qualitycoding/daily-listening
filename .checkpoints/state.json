@@ -1,7 +1,7 @@
 {
   "run_id": "gen-20261128T001500Z-daily-listening",
   "branch": "gen-20261128T001500Z-daily-listening",
-  "sequence": 16,
+  "sequence": 17,
   "protocol_versions": {
     "protocols/planning-protocol.md": "core v4.0",
     "protocols/modules/software-ci.md": "v1.0",
@@ -50,7 +50,7 @@
   },
   "tier_substitutions": [],
   "phase": "5",
-  "subphase": "5.1",
+  "subphase": "5.4",
   "rounds": {
     "research": 5,
     "exploration": 0,
@@ -71,11 +71,11 @@
     "3",
     "4.1",
     "4.4",
-    "4.7"
+    "4.7",
+    "5"
   ],
   "pending": [
-    "4",
-    "5"
+    "4"
   ],
   "not_applicable": [
     "0.3.3",
@@ -135,7 +135,7 @@
     "plan/ENVIRONMENT.md": "0eb7f0d84b205979ab7e9e35436d790fc12f5f9627c57755a1baadbe675918d4",
     "plan/GATES.md": "2e4b47cfee4a2d6886617b8b6724b95b69d39408def5479e9bcb1979bc0b8ed0",
     "plan/OPERATIONS.md": "3bea9b82956f0dde704d7855b5910dc6e691b5b9672729fd748b7c9755d4b10a",
-    "plan/PLAN.md": "8de6cf131794262a1ac4bf94a8006fc857b8a529b97a8a8a437e1289d20519ef",
+    "plan/PLAN.md": "103ab0951e74d9500f13a2e3602a0cd4506e2766d1b5dbdf5e7572ab1a6f46d9",
     "plan/PROFILE.md": "01c959a13c74add8828efc796168b6f9f259e3819f6fde4c08741f6ce57f6a3e",
     "plan/TEMPLATES.md": "bf76b90fefdadad32892cf678341e27672aaf95e359e510d6b23c313ef8defa7",
     "plan/TRACEABILITY.md": "5c197817940f8976bd1c29cfdfc51e94662a5affbeb900064c7b7b61f1b3998a",
@@ -260,5 +260,6 @@
     "K-20261128T150400Z-ios-export-system-line-sender",
     "K-20261128T150500Z-node-url-resolution-of-file-names"
   ],
-  "updated_at": "2026-11-28T15:41:18Z"
+  "updated_at": "2026-11-28T15:42:10Z",
+  "status": "BLOCKED \u2014 HUMAN DECISION REQUIRED (R-063)"
 }
