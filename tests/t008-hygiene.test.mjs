@@ -73,7 +73,8 @@ test("T-008g ci.yml runs the suite and the freeze check on pull requests and pus
 
 test("T-008h no raw chat export is tracked: no file outside tests/fixtures and research/spikes (synthetic samples) has 3 or more WhatsApp header lines (SC-8)", () => {
   const RE = /^\u200e?\[?\d{1,2}\/\d{1,2}\/\d{2,4},?\s\d{1,2}:\d{2}/;
-  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("tests/fixtures/") && !f.startsWith("research/spikes/"));
+  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("tests/fixtures/") && !f.startsWith("research/spikes/") && !f.startsWith("data/") && !f.startsWith("site/data/"));
+  // data/ and site/data/ are bot-written and schema-checked (T-008k); see R-041.
   for (const f of files) {
     const buf = readFileSync(new URL(f, root));
     if (buf.includes(0)) continue;
@@ -93,7 +94,8 @@ test("T-008i .gitignore keeps exports and build output out; no dependencies in p
 
 test("T-008j tracked files contain no credential patterns (SC-8)", () => {
   const SECRET = /github_pat_[A-Za-z0-9_]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|Discogs token=[A-Za-z0-9]{20,}/;
-  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
+  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("data/") && !f.startsWith("site/data/"));
+  // Bot-written data can hold signed image URLs that look like tokens (R-041); T-008k checks its shape.
   for (const f of files) {
     const buf = readFileSync(new URL(f, root));
     if (buf.includes(0)) continue;

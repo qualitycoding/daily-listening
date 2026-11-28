@@ -106,3 +106,16 @@ A dry run and a mechanical pass were scoped to `git diff cd19cc1 a76f4b6`.
   - the data-rollback recipe deletes `site/data/today.json` through a fix PR;
   - the round-1 count and the guard-script comment corrected.
 - **Not re-verified:** these fixes have not had another re-read. They are recorded as R-026 and handed to pre-mortem round 2.
+
+## Re-read after pre-mortem round 2 (D-024)
+
+A dry run and a mechanical pass were scoped to `git diff c8fd93c 7c84a07`.
+- **Items found:** 7 from the dry run and 4 from the mechanical check. All were fixed before round 3's hardening.
+- **Fixes:**
+  - the OPERATIONS re-import runs on a branch, with the check after `git add`;
+  - HANDOFF Fixes allows `data/listened.json` for re-imports;
+  - the review-file wording;
+  - the G-005 and G-004 GitHub-channel rule (answer counts; a new G-005 round on a leak; G-HIST defined);
+  - G-002 rounds numbered by purpose, with a `settings-fixed` branch;
+  - round-2 N-7 wording;
+  - TRACEABILITY citations.

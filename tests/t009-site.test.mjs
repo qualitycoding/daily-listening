@@ -33,6 +33,8 @@ test("T-009b app.js imports only the shared core and never uses innerHTML (XSS)"
   assert.ok(!a.includes("innerHTML") && !a.includes("outerHTML") && !a.includes("insertAdjacentHTML") && !a.includes("document.write"));
   assert.match(a, /onerror|addEventListener\(\s*["']error["']/, "image error fallback wired");
   assert.match(a, /data\/today\.json/);
+  assert.match(a, /lateDays/, "lateness is shown (R-015)");
+  assert.match(a, /collectionAgeDays/, "collection age is shown (R-027)");
 });
 
 test("T-009c buildSite copies exactly the site files, the core modules and today.json (D-010)", async () => {

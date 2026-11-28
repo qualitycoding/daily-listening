@@ -24,6 +24,13 @@ for (const raw of readFileSync(exportPath, "utf8").split(/\r?\n/)) {
   }
   else if (line.length >= 12) texts.add(line);
 }
+// Binary or NUL-containing staged files cannot be scanned as text, so they fail the check (R-009, F-12 in round 3).
+const numstat = execFileSync("git", ["-C", repoDir, "diff", "--cached", "--numstat", "--no-color"], { encoding: "utf8", maxBuffer: 1 << 28 });
+const binary = numstat.split("\n").filter((l) => /^-\t-\t/.test(l)).map((l) => l.split("\t")[2]).filter((f) => !f.startsWith("tests/fixtures/"));
+if (binary.length) {
+  for (const f of binary) console.log(`binary file staged, cannot be checked: ${f}`);
+  process.exit(1);
+}
 const diff = execFileSync("git", ["-C", repoDir, "diff", "--cached", "--unified=0", "--no-color"], { encoding: "utf8", maxBuffer: 1 << 28 });
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const senderRes = [...senders].map((n) => new RegExp(`(^|[^\\p{L}\\p{N}])${esc(n)}($|[^\\p{L}\\p{N}])`, "u"));

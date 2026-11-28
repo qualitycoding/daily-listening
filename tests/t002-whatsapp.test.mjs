@@ -138,6 +138,20 @@ test("T-002l importChat writes listened.json with only ids and dates, and logs c
   assert.ok(l.entries.every((e) => Object.keys(e).sort().join() === "date,releaseId"));
   assert.ok(!readFileSync(join(w.dataDir, "listened.json"), "utf8").includes("Sam"));
   assert.ok(logs.some((s) => /matched/i.test(s)));
+  for (const s of logs) {
+    assert.match(s, /^(matched \d+, unmatched \d+, ambiguous \d+, added \d+|covers \d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2})$/, "log carries only the two summary lines (R-028)");
+    assert.ok(!/Sam|Jo\b|Something I do not own/.test(s), "no sender or message text in the log");
+  }
+  assert.ok(Array.isArray(r.reviewLines));
+  assert.ok(r.reviewLines.some((l) => l.includes("Something I do not own")), "unmatched messages are returned for the private review file");
+});
+
+test("T-002o importChat refuses an export in which no message header is recognised, and writes nothing (R-040)", async () => {
+  const w = importWorld();
+  const bad = join(w.repoRoot, "private", "dotted.txt");
+  writeFileSync(bad, "01.12.2025, 07:31 - Sam: Kind of Blue - Miles Davis\n02.12.2025, 07:31 - Sam: Low - Bowie\n");
+  await assert.rejects(importChat({ exportPath: bad, dataDir: w.dataDir, repoRoot: w.repoRoot, now: new Date("2026-11-28T10:00:00Z"), log: () => {} }), /no messages recognised/i);
+  assert.ok(!existsSync(join(w.dataDir, "listened.json")));
 });
 
 test("T-002m importChat additions: valid ids are added; unknown ids and bad dates are rejected before writing", async () => {

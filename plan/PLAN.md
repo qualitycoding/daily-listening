@@ -28,7 +28,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - Otherwise: `git fetch origin gen-20261128T001500Z-daily-listening && git checkout -b impl-gen-20261128T001500Z-daily-listening origin/gen-20261128T001500Z-daily-listening`.
   2. Run every command in `plan/ENVIRONMENT.md` § Setup commands. Expected results:
      - `node --version` prints `v22.23.5`;
-     - the TAP test run prints `# tests 85` and `# pass 5`, and the passing tests are T-008h, T-008i, T-008j, T-008k and T-008l (D-017);
+     - the TAP test run prints `# tests 86` and `# pass 5`, and the passing tests are T-008h, T-008i, T-008j, T-008k and T-008l (D-017);
      - `sha256sum -c` prints `OK` for every line;
      - the schema check prints `all entries valid`.
      Also run `git --version`, `gh --version` and `python3 --version` (3.9 or later).
@@ -261,12 +261,12 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - the owner's settings: the DISCOGS_TOKEN secret, the DISCOGS_USERNAME and DEPLOY_ENABLED variables, and the Pages source;
      - how to import the chat history;
      - a pointer to `plan/OPERATIONS.md`.
-  3. `git add -A` (T-008 reads `git ls-files`), then `node --test --test-reporter=tap "tests/*.test.mjs"`: it must print `# tests 85` and `# fail 0`.
+  3. `git add -A` (T-008 reads `git ls-files`), then `node --test --test-reporter=tap "tests/*.test.mjs"`: it must print `# tests 86` and `# fail 0`.
   4. `sha256sum -c tests/FROZEN_MANIFEST.sha256`
   5. Commit and push. The push of workflow files is the `workflow`-permission test: if it is refused, halt with `BLOCKED.md`.
 - Outputs: the three workflow files and `README.md`
 - Evidence produced: the full suite green (T-008 included)
-- Done when: `# tests 85` and `# fail 0`; the freeze check is OK; the push succeeded
+- Done when: `# tests 86` and `# fail 0`; the freeze check is OK; the push succeeded
 - Checkpoint: `S-008 pass`
 - On failure: fix and retry
 - Gate: none
@@ -280,7 +280,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Depends on: S-008
 - Inputs: `git diff origin/gen-20261128T001500Z-daily-listening...HEAD`; the frozen tests
 - Actions:
-  1. Review per `HANDOFF.md` § Code review steps item 1, plus the British-English check on `README.md` and page text (D-012), plus a check that no test outcome depends on the wall clock or on files the daily job writes (R-030).
+  1. Review per `HANDOFF.md` § Code review steps item 1, plus the British-English check on `README.md` and page text (D-012), plus a check that no new code or test depends on the wall clock or on files the daily job writes (R-030). The frozen tests that do so by design are accepted and are not findings: T-001n (timing budget, R-007), T-008k (reads `data/` on purpose, as a guard on bot output) and T-008e (lists tracked files).
   2. Classify findings with the severity rubric in `HANDOFF.md` § Severity rubric. Fix every Critical and High finding in new commits. Record each fix of the implementer's own mistake as a lesson (Rule 11). Record accepted findings as new `R-###` rows in `premortem/RISK_REGISTER.md`.
   3. Write `reviews/CODE_REVIEW.md`, following the doc-text rule. Each finding links to its fix commit or `R-###`.
 - Outputs: `reviews/CODE_REVIEW.md`, and new rows in `premortem/RISK_REGISTER.md` if any are accepted
@@ -435,7 +435,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - A `.txt` attachment is copied to `private/chat.txt`.
      - A `.zip` attachment is copied to `private/export.zip` and unpacked with `unzip -o private/export.zip -d private/`. The chat is the one `.txt` file it contains (`_chat.txt` on iOS); rename it to `private/chat.txt`. More than one `.txt` file means asking the owner which one.
      Then run `npm run import-chat -- private/chat.txt`. Gate records and `EXECUTION_LOG.md` rows are committed in the main checkout on `impl-gen-20261128T001500Z-daily-listening`, never in the worktree.
-  3. Show the owner the contents of `private/import-review.txt` in chat only. Halt at G-004. The gate record's Evidence holds only the summary lines: counts and the `covers` date range. The unmatched and ambiguous messages are shown to the owner in chat only and are never written to any file (R-009). The Response and Verbatim fields of every G-004 record hold only the parsed allowed response and any `id:date` pairs; any other text the owner wrote is replaced by `[free text withheld: personal data]`, in both fields.
+  3. Show the owner the contents of `private/import-review.txt` in chat only. Halt at G-004. The gate record's Evidence holds only the summary lines: counts and the `covers` date range. The unmatched and ambiguous messages are shown to the owner in chat only and are never written to any file other than the git-ignored `private/import-review.txt`, which is deleted with `private/` (R-009). The Response and Verbatim fields of every G-004 record hold only the parsed allowed response and any `id:date` pairs; any other text the owner wrote is replaced by `[free text withheld: personal data]`, in both fields.
      **Containment rule (R-009):** while `private/chat.txt` exists, run `node scripts/check-no-chat.mjs ../dl-history/private/chat.txt <checkout>` before every commit, in both the main checkout and `../dl-history`. It must exit 0. Exit 1 reports `<file>:<line>` positions in the staged version; unstage, remove the text at those positions, and run it again. Lessons recorded during S-012 cite line numbers only, never message text.
   4. On `accept` or `accept-with-additions`, in `../dl-history`:
      - re-run with `--add <id:date>` for each pair given;
@@ -465,17 +465,18 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Depends on: S-011
 - Inputs: the G-002 evidence bundle
 - Actions:
-  1. Halt at G-002 (round 1: questions 1, 2 and, when S-INTEGRATE recorded an actor other than `qualitycoding`, question 4).
+  1. Halt at G-002 (the first round, a deploy round: questions 1, 2 and, when S-INTEGRATE recorded an actor other than `qualitycoding`, question 4).
   2. On `deploy` or `deploy-notifications-moved`, dispatch `daily.yml` with `regenerate=false`. The deploy job must run, and its smoke step must pass.
   3. Rollback rehearsal (D-020): dispatch `daily.yml` with `regenerate=false` a second time. It must redeploy the same `today.json`; the smoke step checks `generatedFor`.
-  4. Open G-002 round 2 with the browser checklist.
+  4. Open the next G-002 round, a checklist round, with the browser checklist.
 - Outputs: the live site at `https://qualitycoding.github.io/daily-listening/`
 - Evidence produced: SC-2, SC-5 and SC-6 seen by the owner
 - Done when: the deploy and smoke steps are green, the rehearsal is green, and the owner answered `checklist-passed`
 - Checkpoint: `S-013 pass`
 - On failure:
-  - **Deploy job skipped, or the deploy step red, after the round-1 response:** open a G-002 settings round (see `plan/GATES.md`) asking whether `DEPLOY_ENABLED` is exactly `true` and the Pages source is "GitHub Actions"; on `settings-fixed`, dispatch again.
-  - **Smoke test red, or the deploy step red again after that round:** `gh run rerun <id> --failed` once (or the owner re-runs it); red again means halt with `BLOCKED.md`.
+  - **Deploy job skipped, or the deploy step red, after the round-1 response:** first run `gh variable list` and `gh variable list --env github-pages` (where permitted) and note where `DEPLOY_ENABLED` is defined. Then open a G-002 settings round (see `plan/GATES.md`) quoting that finding and asking for `DEPLOY_ENABLED=true` as a **repository** variable and the Pages source "GitHub Actions"; on `settings-fixed`, dispatch again.
+  - **Deploy job skipped, or the deploy step red, again after `settings-fixed`:** halt with `BLOCKED.md`, including both variable listings and the run URL (R-044).
+  - **Smoke test red:** `gh run rerun <id> --failed` once (or the owner re-runs it); red again means halt with `BLOCKED.md`.
   - **Rollback rehearsal red:** halt with `BLOCKED.md`.
   - **`checklist-failed`:** fix per `HANDOFF.md` § Fixes after `main` exists, wait for the owner's merge, then repeat actions 2 to 4 as the next round.
 - Gate: G-002

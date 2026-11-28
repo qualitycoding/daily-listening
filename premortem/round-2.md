@@ -23,7 +23,7 @@ R-026 is closed: its faulty texts became the findings below.
 | N-4 | R-030 | new | High | plausible | mitigated: fixed clock in T-002m and T-002n; T-008l skips bot data; S-REVIEW check |
 | N-5 | R-031 | residual (R-018) | High | plausible | mitigated: G-002 settings rounds |
 | N-6 | R-032 | residual (R-019) | Medium | expected | mitigated |
-| N-7 | R-033 | — | Medium | speculative | recorded |
+| N-7 | R-033 | — | Medium | remote | speculative (no verified failure path); recorded |
 | N-8 | R-034 | residual (R-025) | Medium | plausible | accepted |
 | N-9 | R-035 | new | Low (re-rated with evidence: a Discogs username is a public profile handle) | expected | mitigated: consent text |
 | N-10 | R-036 | new | Low | expected | mitigated: script fixed, spike re-run |

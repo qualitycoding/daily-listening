@@ -12,7 +12,7 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
 - **Trigger step:** S-INTEGRATE.
 - **Evidence bundle:**
   - the `impl-<run_id>` head commit;
-  - the local `node --test --test-reporter=tap "tests/*.test.mjs"` summary (expected `# tests 85`, `# fail 0`);
+  - the local `node --test --test-reporter=tap "tests/*.test.mjs"` summary (expected `# tests 86`, `# fail 0`);
   - the `sha256sum -c tests/FROZEN_MANIFEST.sha256` output;
   - `reviews/CODE_REVIEW.md` and `reviews/ADVERSARIAL_REVIEW.md`, with every Critical and High finding closed;
   - a diff summary (`git diff --stat` against the generation branch).
@@ -51,7 +51,7 @@ Answer in chat only, with the allowed response and `id:date` pairs. Do not quote
 - **Evidence bundle:**
   - the importer's summary (matched, unmatched, ambiguous and added counts);
   - the date range covered.
-  The unmatched and ambiguous messages are shown to the owner in chat only. They are never written to the gate record or any other file (D-023).
+  The unmatched and ambiguous messages are shown to the owner in chat only. They are never written to the gate record or to any file other than the git-ignored `private/import-review.txt`, which is deleted with `private/` (D-023).
 - **Questions:**
   1. Do the matched counts look right for the last two years?
   2. Should any unmatched or ambiguous post be added by release id? Answer as `id:date` pairs only. Please do not quote messages, because the answer is recorded in a public file.
@@ -65,6 +65,8 @@ Answer in chat only, with the allowed response and `id:date` pairs. Do not quote
 
 ## G-002: first public deployment (external action)
 
+Rounds are numbered in the order they open, and each gate record states its purpose: the first round is a **deploy round**, a **settings round** is opened only by S-013 On failure (at most one), and every later round is a **checklist round**.
+
 - **Trigger step:** S-013.
 - **Evidence bundle:**
   - the S-INTEGRATE or S-011 Daily run URL and its data commit;
@@ -72,7 +74,7 @@ Answer in chat only, with the allowed response and `id:date` pairs. Do not quote
   - the contract-check output from S-010;
   - the residual risks (R-003, R-004, R-005).
 - **Questions:**
-  1. Have you set Settings → Pages → Source to "GitHub Actions" and created the Actions variable `DEPLOY_ENABLED` with value `true`?
+  1. Have you set Settings → Pages → Source to "GitHub Actions" and created `DEPLOY_ENABLED` with value `true` under Settings → Secrets and variables → Actions → Variables → **Repository variables**? Not as an environment variable and not as a secret: the workflow cannot see those (R-044).
   2. Do you accept the Discogs terms risk (R-004: hotlinked cover images and published album data)?
   3. After the deploy, open the page and work through the browser checklist, then answer below.
   4. (Only when S-INTEGRATE recorded a Daily-run actor other than `qualitycoding`.) GitHub sends failure e-mails for scheduled runs to the account that created or last re-enabled the workflow. Please open Actions → Daily → "…" → Disable workflow, then Enable workflow, so that the e-mails come to you.
@@ -85,11 +87,22 @@ Answer in chat only, with the allowed response and `id:date` pairs. Do not quote
   6. For an album that has Cover Art Archive art, the picture loads from archive.org (open it in a new tab to check the address).
 - **Allowed responses:** round 1: `deploy` (questions 1 and 2 answered yes), or `deploy-notifications-moved` (the same, and question 4 done; required instead of `deploy` whenever question 4 was asked), or `stop`. Checklist rounds: `checklist-passed`, `checklist-failed: <item numbers and notes>`, `stop`. Settings rounds (opened only by S-013 On failure, asking about `DEPLOY_ENABLED` and the Pages source): `settings-fixed`, `stop`; `settings-fixed` → dispatch again and continue S-013.
 - **Branches:**
-  - `deploy` or `deploy-notifications-moved` → dispatch `daily.yml` and run the smoke test, then ask question 3 as round 2.
+  - `settings-fixed` (settings round) → dispatch `daily.yml` again and continue S-013 action 2.
+  - `deploy` or `deploy-notifications-moved` → dispatch `daily.yml` and run the smoke test, then open a checklist round with question 3.
   - `checklist-passed` → S-013 passes. S-RETRO follows once S-012 is also passed or closed (see S-RETRO Depends on).
-  - `checklist-failed` → fix through new steps under the default rule, redeploy, round 3 onwards.
+  - `checklist-failed` → fix through new steps under the default rule, redeploy, then open the next checklist round.
   - `stop` → the owner sets `DEPLOY_ENABLED` to `false`; S-013 is closed; S-RETRO follows once S-012 is passed or closed.
 - **Note:** `deploy` signs off the deployment only. `checklist-passed` is a separate sign-off.
+
+## G-HIST: rewrite history after a public leak
+
+- **Trigger:** the decision rule for gate answers on GitHub, when chat text from the export reached a commit on the implementation branch.
+- **Evidence bundle:** the commit IDs and file names that contain the text. Never the text itself.
+- **Questions:** may the implementation branch's history be rewritten to remove those commits' content? A rewrite alone leaves the old commits reachable by their IDs and in cached views. To purge them you contact GitHub Support ("remove sensitive data"); existing clones or forks cannot be recalled.
+- **Allowed responses:** `rewrite`, `leave`.
+- **Branches:**
+  - `rewrite` → `git reset --soft <parent of the first affected commit>`, remove the text, re-commit, then `git push --force-with-lease origin impl-gen-20261128T001500Z-daily-listening`. This is the only force-push the plan allows, and never to `main`. Record the old and new head commits in `EXECUTION_LOG.md`.
+  - `leave` → record it in `DEVIATIONS.md` and continue.
 
 ## G-003: lessons and knowledge push
 

@@ -26,14 +26,21 @@
   npm run import-chat -- private/chat.txt
   ```
 
-  The command prints counts only and writes the unmatched messages to `private/import-review.txt`, which is git-ignored. Read that file privately. Then:
+  Do this on a branch, never on `main`:
 
   ```bash
-  node scripts/check-no-chat.mjs private/chat.txt .   # must exit 0 before committing
-  git add data/listened.json && git commit -m "Re-import listening history"
+  git fetch origin main
+  git checkout -B reimport-$(date -u +%Y%m%d) origin/main
+  mkdir -p private          # copy the export to private/chat.txt
+  npm run import-chat -- private/chat.txt
+  git add data/listened.json
+  node scripts/check-no-chat.mjs private/chat.txt .   # after git add, before git commit; must exit 0
+  git commit -m "Re-import listening history"
+  git push -u origin HEAD
+  gh pr create --base main --title "Re-import listening history" --body "Release ids and dates only; matched N, unmatched N."
   ```
 
-  Open the pull request with exactly this body: "Release ids and dates only; matched N, unmatched N." Never paste importer output or messages into a pull request, commit message or issue. Afterwards delete `private/` (R-028).
+  The command prints counts only and writes the unmatched messages to `private/import-review.txt`, which is git-ignored. Read that file privately. Check that `matched` is not 0 and that the `covers` end date is within a week of the export; otherwise the phone's date format was not recognised, so stop and ask for help (R-040). Never paste importer output or messages into a pull request, commit message or issue. Once the pull request is merged, delete `private/` (R-028).
 - **Re-import monthly.** Refresh choices are remembered only on the device, so an album chosen with Refresh counts as played only after the next chat import. Re-importing about once a month keeps the two-year rule accurate (R-014).
 - **Branch rules on `main`.** If you add a ruleset or branch protection to `main`, list GitHub Actions as a bypass actor. Otherwise the daily data commit is rejected; the job then goes red and stops deploying (R-013).
 - **Bump a pinned action or Node version.** The frozen hygiene tests assert the exact pins (T-008b, T-008f, T-008i). To bump a pin, edit the workflow, the `PINS` table in `tests/t008-hygiene.test.mjs` and `package.json` together, regenerate `tests/FROZEN_MANIFEST.sha256` with `sha256sum tests/*.test.mjs tests/fixtures/* > tests/FROZEN_MANIFEST.sha256`, and open a pull request. This is an owner change to frozen tests (R-020).
