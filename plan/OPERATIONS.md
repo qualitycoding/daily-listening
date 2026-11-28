@@ -44,6 +44,7 @@
 - **Re-import monthly.** Refresh choices are remembered only on the device, so an album chosen with Refresh counts as played only after the next chat import. Re-importing about once a month keeps the two-year rule accurate (R-014).
 - **Branch rules on `main`.** If you add a ruleset or branch protection to `main`, list GitHub Actions as a bypass actor. Otherwise the daily data commit is rejected; the job then goes red and stops deploying (R-013).
 - **Bump a pinned action or Node version.** The frozen hygiene tests assert the exact pins (T-008b, T-008f, T-008i). To bump a pin, edit the workflow, the `PINS` table in `tests/t008-hygiene.test.mjs` and `package.json` together, regenerate `tests/FROZEN_MANIFEST.sha256` with `sha256sum tests/*.test.mjs tests/fixtures/* > tests/FROZEN_MANIFEST.sha256`, and open a pull request. This is an owner change to frozen tests (R-020).
+- **Day-50 check.** About 50 days after launch, run `gh api repos/qualitycoding/daily-listening/actions/workflows/daily.yml --jq .state` (expect `active`) and check that the latest scheduled run is under a day old (R-005, R-033).
 - **Rotate the Discogs token.** Generate a new token on Discogs, update the `DISCOGS_TOKEN` secret, then dispatch `contract.yml`.
 
 ## Rollback (D-020)

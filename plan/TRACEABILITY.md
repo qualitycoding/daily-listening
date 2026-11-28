@@ -23,7 +23,7 @@
 | `tests/t004-time-view.test.mjs` | T-004b to T-004l | SC-1, SC-2, SC-5, SC-6, SC-7, C-010, R-015, R-027 |
 | `tests/t005-discogs.test.mjs` | T-005a to T-005i | SC-8, D-003, C-001 to C-004, C-020 |
 | `tests/t006-images.test.mjs` | T-006a to T-006f | SC-6, D-005, C-005, C-016, C-017 |
-| `tests/t007-daily.test.mjs` | T-007a to T-007k | SC-1, SC-4, SC-6, SC-7, SC-8, D-014, D-015, R-027 (operational: configuration errors, corrupt state, resume and idempotency, degraded mode) |
+| `tests/t007-daily.test.mjs` | T-007a to T-007k | SC-1, SC-4, SC-6, SC-7, SC-8, D-014, D-015, R-027, R-066 (operational: configuration errors, corrupt state, resume and idempotency, degraded mode) |
 | `tests/t008-hygiene.test.mjs` | T-008a to T-008l | SC-8, D-007, D-010, D-016, D-023, R-013, R-030, R-041, R-049, Rule 14 (security and deployment tests) |
 | `tests/t009-site.test.mjs` | T-009a to T-009d | SC-2, SC-5, SC-6, D-008, D-010, D-013, R-015, R-027 |
 

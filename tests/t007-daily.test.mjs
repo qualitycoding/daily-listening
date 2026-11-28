@@ -78,6 +78,9 @@ test("T-007c Discogs down: the cached collection is used, today.json still writt
   const r2 = await runDaily(opts(d, w2, "2026-12-02T05:17:00Z"));
   assert.equal(r2.fresh, false, "a cache run is not fresh");
   assert.ok(w2.calls.discogs > 0);
+  const t2 = read(join(d.siteDataDir, "today.json"));
+  const day2 = read(join(d.dataDir, "picks.json")).entries.filter((p) => p.date === "2026-12-02");
+  assert.deepEqual(day2, [{ date: "2026-12-02", releaseId: t2.days[0].pick }], "exactly one entry for the date, matching the published pick (R-066)");
 });
 
 test("T-007d an empty live collection is treated as a failure, not as an empty schedule", async () => {

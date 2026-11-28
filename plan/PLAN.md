@@ -32,7 +32,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - `sha256sum -c` prints `OK` for every line;
      - the schema check prints `all entries valid`.
      Also run `git --version`, `gh --version` and `python3 --version` (3.9 or later).
-  3. Try to read the stores: `git ls-remote https://github.com/qualitycoding/Lessons.git` and the same for `knowledge`. If readable, apply `research/PRIOR_KNOWLEDGE.md` § What the implementer must do, which writes `research/PRIOR_KNOWLEDGE-impl.md`.
+  3. Re-check the action pins: for each pin in `plan/ENVIRONMENT.md`, `git ls-remote https://github.com/<action>.git refs/tags/<tag>` must print the pinned commit; otherwise halt with `BLOCKED.md` (R-069). Try to read the stores: `git ls-remote https://github.com/qualitycoding/Lessons.git` and the same for `knowledge`. If readable, apply `research/PRIOR_KNOWLEDGE.md` § What the implementer must do, which writes `research/PRIOR_KNOWLEDGE-impl.md`.
   4. Create `EXECUTION_LOG.md` with the header `| UTC time | step | attempt | outcome | commit | note |`, and `DEVIATIONS.md` with the header `| UTC time | step | substitution | reason |`.
   5. Commit and push, then verify the push:
      - `git add EXECUTION_LOG.md DEVIATIONS.md` (plus `research/PRIOR_KNOWLEDGE-impl.md` if written);
@@ -280,7 +280,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Depends on: S-008
 - Inputs: `git diff origin/gen-20261128T001500Z-daily-listening...HEAD`; the frozen tests
 - Actions:
-  1. Review per `HANDOFF.md` § Code review steps item 1, plus the British-English check on `README.md` and page text (D-012), plus a check that no new code or test depends on the wall clock or on files the daily job writes (R-030). The frozen tests that do so by design are accepted and are not findings: T-001n (timing budget, R-007), T-008k (reads `data/` on purpose, as a guard on bot output) and T-008e (lists tracked files).
+  1. Review per `HANDOFF.md` § Code review steps item 1, plus the British-English check on `README.md` and page text (D-012), plus a check that every tracked file name uses only ASCII letters, digits, `-`, `_`, `.` and `/` (R-067), plus a check that no new code or test depends on the wall clock or on files the daily job writes (R-030). The frozen tests that do so by design are accepted and are not findings: T-001n (timing budget, R-007), T-008k (reads `data/` on purpose, as a guard on bot output) and T-008e (lists tracked files).
   2. Classify findings with the severity rubric in `HANDOFF.md` § Severity rubric. Fix every Critical and High finding in new commits. Record each fix of the implementer's own mistake as a lesson (Rule 11). Record accepted findings as new `R-###` rows in `premortem/RISK_REGISTER.md`.
   3. Write `reviews/CODE_REVIEW.md`, following the doc-text rule. Each finding links to its fix commit or `R-###`.
 - Outputs: `reviews/CODE_REVIEW.md`, and new rows in `premortem/RISK_REGISTER.md` if any are accepted
@@ -582,6 +582,7 @@ on:
     - cron: '17 5 * * *'
   push:
     branches: [main]
+    paths-ignore: ['data/**', 'site/data/**']
   workflow_dispatch:
     inputs:
       regenerate:

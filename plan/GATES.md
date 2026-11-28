@@ -53,7 +53,7 @@ Answer in chat only, with the allowed response and `id:date` pairs. Do not quote
   - the date range covered.
   The unmatched and ambiguous messages are shown to the owner in chat only. They are never written to the gate record or to any file other than the git-ignored `private/import-review.txt`, which is deleted with `private/` (D-023).
 - **Questions:**
-  1. Do the matched counts look right for the last two years?
+  1. Do the matched counts look right for the last two years, and does the `covers` range start at least 730 days back (or at the chat's first message)?
   2. Should any unmatched or ambiguous post be added by release id? Answer as `id:date` pairs only. Please do not quote messages, because the answer is recorded in a public file.
 - **Allowed responses:** `accept`, `accept-with-additions: <id:date, …>`, `re-export: <notes>`, `skip-history`.
 - **Branches:**
@@ -84,7 +84,7 @@ Rounds are numbered in the order they open, and each gate record states its purp
   3. Refresh shows a different album each time and is disabled at the end.
   4. A reload keeps the Refresh position.
   5. The footer credits Discogs.
-  6. For an album that has Cover Art Archive art, the picture loads from archive.org (open it in a new tab to check the address).
+  6. For an album that has Cover Art Archive art, the picture loads from archive.org (open it in a new tab to check the address). If the browser console reports a Content-Security-Policy violation for an image, note the host in the answer (R-068).
 - **Allowed responses:** round 1: `deploy` (questions 1 and 2 answered yes), or `deploy-notifications-moved` (the same, and question 4 done; required instead of `deploy` whenever question 4 was asked), or `stop`. Checklist rounds: `checklist-passed`, `checklist-failed: <item numbers and notes>`, `stop`. Settings rounds (opened only by S-013 On failure, asking about `DEPLOY_ENABLED` and the Pages source): `settings-fixed`, `stop`; `settings-fixed` → dispatch again and continue S-013.
 - **Branches:**
   - `settings-fixed` (settings round) → dispatch `daily.yml` again and continue S-013 action 2.
