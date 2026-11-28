@@ -6,3 +6,4 @@
 | 2026-11-28T16:59:18Z | S-003 | 1 | pass | b4c3bab | T-005 9/9, T-006d-f 3/3; contract-cli exits 2 on missing config |
 | 2026-11-28T17:01:34Z | S-004 | 1 | pass | 649a0c2 | T-002 15/15 green |
 | 2026-11-28T17:02:41Z | S-005 | 1 | pass | 2c744c2 | T-003, T-004, T-006a-c green |
+| 2026-11-28T17:04:31Z | S-006 | 1 | pass | aa865e1 | T-007 11/11, T-009c-d green |
