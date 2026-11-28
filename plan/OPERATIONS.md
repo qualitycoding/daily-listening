@@ -10,7 +10,7 @@
 
 ## Monitoring and alerting
 
-- GitHub emails the owner when a workflow run fails (the account's default notification setting). Every failure mode listed below fails the run visibly. No step swallows errors.
+- GitHub e-mails failures of scheduled runs to the account that created, or last re-enabled, the workflow. S-INTEGRATE records that account, and G-002 question 4 moves it to the owner if needed (R-015). Every failure mode listed below fails the run visibly. No step swallows errors.
 - If the date is past the end of the published 7-day schedule, the page labels the last day it has as stale (T-004h). Inside the 7 days a missed run is invisible on the page, by design (SC-7), but the red run e-mails the owner.
 - Exit codes from `npm run daily`:
   - 0: ok.
@@ -27,9 +27,14 @@
   ```
 
   Review the summary and open a pull request with `data/listened.json`. Never commit the export.
+- **Re-import monthly.** Refresh choices are remembered only on the device, so an album chosen with Refresh counts as played only after the next chat import. Re-importing about once a month keeps the two-year rule accurate (R-014).
+- **Branch rules on `main`.** If you add a ruleset or branch protection to `main`, list GitHub Actions as a bypass actor. Otherwise the daily data commit is rejected; the job then goes red and stops deploying (R-013).
+- **Bump a pinned action or Node version.** The frozen hygiene tests assert the exact pins (T-008b, T-008f, T-008i). To bump a pin, edit the workflow, the `PINS` table in `tests/t008-hygiene.test.mjs` and `package.json` together, regenerate `tests/FROZEN_MANIFEST.sha256` with `sha256sum tests/*.test.mjs tests/fixtures/* > tests/FROZEN_MANIFEST.sha256`, and open a pull request. This is an owner change to frozen tests (R-020).
 - **Rotate the Discogs token.** Generate a new token on Discogs, update the `DISCOGS_TOKEN` secret, then dispatch `contract.yml`.
 
 ## Rollback (D-020)
+
+A bad **data** commit (wrong albums) is not reverted, because the push would regenerate the same data. Set `DEPLOY_ENABLED` to `false`, fix the input, then dispatch `daily.yml` (D-020). For a bad **code** change:
 
 ```bash
 # 1. Find the commit that broke the site.

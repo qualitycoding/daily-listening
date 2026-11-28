@@ -2,7 +2,7 @@
 # Planning spike: show that the invariant guards T-008h, T-008i, T-008j and T-008k can fail (Rule 14), by planting one violation each in a scratch copy.
 set -euo pipefail
 src="$(pwd)"
-for case in h i j k; do
+for case in h i j k l; do
   w="$(mktemp -d)"
   cp -r "$src/tests" "$src/package.json" "$src/.gitignore" "$w/"
   mkdir -p "$w/data"
@@ -11,6 +11,7 @@ for case in h i j k; do
     i) sed -i 's/"private": true,/"private": true, "dependencies": {"left-pad": "1.3.0"},/' "$w/package.json" ;;
     j) printf "token: %s%s\n" "gh""p_" "abcdefghijklmnopqrstuvwxyz0123" > "$w/data/oops.md" ;;  # built at run time so this script itself never matches the pattern
     k) echo '{"importedAt":"x","entries":[{"date":"2025-12-01","releaseId":1,"sender":"Sam"}]}' > "$w/data/listened.json" ;;
+    l) printf "%s %s Sam: %s\n" "2025-12-06" "07:45" "Something I do not own" > "$w/data/gate-note.md" ;;  # importer-style line, assembled at run time
   esac
   (cd "$w" && git init -q && git add -A -f && git -c user.name=x -c user.email=x@x commit -q -m x)
   if (cd "$w" && node --test --test-name-pattern="T-008${case} " "tests/t008-hygiene.test.mjs" >/dev/null 2>&1); then

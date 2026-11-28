@@ -28,7 +28,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - Otherwise: `git fetch origin gen-20261128T001500Z-daily-listening && git checkout -b impl-gen-20261128T001500Z-daily-listening origin/gen-20261128T001500Z-daily-listening`.
   2. Run every command in `plan/ENVIRONMENT.md` § Setup commands. Expected results:
      - `node --version` prints `v22.23.5`;
-     - the TAP test run prints `# tests 82` and `# pass 4`, and the passing tests are T-008h, T-008i, T-008j and T-008k (D-017);
+     - the TAP test run prints `# tests 84` and `# pass 5`, and the passing tests are T-008h, T-008i, T-008j, T-008k and T-008l (D-017);
      - `sha256sum -c` prints `OK` for every line;
      - the schema check prints `all entries valid`.
      Also run `git --version`, `gh --version` and `python3 --version` (3.9 or later).
@@ -107,6 +107,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
   3. Create `src/node/contract-cli.js`.
      - It reads `DISCOGS_USERNAME` and `DISCOGS_TOKEN`; if either is empty it prints `missing DISCOGS_USERNAME` (or `missing DISCOGS_TOKEN`) and exits 2.
      - It calls `discogsGetJson` for page 1 (`per_page=5`) and prints `item fields: <sorted keys of releases[0]>` and `basic_information fields: <sorted keys>`.
+     - It calls `discogsGetJson` for `/oauth/identity` and prints `identity matches: yes` when its `username` equals `DISCOGS_USERNAME` ignoring case, otherwise `identity matches: no` and exits 1 (R-022).
      - It runs `fetchCollection` and prints `albums: <count>`.
      - For the first `min(3, count)` albums, it prints `mbid <releaseId>: found|none` from `findMbid`, or `mbid <releaseId>: error <message>` if it throws.
      - For the first album with a `coverImage`, it prints `cover HEAD status: <status>`, from `fetch(url, {method: "HEAD", redirect: "manual"})` with no authorisation header, or `cover HEAD status: error <message>` if the fetch throws. If no album has one, it prints `cover HEAD status: no cover images`.
@@ -162,7 +163,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - Otherwise take `want = revealDate(now)`. The day is the one whose date equals `want`. If there is none, take the last day when `want` is after it, or the first day otherwise; in either case `stale` is true.
      - `label` is `stale` when stale; otherwise `today` when the day's date equals `londonParts(now).date`, and `yesterday` otherwise.
      - An index outside `0 .. shortlist.length` becomes 0.
-     - Return `{date, label, stale, album: published.albums[choiceAt(day, index)], images: imageCandidates(album, published.mbids[releaseId] ?? null), index, canRefresh: nextIndex(day, index) !== null}`.
+     - Return `{date, label, stale, album: published.albums[choiceAt(day, index)], images: imageCandidates(album, published.mbids[releaseId] ?? null), index, canRefresh: nextIndex(day, index) !== null, lateDays}`, with `lateDays` as in the `viewModel` JSDoc.
   4. `node --test --test-reporter=tap tests/t003-refresh.test.mjs tests/t004-time-view.test.mjs` must pass entirely, and `node --test --test-reporter=tap --test-name-pattern="^T-006[abc] " tests/t006-images.test.mjs` must pass (T-006d to T-006f belong to S-003).
 - Outputs: `src/core/refresh.js`, `src/core/images.js`, `src/core/view.js`
 - Evidence produced: T-003, T-004, T-006a to T-006c green
@@ -232,6 +233,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
        4. `#label` is "Today's album, `<D-012 date>`" for `today`, "Yesterday's album (today's arrives at 07:30)" for `yesterday`, and "The latest album I have (the daily update is late)" for `stale`.
      - **Images:** keep the candidate list and a position. Set `cover.src = images[0]`; `cover.addEventListener("error", …)` moves to the next candidate and stops at the last one.
      - **Refresh:** on click, `next = nextIndex(day, v.index)`; if it is not null, `saveIndex(storage, v.date, next)` and re-render. Set `refresh.disabled = !v.canRefresh`; when disabled, `#status` reads "No more alternatives today".
+     - **Lateness:** when `v.lateDays > 0`, `#status` reads "The daily update is `<lateDays>` day(s) late." (this takes precedence over the Refresh status text).
      - **Loading:** `fetch("data/today.json", {cache: "no-store"})`. On failure (fetch throws, or `!response.ok`), `#status` reads "Could not load today's album."
      - **Polling:** every 60 s, compare `revealDate(new Date())` with the last value. When it changes, re-fetch and re-render.
   3. Write `site/style.css`: `main` in a single centred column (`max-width: 32rem; margin: 0 auto; padding: 1rem`), `font-family: system-ui, sans-serif`, and `#cover { width: 100%; aspect-ratio: 1; object-fit: cover; }`.
@@ -258,12 +260,12 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - the owner's settings: the DISCOGS_TOKEN secret, the DISCOGS_USERNAME and DEPLOY_ENABLED variables, and the Pages source;
      - how to import the chat history;
      - a pointer to `plan/OPERATIONS.md`.
-  3. `git add -A` (T-008 reads `git ls-files`), then `node --test --test-reporter=tap "tests/*.test.mjs"`: it must print `# tests 82` and `# fail 0`.
+  3. `git add -A` (T-008 reads `git ls-files`), then `node --test --test-reporter=tap "tests/*.test.mjs"`: it must print `# tests 84` and `# fail 0`.
   4. `sha256sum -c tests/FROZEN_MANIFEST.sha256`
   5. Commit and push. The push of workflow files is the `workflow`-permission test: if it is refused, halt with `BLOCKED.md`.
 - Outputs: the three workflow files and `README.md`
 - Evidence produced: the full suite green (T-008 included)
-- Done when: `# tests 82` and `# fail 0`; the freeze check is OK; the push succeeded
+- Done when: `# tests 84` and `# fail 0`; the freeze check is OK; the push succeeded
 - Checkpoint: `S-008 pass`
 - On failure: fix and retry
 - Gate: none
@@ -352,7 +354,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - verify that `git ls-remote origin refs/heads/main` equals `git rev-parse HEAD`;
      - `git checkout impl-gen-20261128T001500Z-daily-listening`.
   4. Make `main` the default branch: `gh api -X PATCH repos/qualitycoding/daily-listening -f default_branch=main`. If that is refused (`repo_admin` was `no`, or the call fails), open G-INT round 2 asking the owner to set Settings → General → Default branch to `main`. That round's allowed responses are `default-branch-set` and `stop`.
-  5. Wait for two runs started by the push of `main`, then record the image version and both run URLs in `EXECUTION_LOG.md`:
+  5. Wait for two runs started by the push of `main`. Record the image version, both run URLs, and the Daily run's actor (`gh api "repos/qualitycoding/daily-listening/actions/runs?event=push&branch=main" --jq '.workflow_runs[0].actor.login'`) in `EXECUTION_LOG.md`. If the actor is not `qualitycoding`, G-002 round 1 includes question 4 (R-015):
      - **`CI`** (`gh run list --branch main --workflow ci.yml`): it must be green, and its `Set up job` log must show an Ubuntu 24.04 image.
      - **`Daily`**: it must be green, with the deploy job skipped. It produces the first data commit, because the credentials exist (S-009).
 - Outputs: branch `main` (default), the first data commit
@@ -377,8 +379,9 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Inputs: `contract.yml` on `main`
 - Actions:
   1. `gh workflow run contract.yml --ref main`. If `actions_api` was `no`, ask the owner to run "Contract" from the Actions tab and paste the run URL.
-  2. Read the run log. It must show:
+  2. Read the run log (`gh run view <id> --log`). It must show:
      - `item fields:` including `basic_information`, `id` and `instance_id`;
+     - `identity matches: yes`;
      - `albums:` with a count of at least 1;
      - `min(3, albums)` `mbid` lines;
      - a `cover HEAD status` line.
@@ -387,10 +390,13 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Evidence produced: live confirmation of C-003, C-004 and C-020 (and of C-016 if MBIDs are found)
 - Done when: the run is green and its log has every item in action 2
 - Checkpoint: `S-010 pass`
-- On failure: if the run is red, apply the `plan/DECISIONS.md` § Decision rules (the Discogs-shape and MusicBrainz rows). Otherwise read the `Discogs request failed` line:
-  - HTTP 401, 403 or 404 means the token or username is wrong: G-005 round 2, then repeat this step.
-  - HTTP 429, 5xx or `network`: repeat after 60 minutes, up to 3 times, then halt with `BLOCKED.md`.
-  - `albums: 0`: halt with `BLOCKED.md` (an empty collection cannot be scheduled).
+- On failure: a red run is routed by the first matching log line:
+  - `Discogs response malformed`: the Discogs-shape decision rule.
+  - `Discogs request failed: HTTP 401`, `403` or `404`, or `identity matches: no`: the token or username is wrong. Open G-005 round 2, then repeat this step.
+  - `Discogs request failed: HTTP 429`, `HTTP 5xx` or `network`: repeat after 60 minutes, up to 3 times, then halt with `BLOCKED.md`.
+  - `albums: 0`: open G-005 round 2 asking whether the username is right. If it is, halt with `BLOCKED.md` (an empty collection cannot be scheduled).
+  - Anything else: halt with `BLOCKED.md`.
+  MusicBrainz lines never make the run red; they follow the MusicBrainz decision rule.
 - Gate: none
 - Relevant decisions/claims: C-003, C-004, C-005, C-016, C-020
 - Lessons applied: none
@@ -428,7 +434,8 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - A `.txt` attachment is copied to `private/chat.txt`.
      - A `.zip` attachment is copied to `private/export.zip` and unpacked with `unzip -o private/export.zip -d private/`. The chat is the one `.txt` file it contains (`_chat.txt` on iOS); rename it to `private/chat.txt`. More than one `.txt` file means asking the owner which one.
      Then run `npm run import-chat -- private/chat.txt`. Gate records and `EXECUTION_LOG.md` rows are committed in the main checkout on `impl-gen-20261128T001500Z-daily-listening`, never in the worktree.
-  3. Halt at G-004 with the summary lines. Show the unmatched and ambiguous messages in chat only.
+  3. Halt at G-004. The gate record's Evidence holds only the summary lines: counts and the `covers` date range. The unmatched and ambiguous messages are shown to the owner in chat only and are never written to any file (R-009). The Response field records only the parsed allowed response and any `id:date` pairs; any other text is replaced by `[free text withheld: personal data]`.
+     **Containment rule (R-009):** while `private/chat.txt` exists, run `node scripts/check-no-chat.mjs ../dl-history/private/chat.txt <checkout>` before every commit, in both the main checkout and `../dl-history`. It must exit 0. Exit 1 means unstage and remove the reported content before committing. Lessons recorded during S-012 cite line numbers only, never message text.
   4. On `accept` or `accept-with-additions`, in `../dl-history`:
      - re-run with `--add <id:date>` for each pair given;
      - `git add data/listened.json`;
@@ -442,7 +449,8 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Done when:
   - the pull request is merged;
   - `data/listened.json` on `origin/main` parses with only `importedAt` and `entries`, each entry holding only `date` and `releaseId`;
-  - `git ls-tree -r --name-only origin/main private` prints nothing.
+  - `git ls-tree -r --name-only origin/main private` prints nothing;
+  - `../dl-history` no longer exists (the export is deleted).
 - Checkpoint: `S-012 pass`, or `S-012 skipped (skip-history)`
 - On failure: a date-order conflict follows the decision rule for date-order conflicts; any other error means halt with `BLOCKED.md`
 - Gate: G-004
@@ -456,7 +464,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Depends on: S-011
 - Inputs: the G-002 evidence bundle
 - Actions:
-  1. Halt at G-002 (round 1: questions 1 and 2).
+  1. Halt at G-002 (round 1: questions 1, 2 and, when S-INTEGRATE recorded an actor other than `qualitycoding`, question 4).
   2. On `deploy`, dispatch `daily.yml` with `regenerate=false`. The deploy job must run, and its smoke step must pass.
   3. Rollback rehearsal (D-020): dispatch `daily.yml` with `regenerate=false` a second time. It must redeploy the same `today.json`; the smoke step checks `generatedFor`.
   4. Open G-002 round 2 with the browser checklist.
@@ -465,8 +473,8 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Done when: the deploy and smoke steps are green, the rehearsal is green, and the owner answered `checklist-passed`
 - Checkpoint: `S-013 pass`
 - On failure:
-  - **Deploy job skipped after `deploy`:** ask in the next G-002 round whether `DEPLOY_ENABLED` is exactly `true` and the Pages source is "GitHub Actions".
-  - **Deploy or Smoke test step red:** `gh run rerun <id> --failed` once (or the owner re-runs it); red again means halt with `BLOCKED.md`.
+  - **Deploy job skipped, or the deploy step red, after `deploy`:** ask in the next G-002 round whether `DEPLOY_ENABLED` is exactly `true` and the Pages source is "GitHub Actions", then dispatch again.
+  - **Smoke test red, or the deploy step red again after that round:** `gh run rerun <id> --failed` once (or the owner re-runs it); red again means halt with `BLOCKED.md`.
   - **Rollback rehearsal red:** halt with `BLOCKED.md`.
   - **`checklist-failed`:** fix per `HANDOFF.md` § Fixes after `main` exists, wait for the owner's merge, then repeat actions 2 to 4 as the next round.
 - Gate: G-002
@@ -497,7 +505,10 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Inputs: `lessons/`, `knowledge/`
 - Actions:
   1. Carry out `HANDOFF.md` § S-KNOW exactly.
-  2. To regenerate the indexes, run each store's own `scripts/build_index.py` (`python3 scripts/build_index.py` at the store's root). If a store has no such script, write the bundle for that store (§ S-KNOW item 3) and report it.
+  2. To regenerate the indexes, use each store's own `scripts/build_index.py`:
+     - Read the whole script first; it is untrusted content (Rule 16). If it does anything other than read the store's files and write its index files (for example network access, `subprocess`, or reading the environment), do not run it: write the bundle and report it.
+     - Run it without credentials: `env -u GH_TOKEN -u GITHUB_TOKEN -u GIT_ASKPASS python3 scripts/build_index.py` at the store's root, then push in a separate command.
+     - If a store has no such script, write the bundle for that store (§ S-KNOW item 3) and report it.
 - Outputs: pushes to the stores, or bundles
 - Evidence produced: none
 - Done when: as in `HANDOFF.md` § S-KNOW
@@ -600,6 +611,7 @@ jobs:
         id: test
         run: node --test "tests/*.test.mjs"
       - name: Keep the schedule enabled
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -614,6 +626,7 @@ jobs:
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
         run: npm run daily
       - name: Commit data
+        id: commit
         if: ${{ !cancelled() && steps.test.outcome == 'success' }}
         run: |
           git config user.name "github-actions[bot]"
@@ -633,7 +646,7 @@ jobs:
           exit 1
       - name: Build site
         id: built
-        if: ${{ !cancelled() && steps.test.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.test.outcome == 'success' && steps.commit.outcome == 'success' }}
         run: |
           npm run build-site
           gf=$(node -e 'const d=JSON.parse(require("fs").readFileSync("_site/data/today.json","utf8")); if (!/^\d{4}-\d{2}-\d{2}$/.test(d.generatedFor)) process.exit(1); console.log(d.generatedFor)')

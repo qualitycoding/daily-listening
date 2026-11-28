@@ -58,7 +58,7 @@ test("T-008e the Discogs token is referenced only where needed (SC-8)", () => {
 test("T-008f daily.yml: schedule, dispatch with regenerate input, push to main, concurrency, least privilege, deploy job gated by DEPLOY_ENABLED, keep-alive (D-007, D-010, D-021)", () => {
   assert.ok(has(WF[0]), "daily.yml missing");
   const t = read(WF[0]);
-  for (const s of ["cron: '17 4 * * *'", "cron: '17 5 * * *'", "workflow_dispatch:", "regenerate:", "branches: [main]", "concurrency:", "cancel-in-progress: false", "node-version: '22.23.5'", "node --test", "pages: write", "id-token: write", "name: github-pages", "actions: write", "/actions/workflows/daily.yml/enable", "vars.DEPLOY_ENABLED == 'true'", "DISCOGS_USERNAME: ${{ vars.DISCOGS_USERNAME }}"]) {
+  for (const s of ["cron: '17 4 * * *'", "cron: '17 5 * * *'", "workflow_dispatch:", "regenerate:", "branches: [main]", "concurrency:", "cancel-in-progress: false", "node-version: '22.23.5'", "node --test", "pages: write", "id-token: write", "name: github-pages", "actions: write", "/actions/workflows/daily.yml/enable", "vars.DEPLOY_ENABLED == 'true'", "DISCOGS_USERNAME: ${{ vars.DISCOGS_USERNAME }}", "id: commit", "steps.commit.outcome == 'success'"]) {
     assert.ok(t.includes(s), `daily.yml contains ${s}`);
   }
   assert.match(t, /^permissions:\s*\n\s+contents: read\s*$/m, "top-level permissions default to contents: read");
@@ -111,4 +111,18 @@ test("T-008k committed history files hold only the allowed fields (SC-8, D-009)"
     for (const e of JSON.parse(read("data/picks.json")).entries) assert.deepEqual(Object.keys(e).sort(), ["date", "releaseId"]);
   }
   assert.ok(true);
+});
+
+test("T-008l no tracked file holds importer-style chat lines or a bare token next to the word token (SC-8, R-009, R-011)", () => {
+  const CHAT = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} [^:\n]{1,60}: \S/;
+  const TOKEN = /token\W{0,20}[A-Za-z0-9]{30,}/i;
+  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("tests/") && !f.startsWith("research/spikes/"));
+  for (const f of files) {
+    const buf = readFileSync(new URL(f, root));
+    if (buf.includes(0)) continue;
+    for (const line of buf.toString("utf8").split(/\r?\n/)) {
+      assert.ok(!CHAT.test(line), `${f} contains a line shaped like an imported chat message`);
+      assert.ok(!TOKEN.test(line), `${f} contains a long token-like string next to the word token`);
+    }
+  }
 });

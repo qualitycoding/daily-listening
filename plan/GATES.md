@@ -5,24 +5,26 @@ Each gate record is written from the template in `HANDOFF.md` (§ Gate record) a
 ## G-INT: create `main` (route `merge-after-gate`, D-011)
 
 Round limit: no limit. Rounds are numbered in the order they open, and each gate record states its purpose:
-- **Review rounds** (the first round, and every round after a `hold`) allow `merge`, `hold: <notes>` and `stop`.
+- **Review rounds** (the first round, and every round after a `hold`) allow `merge` (with `accept-public`), `hold: <notes>`, `keep-collection-private` and `stop`.
 - **Default-branch rounds** (opened only by S-INTEGRATE action 4) allow `default-branch-set` and `stop`.
 
 
 - **Trigger step:** S-INTEGRATE.
 - **Evidence bundle:**
   - the `impl-<run_id>` head commit;
-  - the local `node --test --test-reporter=tap "tests/*.test.mjs"` summary (expected `# tests 82`, `# fail 0`);
+  - the local `node --test --test-reporter=tap "tests/*.test.mjs"` summary (expected `# tests 84`, `# fail 0`);
   - the `sha256sum -c tests/FROZEN_MANIFEST.sha256` output;
   - `reviews/CODE_REVIEW.md` and `reviews/ADVERSARIAL_REVIEW.md`, with every Critical and High finding closed;
   - a diff summary (`git diff --stat` against the generation branch).
 - **Questions:**
   1. May `main` be created from this commit and made the default branch?
-  2. Do you accept the following? Pushing `main` starts a Daily run at once, and from then on the 04:17 and 05:17 UTC schedule commits data to `main` every day. Nothing is deployed while `DEPLOY_ENABLED` is unset.
+  2. Publication (D-022): pushing `main` makes these public permanently: your whole Discogs collection (titles, artists, years), your dated listening history from the chat import, the pick history and the 7-day schedule. Do you consent (`accept-public`), or should the collection stay private (`keep-collection-private`)?
+  3. Do you accept the following? Pushing `main` starts a Daily run at once, and from then on the 04:17 and 05:17 UTC schedule commits data to `main` every day. Nothing is deployed while `DEPLOY_ENABLED` is unset.
 - **Allowed responses:** see the round purposes above.
 - **Branches:**
   - `merge` → S-INTEGRATE actions 3 to 5 (push `main`, set the default branch, check the runs).
   - `default-branch-set` → continue S-INTEGRATE action 5.
+  - `keep-collection-private` → halt with `BLOCKED.md`: the planner must replan the data storage (D-022).
   - `hold` → apply the notes through the normal steps and re-open this gate as the next review round.
   - `stop` → `S-RETRO`, `S-KNOW`.
 
@@ -44,11 +46,11 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
 - **Trigger step:** S-012.
 - **Evidence bundle:**
   - the importer's summary (matched, unmatched, ambiguous and added counts);
-  - the date range covered;
-  - the unmatched and ambiguous messages, shown in chat only and never committed.
+  - the date range covered.
+  The unmatched and ambiguous messages are shown to the owner in chat only. They are never written to the gate record or any other file (D-023).
 - **Questions:**
   1. Do the matched counts look right for the last two years?
-  2. Should any unmatched or ambiguous post be added by release id? Answer as `id:date` pairs.
+  2. Should any unmatched or ambiguous post be added by release id? Answer as `id:date` pairs only. Please do not quote messages, because the answer is recorded in a public file.
 - **Allowed responses:** `accept`, `accept-with-additions: <id:date, …>`, `re-export: <notes>`, `skip-history`.
 - **Branches:**
   - `accept` → commit `data/listened.json` through a pull request.
@@ -69,12 +71,14 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
   1. Have you set Settings → Pages → Source to "GitHub Actions" and created the Actions variable `DEPLOY_ENABLED` with value `true`?
   2. Do you accept the Discogs terms risk (R-004: hotlinked cover images and published album data)?
   3. After the deploy, open the page and work through the browser checklist, then answer below.
+  4. (Only when S-INTEGRATE recorded a Daily-run actor other than `qualitycoding`.) GitHub sends failure e-mails for scheduled runs to the account that created or last re-enabled the workflow. Please open Actions → Daily → "…" → Disable workflow, then Enable workflow, so that the e-mails come to you.
 - **Browser checklist** (phone and desktop):
   1. A picture, the title and the artist are shown.
   2. Before 07:30 the page says it is yesterday's album.
   3. Refresh shows a different album each time and is disabled at the end.
   4. A reload keeps the Refresh position.
   5. The footer credits Discogs.
+  6. For an album that has Cover Art Archive art, the picture loads from archive.org (open it in a new tab to check the address).
 - **Allowed responses:** `deploy`, `checklist-passed`, `checklist-failed: <item numbers and notes>`, `stop`.
 - **Branches:**
   - `deploy` (questions 1 and 2) → dispatch `daily.yml` and run the smoke test, then ask question 3 as round 2.

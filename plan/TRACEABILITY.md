@@ -11,7 +11,7 @@
 | SC-5 refresh through up to 10 alternatives, remembered | T-001e, T-001k, T-003a to T-003e, T-004g, T-009a | S-002, S-005, S-007, S-013 |
 | SC-6 always a picture, with fallbacks | T-004i, T-006a to T-006f, T-007f, T-009b | S-003, S-005, S-006, S-007, S-013 |
 | SC-7 7-day lookahead and reuse | T-001h, T-001i, T-001j, T-001o, T-004h, T-007b, T-007c, T-007j | S-002, S-005, S-006 |
-| SC-8 no token or raw chat anywhere | T-002j, T-002l, T-002n, T-005f, T-007i, T-008e, T-008h, T-008j, T-008k | S-003, S-004, S-006, S-008, S-REVIEW |
+| SC-8 no token or raw chat anywhere | T-002j, T-002l, T-002n, T-005f, T-007i, T-008e, T-008h, T-008j, T-008k, T-008l | S-003, S-004, S-006, S-008, S-REVIEW |
 
 ## Tests → requirement (every test maps to at least one requirement or decision)
 
@@ -20,11 +20,11 @@
 | `tests/t001-pick.test.mjs` | T-001b to T-001o | SC-1, SC-3, SC-4, SC-5, SC-7, A-016, A-017, performance target (T-001n, `ubuntu-24.04`, 500 ms) |
 | `tests/t002-whatsapp.test.mjs` | T-002b to T-002n | SC-3, SC-8, D-009, A-018, C-011, C-012, C-021 |
 | `tests/t003-refresh.test.mjs` | T-003a to T-003e | SC-5, A-007 |
-| `tests/t004-time-view.test.mjs` | T-004b to T-004j | SC-1, SC-2, SC-5, SC-6, SC-7, C-010 |
+| `tests/t004-time-view.test.mjs` | T-004b to T-004k | SC-1, SC-2, SC-5, SC-6, SC-7, C-010, R-015 |
 | `tests/t005-discogs.test.mjs` | T-005a to T-005i | SC-8, D-003, C-001 to C-004, C-020 |
 | `tests/t006-images.test.mjs` | T-006a to T-006f | SC-6, D-005, C-005, C-016, C-017 |
 | `tests/t007-daily.test.mjs` | T-007a to T-007k | SC-1, SC-4, SC-6, SC-7, SC-8, D-014 (operational: configuration errors, corrupt state, resume and idempotency, degraded mode) |
-| `tests/t008-hygiene.test.mjs` | T-008a to T-008k | SC-8, D-007, D-010, D-016, Rule 14 (security and deployment tests) |
+| `tests/t008-hygiene.test.mjs` | T-008a to T-008l | SC-8, D-007, D-010, D-016, D-023, Rule 14 (security and deployment tests) |
 | `tests/t009-site.test.mjs` | T-009a to T-009d | SC-2, SC-5, SC-6, D-008, D-010, D-013 |
 
 ## Required test categories (2B.3)

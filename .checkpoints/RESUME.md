@@ -2,7 +2,7 @@
 
 **Where things stand:** Phases 1 to 3.5 are drafted: research done, tests frozen and red-verified, PLAN, GATES, HANDOFF, TRACEABILITY, OPERATIONS written.
 
-**Next action:** Phase 4 pre-mortem round 1 with a fresh agent; it must review the pass-5 amendments (R-008).
+**Next action:** D-024 re-read of the round-1 changes (dry run and mechanical), then pre-mortem round 2.
 
 **Open questions:** whether Discogs cover images display without authentication (C-005, `research/claims.json`); whether GitHub's schedule documentation says exactly what C-008 records.
 

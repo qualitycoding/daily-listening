@@ -32,10 +32,10 @@ Follow `plan/ENVIRONMENT.md` § Setup commands (step S-000).
 
 ## The frozen suite and the freeze manifest
 
-- Run the suite: `node --test --test-reporter=tap "tests/*.test.mjs"`. It has 82 tests.
+- Run the suite: `node --test --test-reporter=tap "tests/*.test.mjs"`. It has 84 tests.
 - Verify the freeze: `sha256sum -c tests/FROZEN_MANIFEST.sha256`. Every line must print `OK`.
 
-Before implementation the suite is red, except for the four guard tests named in D-017.
+Before implementation the suite is red, except for the five guard tests named in D-017.
 
 ## Steps at a glance
 
@@ -87,6 +87,13 @@ Every code change after S-INTEGRATE reaches `main` by pull request. The owner me
 4. After the merge, run `git worktree remove ../dl-fix-<n>`, and record the fix commit in `EXECUTION_LOG.md` on the implementation branch.
 
 Records (`GATE-*.md`, `EXECUTION_LOG.md`, `DEVIATIONS.md`, `lessons/`, `knowledge/`) are never part of such a pull request (D-011).
+
+## Gate-record screening (D-023)
+
+Gate records are committed to a public repository. Before committing one:
+- its Evidence holds no chat message text;
+- in its Response and Verbatim fields, every run of 30 or more letters and digits is replaced by `[redacted]`;
+- during S-012, `node scripts/check-no-chat.mjs` must pass (see S-012).
 
 ## Execution log
 

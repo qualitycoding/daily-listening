@@ -93,3 +93,12 @@ test("T-004i view: image candidates are CAA, then Discogs, then a placeholder (S
 test("T-004j HTML escaping", () => {
   assert.equal(escapeHtml(`<img src=x onerror="a">&'`), "&lt;img src=x onerror=&quot;a&quot;&gt;&amp;&#39;");
 });
+
+test("T-004k view reports how late the daily data is, from generatedFor (R-015, R-016)", () => {
+  const p = { ...published(), generatedFor: "2026-12-01" };
+  assert.equal(viewModel(p, new Date("2026-12-01T08:00:00Z"), 0).lateDays, 0, "generated today");
+  assert.equal(viewModel(p, new Date("2026-12-02T03:00:00Z"), 0).lateDays, 0, "generated yesterday: today's run may not have happened yet");
+  assert.equal(viewModel(p, new Date("2026-12-03T08:00:00Z"), 0).lateDays, 1);
+  assert.equal(viewModel(p, new Date("2026-12-06T08:00:00Z"), 0).lateDays, 4);
+  assert.equal(viewModel(published(), new Date("2026-12-06T08:00:00Z"), 0).lateDays, 0, "no generatedFor: 0");
+});
