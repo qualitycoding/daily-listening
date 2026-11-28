@@ -168,3 +168,8 @@ A new fresh-context agent ran both passes on `8a62f0b`, following HANDOFF step 1
   - OPERATIONS cites R-083 for a wrong `system`, separately from R-040;
   - the Pick algorithm says that only listens on or before `D` count, and that a collection under 11 albums is always relaxed.
 - **Mechanical checks:** passed.
+
+## Re-read after amendment 1, pass 3
+
+A new fresh-context agent checked `008cd5b`. All eight pass-2 items were confirmed fixed; the HANDOFF dry run gave exactly two conflicts, the freeze check 15 of 15 OK, and 98 of 98 with the reference fix. Mechanical checks, including the `.checkpoints/` hashes, passed.
+- **Items found:** 1, fixed: in the relaxed branch, an album picked on the start date tied with albums heard that day and could repeat inside the week (SC-4). The relaxed order now breaks ties by `lastPicked` before `rank(D)`, and T-010l (red on the previous reference fix: picks 4,7,6,5,1,2,4 from 2026-12-03) checks 28 start dates.

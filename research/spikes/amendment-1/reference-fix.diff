@@ -40,7 +40,7 @@ index b89fdb1..5ba1cb1 100644
    };
  
 diff --git a/src/core/pick.js b/src/core/pick.js
-index c02e8d9..3c8878b 100644
+index c02e8d9..c928658 100644
 --- a/src/core/pick.js
 +++ b/src/core/pick.js
 @@ -43,8 +43,7 @@ export function buildSchedule(input) {
@@ -75,7 +75,7 @@ index c02e8d9..3c8878b 100644
 +      ? [...ids].sort((a, b) => {
 +          const ka = [lastPicked.get(a) ?? "", heardBy(a, date)].sort().pop();
 +          const kb = [lastPicked.get(b) ?? "", heardBy(b, date)].sort().pop();
-+          return ka.localeCompare(kb) || byRank(a, b);
++          return ka.localeCompare(kb) || byPicked(a, b) || byRank(a, b);
 +        })
 +      : eligible.sort((a, b) => byPicked(a, b) || byRank(a, b));
      const pick = ordered[0];

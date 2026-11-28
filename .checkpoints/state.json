@@ -1,7 +1,7 @@
 {
   "run_id": "gen-20261128T001500Z-daily-listening",
   "branch": "gen-20261128T001500Z-daily-listening",
-  "sequence": 22,
+  "sequence": 23,
   "protocol_versions": {
     "protocols/planning-protocol.md": "core v4.0",
     "protocols/modules/software-ci.md": "v1.0",
@@ -55,7 +55,7 @@
     "research": 6,
     "exploration": 0,
     "proof_review": 0,
-    "cold_read": 7,
+    "cold_read": 8,
     "premortem": 6,
     "audit": 2
   },
@@ -91,7 +91,7 @@
   ],
   "artifacts": {
     ".gitignore": "83fb1aa037e7b80d3b5d8b1fa75ffbc1590a648017363d7c3ead7d573b14af85",
-    "HANDOFF.md": "7a95114624751e0b253f59ada32706e7ea6a85efb3a1de6e5e6e76f649ca6274",
+    "HANDOFF.md": "d4b549d685e29517515d0c57063dce809c6c04ec953ced72dc2b52716b71b282",
     "knowledge/K-20261128T002000Z-discogs-token-auth.md": "8fb47b9ef5bc184b908b69849b54f5a7ceff739927a629d880edc87bc7e60a52",
     "knowledge/K-20261128T002001Z-discogs-rate-limit.md": "ee5395ca1f051cc12752c92d8d10829be1d0b748f1b51bb22eebb9657b03fca8",
     "knowledge/K-20261128T002002Z-discogs-collection-endpoint.md": "e8baa34ca4b7977066cfb4af4ef9e1ce51bca2cac1093f5b6e8feeac693185db",
@@ -133,16 +133,16 @@
     "lessons/L-20261128T175500Z-page-wiring-untested-below-pure-helpers.md": "07d84a0f7d65fa65469a0232f11540b73d1c13a0fca5c1134b5cff6481634e6c",
     "package.json": "fa682aa735afc17ed437f6bdef96c909b3fec9877f5d85a5c5f23928bc44d809",
     "plan/ASSUMPTIONS.md": "ec052f7c2eba62d94142889b6d7b0727e8ec4372dd9deb569fa1a32146e411c7",
-    "plan/DECISIONS.md": "4928a8372112315bf67c92d97a82d0b396eaeaae44345a6a6042595f7b410a1a",
+    "plan/DECISIONS.md": "d234fc77390570ed0f11938da5e887d6bdbf167a59d39b1dfcfcab6a9031b6fc",
     "plan/ENVIRONMENT.md": "0eb7f0d84b205979ab7e9e35436d790fc12f5f9627c57755a1baadbe675918d4",
     "plan/GATES.md": "bfe37e2555f29235a7a5cb6552b28788aa7d16e67a14ffaba94ce6bd1b8511ea",
     "plan/OPERATIONS.md": "690d17b282f22eeeff8226a2a0233504d7771328a405fe8988ecb931fba49874",
-    "plan/PLAN.md": "1f3e6c77b6164205d982011ef3eb775d659bb4f9a4491cdbcd090e7cd51cab5e",
+    "plan/PLAN.md": "0e9b03357864cfbee5648ca047027ff193fd04e52c1c8ceab79d287bff7ffc4a",
     "plan/PROFILE.md": "01c959a13c74add8828efc796168b6f9f259e3819f6fde4c08741f6ce57f6a3e",
     "plan/TEMPLATES.md": "bf76b90fefdadad32892cf678341e27672aaf95e359e510d6b23c313ef8defa7",
-    "plan/TRACEABILITY.md": "ba860573cca8ef39f64ad6699e4713684418294eec2912a07aa65aa1ec6d0113",
+    "plan/TRACEABILITY.md": "63e8e5171db329c05d06dcc5d8fc73bfc5309c479c4661b1ec238db49e46ddfd",
     "premortem/ASSUMPTION_AUDIT.md": "2aba932fac9b4751fcd2c75d988ffe3c46132b4d3b10e812eded75e1333289b0",
-    "premortem/COLD_READ.md": "1b3a2da3d6f2326dc3b2c15dff81726fe1f1399539af28438239c3d6ef126f38",
+    "premortem/COLD_READ.md": "87d4bd1a0db45a83a92fc1ea73c916bd23a13798852a1d65d736e6ebe3258afc",
     "premortem/RISK_REGISTER.md": "e553b4a37fc29a12c5393616fe555cc1688c1561ae2f5a5a2796353b1c48d283",
     "premortem/round-1.md": "28047af24c0df273842689e1b5ac5c6f890fbee4e659e520061e97f8884fdb02",
     "premortem/round-2.md": "acfe3f0529ee56d49ed3744302cbec756248952e5700434ea2074a07b17d7993",
@@ -161,10 +161,10 @@
     "research/rounds/round-5.md": "caf14e05e2771aebd25a80253fe2f277f8081bf7c06ad5f1b82674479f92a392",
     "research/rounds/round-6-amendment-1.md": "7a054f2b7960a1635c960ab80b1f02a346ca5a40b7de97df1731c4b73d606b60",
     "research/spikes/action-tags.txt": "9f7b2062a6b164b36024f9fdc75ad147974984bcc5f39f143998538cda5453d3",
-    "research/spikes/amendment-1/green-with-reference-fix.tap": "18cfc9683bfebf32982b755c72f1a3fd3c442684176e3dfb76e0a7543666647f",
+    "research/spikes/amendment-1/green-with-reference-fix.tap": "2d32f4931f87a8d4617e099a93f2f630198f9cbb75df910ac7f63ef2152e1114",
     "research/spikes/amendment-1/planted-violations.tap": "3d86e73ebd1122cbd22a879d93841c7a1c063a648336534e9d380618812eb45c",
-    "research/spikes/amendment-1/red-against-impl-d7a1fb7.tap": "f61e5f2b022afbb572296abb9d130a592fc2b8e117b2ac0b769c0f0f104cd6c0",
-    "research/spikes/amendment-1/reference-fix.diff": "9c724bfbbd2614875644e6e30ace3fca5dd29bf489354afa0d755830df1474a5",
+    "research/spikes/amendment-1/red-against-impl-d7a1fb7.tap": "96abace79233a207be2696eb60a73d3949ff87dfb77dc7bc96ebb017e2868457",
+    "research/spikes/amendment-1/reference-fix.diff": "9e1326ce940099e895ea5e32646eb90027cd990864954be65fb294619944379c",
     "research/spikes/appendix-w-hygiene.out": "b149e3c6b715743e740cd83aa3c6aa4d0793711f60574bccf9063dc079bb54ec",
     "research/spikes/build_claims.py": "4547e9743e9a35273d92744885d3a0bdea7bb1c061acb30427bc9cf9f5492354",
     "research/spikes/build_register.py": "cfa1072a8a735b4bef8ed03cd903d1ad116b47a5a13e626ede5020e4442cb285",
@@ -200,7 +200,7 @@
     "src/node/import-chat.js": "7e02809ecf780e3a57ee000a3ed7304997c0a182245e9f7468a546587aa37215",
     "src/node/musicbrainz.js": "af07525dd6eec3bd1e1ae12c578e5061b27ba7a24da923a0e615726ae6afa036",
     "src/node/whatsapp.js": "fd06f36736d2f350fbea7fc79513629ce0d30ac5bb89055dbf029fe06b05066f",
-    "tests/FROZEN_MANIFEST.sha256": "c48e7af144b2f8bcd137d9174804512a2472cd2a922b13616a202645e648c21d",
+    "tests/FROZEN_MANIFEST.sha256": "0e88888f568ea2e4c3796f2e2615f14a6f8a75167fdc109e0d573b0798874f91",
     "tests/fixtures/chat-android.txt": "cad2cdaf5a05ef77d148f2b3aa255411fad7ce6e5a796ce89d739a9e8f542b8e",
     "tests/fixtures/chat-conflict.txt": "32b823c65e01afcc60de13008a0f10bbb7a186c1faaec2f4158fa0529d6fbd62",
     "tests/fixtures/chat-decorated.txt": "d78e543636a646dc58a682e7985a9ce5d30393a95a759aba679d638ec08eabac",
@@ -215,7 +215,7 @@
     "tests/t007-daily.test.mjs": "da1b51778eaa321402ebac37c295905ed801f74d53acaba1734411c1e474fd98",
     "tests/t008-hygiene.test.mjs": "b43182bd146c3ccc4485526859d2961bdc1837545fd395d26d2f231bfd16ef3b",
     "tests/t009-site.test.mjs": "acb2475f0c588bff532f6f9e261b605c19fd32a1e19314b32775341d47accfad",
-    "tests/t010-amendment-1.test.mjs": "8cad7dff81154931e4cbf42c473212ecd2dcef1fe85c23c1de0b0b06ceafe7ef"
+    "tests/t010-amendment-1.test.mjs": "a4da5ed550856976445fe02991405d2bbe8f784ad38b83ccb2b55bfdb37e7c01"
   },
   "in_flight": null,
   "lesson_store": {
@@ -271,6 +271,6 @@
     "K-20261128T150400Z-ios-export-system-line-sender",
     "K-20261128T150500Z-node-url-resolution-of-file-names"
   ],
-  "updated_at": "2026-11-28T20:48:46Z",
+  "updated_at": "2026-11-28T20:52:41Z",
   "status": "READY (D1 accepted by the owner on 2026-11-28 16:44 Europe/London; amendment 1, D-026, applied on 2026-11-28 after the S-ADVERSARIAL test challenge)"
 }

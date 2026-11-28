@@ -322,3 +322,15 @@ test("T-010k in rotation, an album counts from the later of its last pick and it
   assert.deepEqual(s.days[0].shortlist, [2, 1], "album 1, heard yesterday but never picked, comes last; album 2's old listen does not outrank its recent pick");
   assert.equal(s.days[0].relaxed, true);
 });
+
+test("T-010l in rotation, a tie on the later date goes to the album picked longer ago, so the week never repeats (cold read 3, D-004, SC-4)", () => {
+  const all = Array.from({ length: 7 }, (_, i) => ALBUM(i + 1));
+  for (let k = 1; k <= 28; k++) {
+    const start = `2026-12-${String(k).padStart(2, "0")}`;
+    // Albums 1 to 3 were heard on the start date itself, so their later date equals that day's pick.
+    const listened = [1, 2, 3].map((releaseId) => ({ date: start, releaseId }));
+    const s = buildSchedule({ albums: all, picks: [], listened, startDate: start, previous: null });
+    const ids = s.days.map((d) => d.pick);
+    assert.equal(new Set(ids).size, 7, `start ${start}: picks ${ids.join(",")} repeat inside the week`);
+  }
+});

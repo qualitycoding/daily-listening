@@ -4,12 +4,12 @@
 
 - **Profiles:** `software` (`software.deploys = true`). Rigour `standard`. Environment `ephemeral`.
 - **Claims:** 24 in total: 7 verified, 10 corroborated, 4 single-source, 3 inferred.
-- **Tests:** 98 frozen (87 at the first freeze, plus T-010a to T-010k from amendment 1; T-001f and T-002l amended).
+- **Tests:** 99 frozen (87 at the first freeze, plus T-010a to T-010l from amendment 1; T-001f and T-002l amended).
   - Unit: t001 to t006, 60 tests.
   - Integration and operational: t002l to t002o and t007, 15.
   - Security and deployment hygiene: t008, 12.
   - Site and build: t009, 4.
-  - Amendment 1: t010, 11 (unit, and the page under a fake DOM).
+  - Amendment 1: t010, 12 (unit, and the page under a fake DOM).
   - Performance: T-001n, inside the unit count.
 - **Steps:** 19 (S-000 to S-008, S-REVIEW, S-ADVERSARIAL, S-009, S-INTEGRATE, S-010 to S-013, S-RETRO, S-KNOW).
 - **Gates:** G-INT, G-005, G-004, G-002 and G-003, plus G-HIST, which opens only on a leak.
@@ -337,7 +337,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
   4. Amendment 1 (D-026): merge the generation branch as `HANDOFF.md` § Amendment 1 says, then change the code as D-003, D-004 (Pick algorithm), D-009 and D-013 now read, without editing any frozen test.
 - Outputs: `reviews/ADVERSARIAL_REVIEW.md`; for amendment 1, changes to `src/core/refresh.js`, `src/core/pick.js`, `src/node/discogs.js`, `src/node/whatsapp.js`, `src/node/import-chat.js` and `site/app.js`, and `TEST_CHALLENGE.md` marked resolved
 - Evidence produced: none, or new tests via amendment
-- Done when: the file exists, every break is dispositioned, no Critical or High break is open, and after amendment 1 the full suite (98 tests, including T-010a to T-010k and the amended T-001f and T-002l) passes and `sha256sum -c tests/FROZEN_MANIFEST.sha256` passes
+- Done when: the file exists, every break is dispositioned, no Critical or High break is open, and after amendment 1 the full suite (99 tests, including T-010a to T-010l and the amended T-001f and T-002l) passes and `sha256sum -c tests/FROZEN_MANIFEST.sha256` passes
 - Checkpoint: `S-ADVERSARIAL pass`
 - On failure: as above
 - Gate: none
