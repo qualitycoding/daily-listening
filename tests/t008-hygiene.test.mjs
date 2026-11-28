@@ -116,7 +116,8 @@ test("T-008k committed history files hold only the allowed fields (SC-8, D-009)"
 test("T-008l no tracked file holds importer-style chat lines or a bare token next to the word token (SC-8, R-009, R-011)", () => {
   const CHAT = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2} [^:\n]{1,60}: \S/;
   const TOKEN = /token\W{0,20}[A-Za-z0-9]{30,}/i;
-  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("tests/") && !f.startsWith("research/spikes/"));
+  const files = execFileSync("git", ["ls-files"], { cwd: root, encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("tests/") && !f.startsWith("research/spikes/") && !f.startsWith("data/") && !f.startsWith("site/data/"));
+  // data/ and site/data/ are bot-written and schema-checked (T-008k); scanning them could fail on album titles (R-030).
   for (const f of files) {
     const buf = readFileSync(new URL(f, root));
     if (buf.includes(0)) continue;

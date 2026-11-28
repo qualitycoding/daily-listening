@@ -27,13 +27,15 @@ for (const raw of readFileSync(exportPath, "utf8").split(/\r?\n/)) {
 const diff = execFileSync("git", ["-C", repoDir, "diff", "--cached", "--unified=0", "--no-color"], { encoding: "utf8", maxBuffer: 1 << 28 });
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const senderRes = [...senders].map((n) => new RegExp(`(^|[^\\p{L}\\p{N}])${esc(n)}($|[^\\p{L}\\p{N}])`, "u"));
-let file = "", lineNo = 0;
+let file = "", lineNo = 0, prev = "";
 const hits = [];
 for (const l of diff.split("\n")) {
-  if (l.startsWith("+++ ")) { file = l.slice(6); continue; }
+  const isHeader = l.startsWith("+++ ") && prev.startsWith("--- ");
+  prev = l;
+  if (isHeader) { file = l.slice(6); continue; }
   const h = /^@@ -\d+(?:,\d+)? \+(\d+)/.exec(l);
   if (h) { lineNo = Number(h[1]); continue; }
-  if (!l.startsWith("+") || l.startsWith("+++")) continue;
+  if (!l.startsWith("+")) continue;
   const added = norm(l.slice(1));
   if (senderRes.some((re) => re.test(added)) || [...texts].some((t) => added.includes(t))) hits.push(`${file}:${lineNo}`);
   lineNo++;

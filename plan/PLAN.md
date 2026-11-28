@@ -28,7 +28,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - Otherwise: `git fetch origin gen-20261128T001500Z-daily-listening && git checkout -b impl-gen-20261128T001500Z-daily-listening origin/gen-20261128T001500Z-daily-listening`.
   2. Run every command in `plan/ENVIRONMENT.md` § Setup commands. Expected results:
      - `node --version` prints `v22.23.5`;
-     - the TAP test run prints `# tests 84` and `# pass 5`, and the passing tests are T-008h, T-008i, T-008j, T-008k and T-008l (D-017);
+     - the TAP test run prints `# tests 85` and `# pass 5`, and the passing tests are T-008h, T-008i, T-008j, T-008k and T-008l (D-017);
      - `sha256sum -c` prints `OK` for every line;
      - the schema check prints `all entries valid`.
      Also run `git --version`, `gh --version` and `python3 --version` (3.9 or later).
@@ -138,7 +138,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
   2. Implement `importChat` per its JSDoc and D-009.
      - An export is inside the tree when `path.relative(repoRoot, path.resolve(exportPath))` does not start with `..` and is not absolute.
      - Order: check the export path; read `data/collection.json`; validate every addition (each must parse and name an album in the collection); then read and parse the export. Nothing is written until all of this succeeds. Write `listened.json` atomically.
-  3. Create `src/node/import-chat-cli.js`: arguments `<path> [--date-order dmy|mdy] [--add id:date]...`; `repoRoot = process.cwd()`, `dataDir = <repoRoot>/data`, `now = new Date()`, `log = console.log`; exit 1 with the error message on any error.
+  3. Create `src/node/import-chat-cli.js`: arguments `<path> [--date-order dmy|mdy] [--add id:date]...`; `repoRoot = process.cwd()`, `dataDir = <repoRoot>/data`, `now = new Date()`, `log = console.log`. It writes `reviewLines` to `private/import-review.txt` (creating `private/`) and prints `review file: private/import-review.txt`; it never prints message text. Exit 1 with the error message on any error.
   4. `node --test --test-reporter=tap tests/t002-whatsapp.test.mjs`: all T-002 tests must pass.
 - Outputs: `src/node/whatsapp.js`, `src/node/import-chat.js`, `src/node/import-chat-cli.js`
 - Evidence produced: T-002 green
@@ -163,7 +163,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - Otherwise take `want = revealDate(now)`. The day is the one whose date equals `want`. If there is none, take the last day when `want` is after it, or the first day otherwise; in either case `stale` is true.
      - `label` is `stale` when stale; otherwise `today` when the day's date equals `londonParts(now).date`, and `yesterday` otherwise.
      - An index outside `0 .. shortlist.length` becomes 0.
-     - Return `{date, label, stale, album: published.albums[choiceAt(day, index)], images: imageCandidates(album, published.mbids[releaseId] ?? null), index, canRefresh: nextIndex(day, index) !== null, lateDays}`, with `lateDays` as in the `viewModel` JSDoc.
+     - Return `{date, label, stale, album: published.albums[choiceAt(day, index)], images: imageCandidates(album, published.mbids[releaseId] ?? null), index, canRefresh: nextIndex(day, index) !== null, lateDays, collectionAgeDays}`, with both as in the `viewModel` JSDoc.
   4. `node --test --test-reporter=tap tests/t003-refresh.test.mjs tests/t004-time-view.test.mjs` must pass entirely, and `node --test --test-reporter=tap --test-name-pattern="^T-006[abc] " tests/t006-images.test.mjs` must pass (T-006d to T-006f belong to S-003).
 - Outputs: `src/core/refresh.js`, `src/core/images.js`, `src/core/view.js`
 - Evidence produced: T-003, T-004, T-006a to T-006c green
@@ -184,6 +184,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
   1. Implement `runDaily` per D-014.
      - `startDate = londonParts(now).date`.
      - The `previous` days come from `site/data/today.json` when present.
+     - `today.json.collectionFetchedAt` is the `fetchedAt` of the collection used (now for a live run, the cache's own value for a cache run).
      - Pass `log` to `resolveMbids`, and resolve every album in the schedule.
      - Write `picks.json` per § Pick algorithm step 3.
      - Write each state file atomically: write `<name>.tmp`, then `rename`.
@@ -233,7 +234,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
        4. `#label` is "Today's album, `<D-012 date>`" for `today`, "Yesterday's album (today's arrives at 07:30)" for `yesterday`, and "The latest album I have (the daily update is late)" for `stale`.
      - **Images:** keep the candidate list and a position. Set `cover.src = images[0]`; `cover.addEventListener("error", …)` moves to the next candidate and stops at the last one.
      - **Refresh:** on click, `next = nextIndex(day, v.index)`; if it is not null, `saveIndex(storage, v.date, next)` and re-render. Set `refresh.disabled = !v.canRefresh`; when disabled, `#status` reads "No more alternatives today".
-     - **Lateness:** when `v.lateDays > 0`, `#status` reads "The daily update is `<lateDays>` day(s) late." (this takes precedence over the Refresh status text).
+     - **Lateness:** when `v.lateDays > 0`, `#status` reads "The daily update is `<lateDays>` day(s) late."; otherwise, when `v.collectionAgeDays >= 3`, it reads "Albums last read from Discogs `<collectionAgeDays>` days ago." Both take precedence over the Refresh status text.
      - **Loading:** `fetch("data/today.json", {cache: "no-store"})`. On failure (fetch throws, or `!response.ok`), `#status` reads "Could not load today's album."
      - **Polling:** every 60 s, compare `revealDate(new Date())` with the last value. When it changes, re-fetch and re-render.
   3. Write `site/style.css`: `main` in a single centred column (`max-width: 32rem; margin: 0 auto; padding: 1rem`), `font-family: system-ui, sans-serif`, and `#cover { width: 100%; aspect-ratio: 1; object-fit: cover; }`.
@@ -260,12 +261,12 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - the owner's settings: the DISCOGS_TOKEN secret, the DISCOGS_USERNAME and DEPLOY_ENABLED variables, and the Pages source;
      - how to import the chat history;
      - a pointer to `plan/OPERATIONS.md`.
-  3. `git add -A` (T-008 reads `git ls-files`), then `node --test --test-reporter=tap "tests/*.test.mjs"`: it must print `# tests 84` and `# fail 0`.
+  3. `git add -A` (T-008 reads `git ls-files`), then `node --test --test-reporter=tap "tests/*.test.mjs"`: it must print `# tests 85` and `# fail 0`.
   4. `sha256sum -c tests/FROZEN_MANIFEST.sha256`
   5. Commit and push. The push of workflow files is the `workflow`-permission test: if it is refused, halt with `BLOCKED.md`.
 - Outputs: the three workflow files and `README.md`
 - Evidence produced: the full suite green (T-008 included)
-- Done when: `# tests 84` and `# fail 0`; the freeze check is OK; the push succeeded
+- Done when: `# tests 85` and `# fail 0`; the freeze check is OK; the push succeeded
 - Checkpoint: `S-008 pass`
 - On failure: fix and retry
 - Gate: none
@@ -279,7 +280,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Depends on: S-008
 - Inputs: `git diff origin/gen-20261128T001500Z-daily-listening...HEAD`; the frozen tests
 - Actions:
-  1. Review per `HANDOFF.md` § Code review steps item 1, plus the British-English check on `README.md` and page text (D-012).
+  1. Review per `HANDOFF.md` § Code review steps item 1, plus the British-English check on `README.md` and page text (D-012), plus a check that no test outcome depends on the wall clock or on files the daily job writes (R-030).
   2. Classify findings with the severity rubric in `HANDOFF.md` § Severity rubric. Fix every Critical and High finding in new commits. Record each fix of the implementer's own mistake as a lesson (Rule 11). Record accepted findings as new `R-###` rows in `premortem/RISK_REGISTER.md`.
   3. Write `reviews/CODE_REVIEW.md`, following the doc-text rule. Each finding links to its fix commit or `R-###`.
 - Outputs: `reviews/CODE_REVIEW.md`, and new rows in `premortem/RISK_REGISTER.md` if any are accepted
@@ -434,7 +435,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - A `.txt` attachment is copied to `private/chat.txt`.
      - A `.zip` attachment is copied to `private/export.zip` and unpacked with `unzip -o private/export.zip -d private/`. The chat is the one `.txt` file it contains (`_chat.txt` on iOS); rename it to `private/chat.txt`. More than one `.txt` file means asking the owner which one.
      Then run `npm run import-chat -- private/chat.txt`. Gate records and `EXECUTION_LOG.md` rows are committed in the main checkout on `impl-gen-20261128T001500Z-daily-listening`, never in the worktree.
-  3. Halt at G-004. The gate record's Evidence holds only the summary lines: counts and the `covers` date range. The unmatched and ambiguous messages are shown to the owner in chat only and are never written to any file (R-009). The Response and Verbatim fields of every G-004 record hold only the parsed allowed response and any `id:date` pairs; any other text the owner wrote is replaced by `[free text withheld: personal data]`, in both fields.
+  3. Show the owner the contents of `private/import-review.txt` in chat only. Halt at G-004. The gate record's Evidence holds only the summary lines: counts and the `covers` date range. The unmatched and ambiguous messages are shown to the owner in chat only and are never written to any file (R-009). The Response and Verbatim fields of every G-004 record hold only the parsed allowed response and any `id:date` pairs; any other text the owner wrote is replaced by `[free text withheld: personal data]`, in both fields.
      **Containment rule (R-009):** while `private/chat.txt` exists, run `node scripts/check-no-chat.mjs ../dl-history/private/chat.txt <checkout>` before every commit, in both the main checkout and `../dl-history`. It must exit 0. Exit 1 reports `<file>:<line>` positions in the staged version; unstage, remove the text at those positions, and run it again. Lessons recorded during S-012 cite line numbers only, never message text.
   4. On `accept` or `accept-with-additions`, in `../dl-history`:
      - re-run with `--add <id:date>` for each pair given;
@@ -473,7 +474,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Done when: the deploy and smoke steps are green, the rehearsal is green, and the owner answered `checklist-passed`
 - Checkpoint: `S-013 pass`
 - On failure:
-  - **Deploy job skipped, or the deploy step red, after the round-1 response:** ask in the next G-002 round whether `DEPLOY_ENABLED` is exactly `true` and the Pages source is "GitHub Actions", then dispatch again.
+  - **Deploy job skipped, or the deploy step red, after the round-1 response:** open a G-002 settings round (see `plan/GATES.md`) asking whether `DEPLOY_ENABLED` is exactly `true` and the Pages source is "GitHub Actions"; on `settings-fixed`, dispatch again.
   - **Smoke test red, or the deploy step red again after that round:** `gh run rerun <id> --failed` once (or the owner re-runs it); red again means halt with `BLOCKED.md`.
   - **Rollback rehearsal red:** halt with `BLOCKED.md`.
   - **`checklist-failed`:** fix per `HANDOFF.md` § Fixes after `main` exists, wait for the owner's merge, then repeat actions 2 to 4 as the next round.

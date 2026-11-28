@@ -26,7 +26,14 @@
   npm run import-chat -- private/chat.txt
   ```
 
-  Review the summary and open a pull request with `data/listened.json`. Never commit the export.
+  The command prints counts only and writes the unmatched messages to `private/import-review.txt`, which is git-ignored. Read that file privately. Then:
+
+  ```bash
+  node scripts/check-no-chat.mjs private/chat.txt .   # must exit 0 before committing
+  git add data/listened.json && git commit -m "Re-import listening history"
+  ```
+
+  Open the pull request with exactly this body: "Release ids and dates only; matched N, unmatched N." Never paste importer output or messages into a pull request, commit message or issue. Afterwards delete `private/` (R-028).
 - **Re-import monthly.** Refresh choices are remembered only on the device, so an album chosen with Refresh counts as played only after the next chat import. Re-importing about once a month keeps the two-year rule accurate (R-014).
 - **Branch rules on `main`.** If you add a ruleset or branch protection to `main`, list GitHub Actions as a bypass actor. Otherwise the daily data commit is rejected; the job then goes red and stops deploying (R-013).
 - **Bump a pinned action or Node version.** The frozen hygiene tests assert the exact pins (T-008b, T-008f, T-008i). To bump a pin, edit the workflow, the `PINS` table in `tests/t008-hygiene.test.mjs` and `package.json` together, regenerate `tests/FROZEN_MANIFEST.sha256` with `sha256sum tests/*.test.mjs tests/fixtures/* > tests/FROZEN_MANIFEST.sha256`, and open a pull request. This is an owner change to frozen tests (R-020).

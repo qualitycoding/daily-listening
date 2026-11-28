@@ -12,13 +12,13 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
 - **Trigger step:** S-INTEGRATE.
 - **Evidence bundle:**
   - the `impl-<run_id>` head commit;
-  - the local `node --test --test-reporter=tap "tests/*.test.mjs"` summary (expected `# tests 84`, `# fail 0`);
+  - the local `node --test --test-reporter=tap "tests/*.test.mjs"` summary (expected `# tests 85`, `# fail 0`);
   - the `sha256sum -c tests/FROZEN_MANIFEST.sha256` output;
   - `reviews/CODE_REVIEW.md` and `reviews/ADVERSARIAL_REVIEW.md`, with every Critical and High finding closed;
   - a diff summary (`git diff --stat` against the generation branch).
 - **Questions:**
   1. May `main` be created from this commit and made the default branch?
-  2. Publication (D-022): pushing `main` makes these public permanently: your whole Discogs collection (titles, artists, years), your dated listening history from the chat import, the pick history and the 7-day schedule. Do you consent?
+  2. Publication (D-022): pushing `main` makes these public permanently: your Discogs username (also visible in public workflow logs), your whole Discogs collection (titles, artists, years), your dated listening history from the chat import, the pick history and the 7-day schedule. Do you consent?
   3. Do you also accept that pushing `main` starts a Daily run at once, and from then on the 04:17 and 05:17 UTC schedule commits data to `main` every day. Nothing is deployed while `DEPLOY_ENABLED` is unset. Answer `merge-and-publish` to agree to questions 1 to 3 together, or `keep-collection-private` if the collection must not be published.
 - **Allowed responses:** see the round purposes above.
 - **Branches:**
@@ -29,6 +29,8 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
   - `stop` → `S-RETRO`, `S-KNOW`.
 
 ## G-005: credentials
+
+Answer in chat only. Do not edit the gate file or comment on GitHub, because those are public at once, and never paste the token anywhere (R-029).
 
 - **Trigger step:** S-009 (before S-INTEGRATE, because the first push of `main` runs the daily job).
 - **Evidence bundle:** the exact settings to create (names only, never values): Actions secret `DISCOGS_TOKEN` (a Discogs personal access token from https://www.discogs.com/settings/developers) and Actions variable `DISCOGS_USERNAME`.
@@ -42,6 +44,8 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
   - `stop` → `S-RETRO`, `S-KNOW`.
 
 ## G-004: listening history import
+
+Answer in chat only, with the allowed response and `id:date` pairs. Do not quote messages, edit the gate file or comment on GitHub (R-029).
 
 - **Trigger step:** S-012.
 - **Evidence bundle:**
@@ -79,7 +83,7 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
   4. A reload keeps the Refresh position.
   5. The footer credits Discogs.
   6. For an album that has Cover Art Archive art, the picture loads from archive.org (open it in a new tab to check the address).
-- **Allowed responses:** round 1: `deploy` (questions 1 and 2 answered yes), or `deploy-notifications-moved` (the same, and question 4 done; required instead of `deploy` whenever question 4 was asked), or `stop`. Later rounds: `checklist-passed`, `checklist-failed: <item numbers and notes>`, `stop`.
+- **Allowed responses:** round 1: `deploy` (questions 1 and 2 answered yes), or `deploy-notifications-moved` (the same, and question 4 done; required instead of `deploy` whenever question 4 was asked), or `stop`. Checklist rounds: `checklist-passed`, `checklist-failed: <item numbers and notes>`, `stop`. Settings rounds (opened only by S-013 On failure, asking about `DEPLOY_ENABLED` and the Pages source): `settings-fixed`, `stop`; `settings-fixed` → dispatch again and continue S-013.
 - **Branches:**
   - `deploy` or `deploy-notifications-moved` → dispatch `daily.yml` and run the smoke test, then ask question 3 as round 2.
   - `checklist-passed` → S-013 passes. S-RETRO follows once S-012 is also passed or closed (see S-RETRO Depends on).

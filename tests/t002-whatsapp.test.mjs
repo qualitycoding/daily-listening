@@ -142,13 +142,15 @@ test("T-002l importChat writes listened.json with only ids and dates, and logs c
 
 test("T-002m importChat additions: valid ids are added; unknown ids and bad dates are rejected before writing", async () => {
   const w = importWorld();
-  const r = await importChat({ exportPath: w.exportPath, dataDir: w.dataDir, repoRoot: w.repoRoot, additions: ["103:2025-06-01"], now: new Date(), log: () => {} });
+  const r = await importChat({ exportPath: w.exportPath, dataDir: w.dataDir, repoRoot: w.repoRoot, additions: ["103:2025-06-01"], now: new Date("2026-11-28T10:00:00Z"), log: () => {} });
   assert.equal(r.added, 1);
   const l = JSON.parse(readFileSync(join(w.dataDir, "listened.json"), "utf8"));
   assert.ok(l.entries.some((e) => e.releaseId === 103 && e.date === "2025-06-01"));
+  const old = await importChat({ exportPath: w.exportPath, dataDir: w.dataDir, repoRoot: w.repoRoot, additions: ["104:2019-01-01"], now: new Date("2026-11-28T10:00:00Z"), log: () => {} });
+  assert.equal(old.added, 1, "entries of any age are kept; the 730-day window applies only when picking (D-009)");
   const w2 = importWorld();
   for (const bad of ["999:2025-06-01", "103:2025-13-01", "abc"]) {
-    await assert.rejects(importChat({ exportPath: w2.exportPath, dataDir: w2.dataDir, repoRoot: w2.repoRoot, additions: [bad], now: new Date(), log: () => {} }), /addition/i);
+    await assert.rejects(importChat({ exportPath: w2.exportPath, dataDir: w2.dataDir, repoRoot: w2.repoRoot, additions: [bad], now: new Date("2026-11-28T10:00:00Z"), log: () => {} }), /addition/i);
     assert.ok(!existsSync(join(w2.dataDir, "listened.json")));
   }
 });
@@ -157,9 +159,9 @@ test("T-002n importChat refuses an export inside the working tree unless it is u
   const w = importWorld();
   const inside = join(w.repoRoot, "chat.txt");
   copyFileSync(w.exportPath, inside);
-  await assert.rejects(importChat({ exportPath: inside, dataDir: w.dataDir, repoRoot: w.repoRoot, now: new Date(), log: () => {} }), /private/i);
+  await assert.rejects(importChat({ exportPath: inside, dataDir: w.dataDir, repoRoot: w.repoRoot, now: new Date("2026-11-28T10:00:00Z"), log: () => {} }), /private/i);
   const ok = join(w.repoRoot, "private", "chat.txt");
   copyFileSync(w.exportPath, ok);
-  const r = await importChat({ exportPath: ok, dataDir: w.dataDir, repoRoot: w.repoRoot, now: new Date(), log: () => {} });
+  const r = await importChat({ exportPath: ok, dataDir: w.dataDir, repoRoot: w.repoRoot, now: new Date("2026-11-28T10:00:00Z"), log: () => {} });
   assert.equal(r.matched, 7);
 });

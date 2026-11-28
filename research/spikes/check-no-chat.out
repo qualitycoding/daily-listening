@@ -1,8 +1,6 @@
 no chat content staged (1 senders, 10 texts checked)
 exit 0 (plain data)
-no chat content staged (1 senders, 10 texts checked)
-exit 0 (John, group name)
 chat content staged: G.md:2
 exit 1 (sender Sam)
-chat content staged: H.md:2
-exit 1 (message)
+chat content staged: H.md:1
+exit 1 (message on a line starting ++)

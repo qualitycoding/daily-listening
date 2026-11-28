@@ -20,7 +20,7 @@
 | `tests/t001-pick.test.mjs` | T-001b to T-001o | SC-1, SC-3, SC-4, SC-5, SC-7, A-016, A-017, performance target (T-001n, `ubuntu-24.04`, 500 ms) |
 | `tests/t002-whatsapp.test.mjs` | T-002b to T-002n | SC-3, SC-8, D-009, A-018, C-011, C-012, C-021 |
 | `tests/t003-refresh.test.mjs` | T-003a to T-003e | SC-5, A-007 |
-| `tests/t004-time-view.test.mjs` | T-004b to T-004k | SC-1, SC-2, SC-5, SC-6, SC-7, C-010, R-015 |
+| `tests/t004-time-view.test.mjs` | T-004b to T-004l | SC-1, SC-2, SC-5, SC-6, SC-7, C-010, R-015, R-027 |
 | `tests/t005-discogs.test.mjs` | T-005a to T-005i | SC-8, D-003, C-001 to C-004, C-020 |
 | `tests/t006-images.test.mjs` | T-006a to T-006f | SC-6, D-005, C-005, C-016, C-017 |
 | `tests/t007-daily.test.mjs` | T-007a to T-007k | SC-1, SC-4, SC-6, SC-7, SC-8, D-014 (operational: configuration errors, corrupt state, resume and idempotency, degraded mode) |

@@ -72,6 +72,8 @@ test("T-007c Discogs down: the cached collection is used, today.json still writt
   const t = read(join(d.siteDataDir, "today.json"));
   assert.equal(t.generatedFor, "2026-12-02");
   assert.equal(t.collectionSource, "cache");
+  assert.equal(t.collectionFetchedAt, "2026-12-01T04:17:00.000Z", "a cache run publishes the cache's own fetch time (R-027)");
+  assert.equal(read(join(d.dataDir, "collection.json")).fetchedAt, "2026-12-01T04:17:00.000Z", "the cache is not rewritten");
   const w2 = world();
   const r2 = await runDaily(opts(d, w2, "2026-12-02T05:17:00Z"));
   assert.equal(r2.fresh, false, "a cache run is not fresh");

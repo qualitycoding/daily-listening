@@ -94,6 +94,14 @@ test("T-004j HTML escaping", () => {
   assert.equal(escapeHtml(`<img src=x onerror="a">&'`), "&lt;img src=x onerror=&quot;a&quot;&gt;&amp;&#39;");
 });
 
+test("T-004l view reports how old the collection data is, from collectionFetchedAt (R-027)", () => {
+  const p = { ...published(), generatedFor: "2026-12-06", collectionFetchedAt: "2026-12-01T04:17:00.000Z" };
+  assert.equal(viewModel(p, new Date("2026-12-01T08:00:00Z"), 0).collectionAgeDays, 0);
+  assert.equal(viewModel(p, new Date("2026-12-06T08:00:00Z"), 0).collectionAgeDays, 5);
+  assert.equal(viewModel(p, new Date("2026-12-06T08:00:00Z"), 0).lateDays, 0, "fresh schedule, old collection");
+  assert.equal(viewModel(published(), new Date("2026-12-06T08:00:00Z"), 0).collectionAgeDays, 0, "absent: 0");
+});
+
 test("T-004k view reports how late the daily data is, from generatedFor (R-015, R-016)", () => {
   const p = { ...published(), generatedFor: "2026-12-01" };
   assert.equal(viewModel(p, new Date("2026-12-01T08:00:00Z"), 0).lateDays, 0, "generated today");

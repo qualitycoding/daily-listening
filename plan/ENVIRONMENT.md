@@ -32,14 +32,14 @@ Every pin below was checked to exist at planning time (1.3.6). Evidence is in `r
 ```bash
 node --version                      # must print v22.23.5
 npm --version
-node --test --test-reporter=tap "tests/*.test.mjs"   # must print "# tests 84" (red against stubs, 5 guards pass, D-017)
+node --test --test-reporter=tap "tests/*.test.mjs"   # must print "# tests 85" (red against stubs, 5 guards pass, D-017)
 sha256sum -c tests/FROZEN_MANIFEST.sha256
 python3 scripts/check_knowledge_schema.py
 ```
 
 In the planning sandbox:
 - the first two commands printed `v22.23.5` and `10.9.9`;
-- the third reported 84 tests, failing against the stubs as designed (`research/spikes/red-run.out`);
+- the third reported 85 tests, failing against the stubs as designed (`research/spikes/red-run.out`);
 - the freeze check passed (`research/spikes/freeze-check.out`);
 - the schema check printed `all entries valid`.
 
