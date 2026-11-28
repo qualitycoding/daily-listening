@@ -82,8 +82,9 @@ export function buildSchedule(input) {
       const picked = lastPicked.get(id) ?? "";
       return heard > picked ? heard : picked;
     };
+    const cmp = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
     const ordered = relaxed
-      ? [...ids].sort((a, b) => laterDate(a).localeCompare(laterDate(b)) || byPick(a, b) || byRank(a, b))
+      ? [...ids].sort((a, b) => cmp(laterDate(a), laterDate(b)) || byPick(a, b) || byRank(a, b))
       : eligible.sort((a, b) => byPick(a, b) || byRank(a, b));
     const pick = ordered[0];
     result.push({ date, pick, shortlist: ordered.slice(1, 1 + Math.min(shortlistSize, ordered.length - 1)), relaxed });

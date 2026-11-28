@@ -73,7 +73,7 @@ export async function fetchCollection(opts) {
   for (let n = 1; n <= pages; n++) {
     const body = await discogsGetJson({ path: `${base}?page=${n}&per_page=100`, token, fetchImpl, sleep, now, state });
     const pagination = body?.pagination;
-    if (typeof pagination?.page !== "number" || typeof pagination?.pages !== "number") throw new Error("Discogs response malformed: pagination");
+    if (!Number.isInteger(pagination?.page) || !Number.isInteger(pagination?.pages)) throw new Error("Discogs response malformed: pagination");
     if (!Array.isArray(body.releases)) throw new Error("Discogs response malformed: releases");
     if (pagination.pages > MAX_PAGES) throw new Error("Discogs response malformed: pages");
     // D-026 (AD-003): a page that is not the one requested, or a total that changes, would silently shorten the list.

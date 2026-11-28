@@ -47,9 +47,14 @@ function render() {
     return;
   }
   const day = published.days.find((d) => d.date === v0.date);
-  const key = v0.date + JSON.stringify(day);
-  if (refreshState === null || refreshState.key !== key) refreshState = { key, state: createRefreshState(storage, v0.date, day) };
+  // One state per displayed date: a re-fetch of the same date keeps the position (D-013).
+  if (refreshState === null || refreshState.date !== v0.date) refreshState = { date: v0.date, state: createRefreshState(storage, v0.date, day) };
   const v = viewModel(published, now, refreshState.state.current());
+  if (v.empty) {
+    $("status").textContent = "Could not load today's album.";
+    $("refresh").disabled = true;
+    return;
+  }
 
   $("title").textContent = v.album.title;
   $("artist").textContent = v.album.artists.join(", ");
@@ -79,7 +84,9 @@ async function load() {
   try {
     const response = await fetch("data/today.json", { cache: "no-store" });
     if (!response.ok) throw new Error("bad status");
-    published = await response.json();
+    const data = await response.json();
+    if (!Array.isArray(data?.days)) throw new Error("bad body");
+    published = data;
   } catch {
     failed = true;
   }
@@ -90,14 +97,15 @@ async function load() {
   }
   // A failed re-fetch keeps whatever was already on screen, but says so.
   if (failed) $("status").textContent = "Could not load today's album.";
+  return !failed;
 }
 
 let lastReveal = revealDate(new Date());
 setInterval(() => {
   const current = revealDate(new Date());
   if (current !== lastReveal) {
-    lastReveal = current;
-    load();
+    // Remembered only after a successful load, so a failed re-fetch is tried again on the next tick.
+    load().then((ok) => { if (ok) lastReveal = current; });
   }
 }, 60000);
 

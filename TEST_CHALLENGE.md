@@ -1,3 +1,5 @@
+**Resolved by D-026 (amendment 1): tests T-010a to T-010l were added and the fixes are in commit 1985699. The file is kept as the record.**
+
 # Test challenge: S-ADVERSARIAL (2E.4)
 
 Raised by the implementer at S-ADVERSARIAL. Evidence is in `reviews/ADVERSARIAL_REVIEW.md` (AD-001 to AD-014), reproduced by a fresh-context reviewer in scratch copies. The frozen suite (87 tests) passes, so these are gaps in the suite, not failures of it. No frozen test has been edited, skipped or weakened. No code has been changed in response, because step 1 of "Adding a test after freeze" comes before the fix.

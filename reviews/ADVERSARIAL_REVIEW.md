@@ -190,19 +190,34 @@ Workflows (area 9, read-only analysis of `.github/workflows/`):
 | ID | Severity | Suggested disposition |
 |---|---|---|
 | AD-001 | High | New test via the amendment machinery, then fix; blocks S-009 |
-| AD-002 | Medium | D-004 amendment plus new test, or accept |
-| AD-003 | Medium | New test via the amendment machinery, then fix |
-| AD-004 | Medium | New test via the amendment machinery, then fix, or accept |
+| AD-002 | Medium | Fixed by the D-004 amendment (rotation by the later of last pick and last listen). Tests T-010h, T-010j, T-010k, T-010l; code in commit 1985699 |
+| AD-003 | Medium | Fixed. Test T-010e; `fetchCollection` rejects a page number that differs from the one requested, a changing `pages`, and a non-positive `pages` with items (commit 1985699) |
+| AD-004 | Medium | Fixed for the chat name (T-010f, T-010g; the `system N` count is logged and returned). The date-order effect of a forged line is accepted as R-080 |
 | AD-005 to AD-014 | Low | Accept as risk (suggested R-075 onwards), optional hardening noted in each entry |
 
 ## Dispositions (implementer)
 
 | Finding | Severity | Disposition |
 |---|---|---|
-| AD-001 | High | New test needed. Raised in `TEST_CHALLENGE.md`. Blocks S-009 until the amendment is applied and the fix lands |
-| AD-002 | Medium | `TEST_CHALLENGE.md`: needs a D-004 decision (amend with a test, or accept). Risk R-077 (open) |
-| AD-003 | Medium | New test proposed in `TEST_CHALLENGE.md`. Risk R-078 (open) |
-| AD-004 | Medium | New test proposed in `TEST_CHALLENGE.md`. Risk R-079 (open) |
+| AD-001 | High | Fixed. Tests T-010a to T-010d and T-010i (D-026); `createRefreshState` and the page wiring are in commit 1985699 and the merge before it |
+| AD-002 | Medium | Fixed by the D-004 amendment (rotation by the later of last pick and last listen). Tests T-010h, T-010j, T-010k, T-010l; code in commit 1985699 |
+| AD-003 | Medium | Fixed. Test T-010e; `fetchCollection` rejects a page number that differs from the one requested, a changing `pages`, and a non-positive `pages` with items (commit 1985699) |
+| AD-004 | Medium | Fixed for the chat name (T-010f, T-010g; the `system N` count is logged and returned). The date-order effect of a forged line is accepted as R-080 |
 | AD-005 to AD-010 | Low | Accepted as R-075 |
 | AD-011 to AD-014 | Low | Accepted as R-076 |
+
+## Review of the amendment 1 changes
+
+A fresh-context reviewer read commit 1985699 and `createRefreshState` against D-003, D-004, D-009, D-013 and D-026: 0 Critical, 0 High, 2 Medium, 6 Low, 1 observation. The sort cost of the new relaxed rule was measured at 138 ms for 3,000 albums and 5,000 history entries over seven days.
+
+| Finding | Severity | Disposition |
+|---|---|---|
+| M1 refresh state rebuilt when the same date's data is re-fetched | Medium | Fixed: the state is keyed on the date only |
+| M2 a non-integer `pages` value silently shortens the collection | Medium | Fixed: `page` and `pages` must be integers |
+| L1 a failed re-fetch at 07:30 is never retried | Low | Fixed: the reveal date is remembered only after a successful load |
+| L2 a 200 response with a bad body replaces good data | Low | Fixed: the body must hold a `days` array |
+| L3 a missing album makes the click handler throw | Low | Fixed: the page shows the load-failure text |
+| L6 relaxed sort compared dates with `localeCompare` | Low | Fixed: plain comparison |
+| L4 a reused day can keep a stale `relaxed` flag; L5 `days: 0` throws | Low | Accepted as R-085 |
+| O1 relaxed days that hold blocked albums are never reused | Observation | Follows D-004 as amended; no change |
 
