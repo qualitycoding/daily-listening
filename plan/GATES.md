@@ -5,7 +5,7 @@ Each gate record is written from the template in `HANDOFF.md` (§ Gate record) a
 ## G-INT: create `main` (route `merge-after-gate`, D-011)
 
 Round limit: no limit. Rounds are numbered in the order they open, and each gate record states its purpose:
-- **Review rounds** (the first round, and every round after a `hold`) allow `merge` (with `accept-public`), `hold: <notes>`, `keep-collection-private` and `stop`.
+- **Review rounds** (the first round, and every round after a `hold`) allow `merge-and-publish`, `hold: <notes>`, `keep-collection-private` and `stop`. Only `merge-and-publish` signs off both the merge and the publication; a bare `merge` is not an allowed response and the gate stays open.
 - **Default-branch rounds** (opened only by S-INTEGRATE action 4) allow `default-branch-set` and `stop`.
 
 
@@ -18,11 +18,11 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
   - a diff summary (`git diff --stat` against the generation branch).
 - **Questions:**
   1. May `main` be created from this commit and made the default branch?
-  2. Publication (D-022): pushing `main` makes these public permanently: your whole Discogs collection (titles, artists, years), your dated listening history from the chat import, the pick history and the 7-day schedule. Do you consent (`accept-public`), or should the collection stay private (`keep-collection-private`)?
-  3. Do you accept the following? Pushing `main` starts a Daily run at once, and from then on the 04:17 and 05:17 UTC schedule commits data to `main` every day. Nothing is deployed while `DEPLOY_ENABLED` is unset.
+  2. Publication (D-022): pushing `main` makes these public permanently: your whole Discogs collection (titles, artists, years), your dated listening history from the chat import, the pick history and the 7-day schedule. Do you consent?
+  3. Do you also accept that pushing `main` starts a Daily run at once, and from then on the 04:17 and 05:17 UTC schedule commits data to `main` every day. Nothing is deployed while `DEPLOY_ENABLED` is unset. Answer `merge-and-publish` to agree to questions 1 to 3 together, or `keep-collection-private` if the collection must not be published.
 - **Allowed responses:** see the round purposes above.
 - **Branches:**
-  - `merge` → S-INTEGRATE actions 3 to 5 (push `main`, set the default branch, check the runs).
+  - `merge-and-publish` → S-INTEGRATE actions 3 to 5 (push `main`, set the default branch, check the runs).
   - `default-branch-set` → continue S-INTEGRATE action 5.
   - `keep-collection-private` → halt with `BLOCKED.md`: the planner must replan the data storage (D-022).
   - `hold` → apply the notes through the normal steps and re-open this gate as the next review round.
@@ -79,9 +79,9 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
   4. A reload keeps the Refresh position.
   5. The footer credits Discogs.
   6. For an album that has Cover Art Archive art, the picture loads from archive.org (open it in a new tab to check the address).
-- **Allowed responses:** `deploy`, `checklist-passed`, `checklist-failed: <item numbers and notes>`, `stop`.
+- **Allowed responses:** round 1: `deploy` (questions 1 and 2 answered yes), or `deploy-notifications-moved` (the same, and question 4 done; required instead of `deploy` whenever question 4 was asked), or `stop`. Later rounds: `checklist-passed`, `checklist-failed: <item numbers and notes>`, `stop`.
 - **Branches:**
-  - `deploy` (questions 1 and 2) → dispatch `daily.yml` and run the smoke test, then ask question 3 as round 2.
+  - `deploy` or `deploy-notifications-moved` → dispatch `daily.yml` and run the smoke test, then ask question 3 as round 2.
   - `checklist-passed` → S-013 passes. S-RETRO follows once S-012 is also passed or closed (see S-RETRO Depends on).
   - `checklist-failed` → fix through new steps under the default rule, redeploy, round 3 onwards.
   - `stop` → the owner sets `DEPLOY_ENABLED` to `false`; S-013 is closed; S-RETRO follows once S-012 is passed or closed.

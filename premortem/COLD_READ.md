@@ -91,3 +91,18 @@ Two new fresh-context agents ran.
   - zip exports and deletion on every G-004 outcome;
   - G-003 with a single target.
 - **Outcome:** the bound was reached without a zero-item pass, so the residual is recorded as R-008 (High) and carried into Phase 4.
+
+## Re-read after pre-mortem round 1 (D-024)
+
+A dry run and a mechanical pass were scoped to `git diff cd19cc1 a76f4b6`.
+- **Items found:** 6 from the dry run and 4 from the mechanical check. All were fixed.
+- **Fixes:**
+  - G-INT answer token `merge-and-publish`;
+  - G-002 round-1 token `deploy-notifications-moved`;
+  - the Discogs shape checks moved into `fetchCollection` only;
+  - S-010 `albums: 0` halts;
+  - G-004 Verbatim is withheld too;
+  - `check-no-chat.mjs`: whole-word sender names of 3 or more characters, the chat's own name excluded, `file:line` output (spike re-run);
+  - the data-rollback recipe deletes `site/data/today.json` through a fix PR;
+  - the round-1 count and the guard-script comment corrected.
+- **Not re-verified:** these fixes have not had another re-read. They are recorded as R-026 and handed to pre-mortem round 2.

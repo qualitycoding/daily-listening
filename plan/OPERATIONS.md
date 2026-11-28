@@ -34,7 +34,7 @@
 
 ## Rollback (D-020)
 
-A bad **data** commit (wrong albums) is not reverted, because the push would regenerate the same data. Set `DEPLOY_ENABLED` to `false`, fix the input, then dispatch `daily.yml` (D-020). For a bad **code** change:
+A bad **data** commit (wrong albums) is not reverted, because the push would regenerate the same data. Follow D-020: set `DEPLOY_ENABLED` to `false`; merge a fix pull request that corrects the input and deletes `site/data/today.json`; check the regenerated `site/data/today.json`; set `DEPLOY_ENABLED` to `true`; dispatch `daily.yml` with `regenerate=false`. For a bad **code** change:
 
 ```bash
 # 1. Find the commit that broke the site.

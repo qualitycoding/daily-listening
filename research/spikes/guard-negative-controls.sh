@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Planning spike: show that the invariant guards T-008h, T-008i, T-008j and T-008k can fail (Rule 14), by planting one violation each in a scratch copy.
+# Planning spike: show that the invariant guards T-008h, T-008i, T-008j, T-008k and T-008l can fail (Rule 14), by planting one violation each in a scratch copy.
 set -euo pipefail
 src="$(pwd)"
 for case in h i j k l; do

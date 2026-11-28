@@ -1,4 +1,8 @@
-no chat content staged (2 senders, 10 texts checked)
-exit 0
-chat content staged: GATE-G-004.md (1 line)
-exit 1
+no chat content staged (1 senders, 10 texts checked)
+exit 0 (plain data)
+no chat content staged (1 senders, 10 texts checked)
+exit 0 (John, group name)
+chat content staged: G.md:2
+exit 1 (sender Sam)
+chat content staged: H.md:2
+exit 1 (message)

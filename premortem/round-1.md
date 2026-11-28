@@ -14,7 +14,7 @@
 
 ## Findings
 
-All 16 findings are new. R-008 (cold-read residual) was reviewed: two of the amended texts were faulty (R-017, R-018).
+All 17 findings are new: 15 from the simulation, plus R-017 and R-018, which came from reviewing the texts amended in cold-read pass 5 (R-008).
 
 | ID | Severity | Likelihood | Disposition |
 |---|---|---|---|

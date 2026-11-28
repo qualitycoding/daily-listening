@@ -346,7 +346,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Actions:
   1. Base check: `git ls-remote origin refs/heads/main` must print nothing. If `main` exists, halt with `BLOCKED.md`: the planner must replan the integration.
   2. Halt at G-INT with the evidence bundle in `plan/GATES.md`.
-  3. On `merge`:
+  3. On `merge-and-publish`:
      - `git checkout -b main`;
      - `git rm -r -q research premortem .checkpoints lessons knowledge` (removed on `main` only, D-011; they stay on the implementation branch);
      - `git commit -m "Create main"`;
@@ -394,7 +394,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
   - `Discogs response malformed`: the Discogs-shape decision rule.
   - `Discogs request failed: HTTP 401`, `403` or `404`, or `identity matches: no`: the token or username is wrong. Open G-005 round 2, then repeat this step.
   - `Discogs request failed: HTTP 429`, `HTTP 5xx` or `network`: repeat after 60 minutes, up to 3 times, then halt with `BLOCKED.md`.
-  - `albums: 0`: open G-005 round 2 asking whether the username is right. If it is, halt with `BLOCKED.md` (an empty collection cannot be scheduled).
+  - `albums: 0` after `identity matches: yes`: the collection is empty; halt with `BLOCKED.md` (an empty collection cannot be scheduled).
   - Anything else: halt with `BLOCKED.md`.
   MusicBrainz lines never make the run red; they follow the MusicBrainz decision rule.
 - Gate: none
@@ -434,8 +434,8 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - A `.txt` attachment is copied to `private/chat.txt`.
      - A `.zip` attachment is copied to `private/export.zip` and unpacked with `unzip -o private/export.zip -d private/`. The chat is the one `.txt` file it contains (`_chat.txt` on iOS); rename it to `private/chat.txt`. More than one `.txt` file means asking the owner which one.
      Then run `npm run import-chat -- private/chat.txt`. Gate records and `EXECUTION_LOG.md` rows are committed in the main checkout on `impl-gen-20261128T001500Z-daily-listening`, never in the worktree.
-  3. Halt at G-004. The gate record's Evidence holds only the summary lines: counts and the `covers` date range. The unmatched and ambiguous messages are shown to the owner in chat only and are never written to any file (R-009). The Response field records only the parsed allowed response and any `id:date` pairs; any other text is replaced by `[free text withheld: personal data]`.
-     **Containment rule (R-009):** while `private/chat.txt` exists, run `node scripts/check-no-chat.mjs ../dl-history/private/chat.txt <checkout>` before every commit, in both the main checkout and `../dl-history`. It must exit 0. Exit 1 means unstage and remove the reported content before committing. Lessons recorded during S-012 cite line numbers only, never message text.
+  3. Halt at G-004. The gate record's Evidence holds only the summary lines: counts and the `covers` date range. The unmatched and ambiguous messages are shown to the owner in chat only and are never written to any file (R-009). The Response and Verbatim fields of every G-004 record hold only the parsed allowed response and any `id:date` pairs; any other text the owner wrote is replaced by `[free text withheld: personal data]`, in both fields.
+     **Containment rule (R-009):** while `private/chat.txt` exists, run `node scripts/check-no-chat.mjs ../dl-history/private/chat.txt <checkout>` before every commit, in both the main checkout and `../dl-history`. It must exit 0. Exit 1 reports `<file>:<line>` positions in the staged version; unstage, remove the text at those positions, and run it again. Lessons recorded during S-012 cite line numbers only, never message text.
   4. On `accept` or `accept-with-additions`, in `../dl-history`:
      - re-run with `--add <id:date>` for each pair given;
      - `git add data/listened.json`;
@@ -465,7 +465,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Inputs: the G-002 evidence bundle
 - Actions:
   1. Halt at G-002 (round 1: questions 1, 2 and, when S-INTEGRATE recorded an actor other than `qualitycoding`, question 4).
-  2. On `deploy`, dispatch `daily.yml` with `regenerate=false`. The deploy job must run, and its smoke step must pass.
+  2. On `deploy` or `deploy-notifications-moved`, dispatch `daily.yml` with `regenerate=false`. The deploy job must run, and its smoke step must pass.
   3. Rollback rehearsal (D-020): dispatch `daily.yml` with `regenerate=false` a second time. It must redeploy the same `today.json`; the smoke step checks `generatedFor`.
   4. Open G-002 round 2 with the browser checklist.
 - Outputs: the live site at `https://qualitycoding.github.io/daily-listening/`
@@ -473,7 +473,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Done when: the deploy and smoke steps are green, the rehearsal is green, and the owner answered `checklist-passed`
 - Checkpoint: `S-013 pass`
 - On failure:
-  - **Deploy job skipped, or the deploy step red, after `deploy`:** ask in the next G-002 round whether `DEPLOY_ENABLED` is exactly `true` and the Pages source is "GitHub Actions", then dispatch again.
+  - **Deploy job skipped, or the deploy step red, after the round-1 response:** ask in the next G-002 round whether `DEPLOY_ENABLED` is exactly `true` and the Pages source is "GitHub Actions", then dispatch again.
   - **Smoke test red, or the deploy step red again after that round:** `gh run rerun <id> --failed` once (or the owner re-runs it); red again means halt with `BLOCKED.md`.
   - **Rollback rehearsal red:** halt with `BLOCKED.md`.
   - **`checklist-failed`:** fix per `HANDOFF.md` § Fixes after `main` exists, wait for the owner's merge, then repeat actions 2 to 4 as the next round.
