@@ -92,7 +92,7 @@ Records (`GATE-*.md`, `EXECUTION_LOG.md`, `DEVIATIONS.md`, `lessons/`, `knowledg
 
 Gate records and logs are committed to a public repository. Before committing a gate record, `BLOCKED.md`, `DEVIATIONS.md` or `EXECUTION_LOG.md`:
 - it holds no chat message text;
-- in every section, every run of 30 or more letters and digits that is not a git commit hash or an action pin is replaced by `[redacted]`;
+- in a gate record's Response and Verbatim fields, every run of 30 or more letters and digits is replaced by `[redacted]`, with no exception; elsewhere such a run is kept only if it is a 40-character lower-case hex string that `git cat-file -e <run>^{commit}` accepts or that equals a pin in `plan/ENVIRONMENT.md` (D-023);
 - variable and secret listings are names only;
 - during S-012, `node scripts/check-no-chat.mjs` must pass (see S-012).
 

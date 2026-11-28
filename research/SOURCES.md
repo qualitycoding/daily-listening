@@ -15,6 +15,7 @@ Working list from which R7 compiles the source register (`knowledge/K-20261128T0
 | `sha256sum -c tests/FROZEN_MANIFEST.sha256` | executed in planning | research/spikes/freeze-check.out |
 | Discogs `GET /users/{u}/collection/folders/0/releases?page=&per_page=100`, header `Authorization: Discogs token=` | cannot run in sandbox (C-018); docs copy; first live use is S-003 contract check, which fails loudly | https://www.discogs.com/developers |
 | MusicBrainz `GET /ws/2/url?resource=https%3A%2F%2Fwww.discogs.com%2Frelease%2F<id>&inc=release-rels&fmt=json` | cannot run in sandbox; official docs; first live use is S-003 | https://musicbrainz.org/doc/MusicBrainz_API |
+| `gh variable list --json name --jq '.[].name'`, `gh secret list --json name --jq '.[].name'` (S-013, R-051) | `--json` option present in `gh` 2.89.0 `--help` in the planning sandbox; S-000 prints `gh --version` | sandbox `gh variable list --help`, `gh secret list --help` |
 | REST `PUT /repos/{o}/{r}/actions/workflows/daily.yml/enable` | cannot run in sandbox (proxy refuses Actions paths); docs; first live use in S-009 with a 204 check | https://docs.github.com/en/enterprise-server@3.22/rest/actions/workflows |
 
 ## Claim sources

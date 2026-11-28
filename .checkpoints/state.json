@@ -1,7 +1,7 @@
 {
   "run_id": "gen-20261128T001500Z-daily-listening",
   "branch": "gen-20261128T001500Z-daily-listening",
-  "sequence": 13,
+  "sequence": 14,
   "protocol_versions": {
     "protocols/planning-protocol.md": "core v4.0",
     "protocols/modules/software-ci.md": "v1.0",
@@ -50,13 +50,13 @@
   },
   "tier_substitutions": [],
   "phase": "4",
-  "subphase": "4.4-round4",
+  "subphase": "4.7",
   "rounds": {
     "research": 5,
     "exploration": 0,
     "proof_review": 0,
     "cold_read": 5,
-    "premortem": 4,
+    "premortem": 5,
     "audit": 0
   },
   "completed": [
@@ -68,7 +68,9 @@
     "1.4",
     "2B",
     "2E",
-    "3"
+    "3",
+    "4.1",
+    "4.4"
   ],
   "pending": [
     "4",
@@ -88,7 +90,7 @@
   ],
   "artifacts": {
     ".gitignore": "83fb1aa037e7b80d3b5d8b1fa75ffbc1590a648017363d7c3ead7d573b14af85",
-    "HANDOFF.md": "87367c988294c3bda25662df8ee0a4774195b791cfeef385c75794d8d1311637",
+    "HANDOFF.md": "8d288dc8bca6dbde0d9a72b628f528d849d4332fd3f927899f969d1e24706638",
     "knowledge/K-20261128T002000Z-discogs-token-auth.md": "8fb47b9ef5bc184b908b69849b54f5a7ceff739927a629d880edc87bc7e60a52",
     "knowledge/K-20261128T002001Z-discogs-rate-limit.md": "ee5395ca1f051cc12752c92d8d10829be1d0b748f1b51bb22eebb9657b03fca8",
     "knowledge/K-20261128T002002Z-discogs-collection-endpoint.md": "e8baa34ca4b7977066cfb4af4ef9e1ce51bca2cac1093f5b6e8feeac693185db",
@@ -122,23 +124,24 @@
     "lessons/L-20261128T020500Z-lookahead-missed-days-not-seeded.md": "4c24f6f6c8775c81ded8523a54565f1e4d97b47d914c0bbbf837389e6daef558",
     "package.json": "fa682aa735afc17ed437f6bdef96c909b3fec9877f5d85a5c5f23928bc44d809",
     "plan/ASSUMPTIONS.md": "9f4fdf5cbc902f91babb0c878697e8ca83b92dcfa45afa2079a538eda1ae34ee",
-    "plan/DECISIONS.md": "1f8882e8adcc8d3b726c7a6fdae01af2f3a0f7ac728ef488d722fd077fa9f307",
+    "plan/DECISIONS.md": "ac3a8cfd9bfb37a2b1bcd706ad5129b45e6c1871f18e8245021ff4db3d308274",
     "plan/ENVIRONMENT.md": "0eb7f0d84b205979ab7e9e35436d790fc12f5f9627c57755a1baadbe675918d4",
-    "plan/GATES.md": "deead229e99c8e3c1adc0b777701bb3650f41162ff07b4424fe04ba9d96ba8af",
+    "plan/GATES.md": "dd2dcd271efd7ada50895b871f98dc036de34bb3ca74f7953d836cce108cba38",
     "plan/OPERATIONS.md": "0c5393c9238170f61075f06ae34d3b668c39c89aea392cc9c94b54eccadc05a5",
-    "plan/PLAN.md": "c3cd164c4005ccc5e2e21c65651150c4dc07185dc5478e8a5713cfcd7872abf1",
+    "plan/PLAN.md": "214cfb342ccd05e03e4644e74914fcfcded8ced4a9f9fa0127ec419508f854a3",
     "plan/PROFILE.md": "01c959a13c74add8828efc796168b6f9f259e3819f6fde4c08741f6ce57f6a3e",
     "plan/TEMPLATES.md": "bf76b90fefdadad32892cf678341e27672aaf95e359e510d6b23c313ef8defa7",
     "plan/TRACEABILITY.md": "419fc190600439f15d3e66a181e38eda6a664a15adbf6866fe92bf863d4afba8",
-    "premortem/COLD_READ.md": "f351009c99478fe6f61a216215468fa26764f96703b9253f6302e62e746b6950",
-    "premortem/RISK_REGISTER.md": "c0e2618a72922c3f54fe47b5e66037f521e4461c90e4da29eb93c7fe6f2d7fb2",
+    "premortem/COLD_READ.md": "3a7354da9dc10397618352e8c0035e339371e0f3140be1c416d06a73b6dba01f",
+    "premortem/RISK_REGISTER.md": "29f665541e41119228499990b80c4165950845f5e27bf0e0245e83d560450354",
     "premortem/round-1.md": "28047af24c0df273842689e1b5ac5c6f890fbee4e659e520061e97f8884fdb02",
     "premortem/round-2.md": "acfe3f0529ee56d49ed3744302cbec756248952e5700434ea2074a07b17d7993",
     "premortem/round-3.md": "fc51a0794698c97d6337d4307f5c434a6614b26d6413b360fe3d14d690217d93",
     "premortem/round-4.md": "7aa87768f1d8d2b511ea4c33a9a374d1b6fbad6a9b1f319aa0ef524da18c7eb0",
+    "premortem/round-5.md": "b7f60726f6799bafb8e5a3f8bb5e020900d3b84e5ad2d32cce6f5100c0dcc82f",
     "research/PRIOR_KNOWLEDGE.md": "ac5ec95c36b2ececcd9096bd4370e84de4d47e7560047f3a3edd09ca82149741",
     "research/QUESTIONS.md": "0eb4de74723b7ae2fbc72ded0fe2785992e44d2bf615b869010c208799ed26e7",
-    "research/SOURCES.md": "bb608dd5ffa109f5c5f15b4cb9059388ee538a59e4e34c7bbc6e3c3782ebd0f4",
+    "research/SOURCES.md": "43abddcc67b3f087bbe77cfb1bd63eeb3003c817bd548b386c00de08041f00df",
     "research/claims.json": "e96124589ab9d8ad5c2aae49ba46a7f73693094859f85fb0032727a4671d91b4",
     "research/rounds/round-1.md": "e531477471eb66705cafa50f23af518830922fa69e3f449b1856e2336824c40d",
     "research/rounds/round-2.md": "ed9ea1fd2f8b42faa3e6c3d92a90600ce451d63bb35769bcbe1b7198ad00af68",
@@ -243,5 +246,5 @@
     "K-20261128T002023Z-actions-enable-workflow-endpoint",
     "K-20261128T005900Z-source-register-daily-listening"
   ],
-  "updated_at": "2026-11-28T11:26:03Z"
+  "updated_at": "2026-11-28T11:37:13Z"
 }

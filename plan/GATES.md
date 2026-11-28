@@ -30,7 +30,7 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
 
 ## G-005: credentials
 
-Answer in chat only. Do not edit the gate file or comment on GitHub, because those are public at once, and never paste the token anywhere (R-029). Create `DISCOGS_TOKEN` as a **secret**, not a variable; if a variable of that name exists, delete it (R-051).
+Answer in chat only. Do not edit the gate file or comment on GitHub, because those are public at once, and never paste the token anywhere (R-029). Create `DISCOGS_TOKEN` as a **secret**, not a variable; if a variable of that name exists, delete it (R-051). Later rounds are recorded as `GATE-G-005-r<n>.md`.
 
 - **Trigger step:** S-009 (before S-INTEGRATE, because the first push of `main` runs the daily job).
 - **Evidence bundle:** the exact settings to create (names only, never values): Actions secret `DISCOGS_TOKEN` (a Discogs personal access token from https://www.discogs.com/settings/developers) and Actions variable `DISCOGS_USERNAME`.
