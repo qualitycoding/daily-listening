@@ -78,6 +78,19 @@ While halted at a gate, you may continue any step that does not depend on that g
   - Test Challenge Rule (protocol 2E.4, verbatim):
     **Test Challenge Rule:** If a frozen test or statement is found invalid during planning, discard the freeze and return to Phase 1 (re-research the claim behind it), then redo Phases 2–4. If found invalid during implementation, the implementer halts and writes `TEST_CHALLENGE.md` (item ID, evidence, proposed fix). The planning agent then runs an **amendment**: it re-runs only the challenged item and everything that depends on it (found through `plan/TRACEABILITY.md`), starting from the earliest phase the challenge affects (usually re-researching the claim in Phase 1), then re-freezes, re-runs the Phase 3.6 cold read and a Phase 4 pre-mortem round on the changed steps, and records the amendment as a decision `D-###`. The protocol is re-run from Phase 0 only if the challenge invalidates the Goal, Profiles, or Success Criteria.
 
+## Amendment 1 (D-026), for S-ADVERSARIAL
+
+The planner answered `TEST_CHALLENGE.md` (AD-001 to AD-004) with amendment 1. To take it up:
+
+1. `git fetch origin`, then on `impl-gen-20261128T001500Z-daily-listening` run `git merge origin/gen-20261128T001500Z-daily-listening`. Two conflicts are expected; resolve them like this and in no other way:
+   - `src/core/refresh.js`: keep your implementation (`git checkout --ours src/core/refresh.js`), then add `createRefreshState` exactly as its JSDoc in the generation branch's stub describes.
+   - `premortem/RISK_REGISTER.md`: take the generation branch's version (`git checkout --theirs premortem/RISK_REGISTER.md`). It carries your rows R-071 to R-079 word for word, with R-071 and R-077 to R-079 updated, plus R-080 onwards from pre-mortem round 6.
+   - Any conflict in a frozen file (`tests/`, `tests/fixtures/`, `tests/FROZEN_MANIFEST.sha256`): take the generation branch's version. Never edit it.
+   Then run `sha256sum -c tests/FROZEN_MANIFEST.sha256`: every line must say `OK`.
+2. Fix the code as the amended decisions now read: D-003 (pagination consistency), the D-004 Pick algorithm (relaxed order), D-009 (chat name from the first header line only; the `system N` count in the summary line and the return value), and D-013 (`createRefreshState`, and the page's DOM contract). The new tests are T-010a to T-010h in `tests/t010-amendment-1.test.mjs`, and T-002l is amended.
+3. `research/spikes/amendment-1/reference-fix.diff` is the throwaway fix the planner used to show that the 95 tests can all pass together (`green-with-reference-fix.tap`). It is evidence, not a patch to apply unread: write or adapt your own fix, and review the changed lines as S-REVIEW requires.
+4. Run the full suite (`node --test --test-reporter=tap "tests/*.test.mjs"`, 95 tests) and the freeze check, record the outcome in `EXECUTION_LOG.md`, update `reviews/ADVERSARIAL_REVIEW.md` dispositions for AD-001 to AD-004, and close S-ADVERSARIAL as its Done when says.
+
 ## Fixes after `main` exists
 
 Every code change after S-INTEGRATE reaches `main` by pull request. The owner merges; the implementer never merges.
