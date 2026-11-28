@@ -1,6 +1,6 @@
 // Interface D-005.
 import { daysBetween } from "../core/london.js";
-import { USER_AGENT } from "./discogs.js";
+import { REQUEST_TIMEOUT_MS, USER_AGENT } from "./discogs.js";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const BACKOFF_MS = [2000, 4000, 8000];
@@ -21,7 +21,7 @@ export async function findMbid(opts) {
   for (let retries = 0; ; retries++) {
     let response = null;
     try {
-      response = await fetchImpl(url, { headers });
+      response = await fetchImpl(url, { headers, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
     } catch {
       // Treated as a network failure below.
     }
@@ -36,8 +36,9 @@ export async function findMbid(opts) {
       return typeof id === "string" && UUID.test(id) ? id : null;
     }
     const status = response ? response.status : "network";
+    await response?.body?.cancel().catch(() => {});
     if (status === 404) return null;
-    const retryable = status === "network" || status === 503 || status >= 500;
+    const retryable = status === "network" || status >= 500;
     if (!retryable) throw new Error(`MusicBrainz request failed: HTTP ${status}`);
     if (retries >= BACKOFF_MS.length) {
       if (status === 503) {

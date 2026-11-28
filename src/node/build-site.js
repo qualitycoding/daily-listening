@@ -9,6 +9,11 @@ export async function buildSite(opts) {
   const { root, outDir } = opts;
   if (path.basename(outDir) !== "_site") throw new Error("output directory must be named _site");
   for (const rel of REQUIRED) if (!fs.existsSync(path.join(root, rel))) throw new Error(`missing ${rel}`);
+  try {
+    JSON.parse(fs.readFileSync(path.join(root, "site/data/today.json"), "utf8"));
+  } catch {
+    throw new Error("site/data/today.json is not valid JSON");
+  }
   const coreDir = path.join(root, "src/core");
   const core = fs.existsSync(coreDir) ? fs.readdirSync(coreDir).filter((f) => f.endsWith(".js")).sort() : [];
 

@@ -4,6 +4,8 @@ import { uniqueAlbums } from "../core/pick.js";
 const API = "https://api.discogs.com";
 const RATE_LIMIT_WAIT_MS = 60000;
 const BACKOFF_MS = [2000, 4000, 8000];
+export const REQUEST_TIMEOUT_MS = 30000;
+const MAX_PAGES = 1000;
 export const USER_AGENT = "DailyListening/1.0 +https://github.com/qualitycoding/daily-listening";
 /**
  * One authenticated GET to api.discogs.com with the D-003 throttle and retry rules; returns the parsed JSON body.
@@ -28,7 +30,7 @@ export async function discogsGetJson(opts) {
     state.lastStart = now();
     let response = null;
     try {
-      response = await fetchImpl(API + path, { headers });
+      response = await fetchImpl(API + path, { headers, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
     } catch {
       // A thrown fetch is a network failure; its message is never reused (it could echo the request).
     }
@@ -40,6 +42,7 @@ export async function discogsGetJson(opts) {
         throw new Error("Discogs response malformed: not JSON");
       }
     }
+    await response?.body?.cancel().catch(() => {});
     if (status === 429) {
       if (rateLimited >= 3) throw fail("HTTP 429");
       rateLimited++;
@@ -61,9 +64,9 @@ export async function discogsGetJson(opts) {
  */
 export async function fetchCollection(opts) {
   const { username, token, fetchImpl, sleep, now } = opts;
+  const state = opts.state ?? { lastStart: null };
   if (!username) throw new Error("Discogs username missing");
   if (!token) throw new Error("Discogs token missing");
-  const state = { lastStart: null };
   const base = `/users/${encodeURIComponent(username)}/collection/folders/0/releases`;
   const albums = [];
   let pages = 1;
@@ -72,6 +75,7 @@ export async function fetchCollection(opts) {
     const pagination = body?.pagination;
     if (typeof pagination?.page !== "number" || typeof pagination?.pages !== "number") throw new Error("Discogs response malformed: pagination");
     if (!Array.isArray(body.releases)) throw new Error("Discogs response malformed: releases");
+    if (pagination.pages > MAX_PAGES) throw new Error("Discogs response malformed: pages");
     pages = pagination.pages;
     for (const item of body.releases) albums.push(toAlbum(item));
   }

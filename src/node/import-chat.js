@@ -44,7 +44,7 @@ function readExistingListened(file) {
   return parsed;
 }
 
-const reviewLine = (m) => `${m.date} ${m.time} ${m.sender}: ${m.text.replace(/\s*\n\s*/g, " | ")}`;
+const reviewLine = (m) => `${m.date} ${m.time} ${m.sender}: ${m.text.split("\n").map((l) => l.trim()).join(" | ")}`;
 
 /**
  * Import a WhatsApp export into data/listened.json.

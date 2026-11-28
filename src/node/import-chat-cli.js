@@ -30,7 +30,7 @@ try {
   const repoRoot = process.cwd();
   const result = await importChat({ ...opts, repoRoot, dataDir: path.join(repoRoot, "data"), now: new Date(), log: console.log });
   fs.mkdirSync(path.join(repoRoot, "private"), { recursive: true });
-  fs.writeFileSync(path.join(repoRoot, "private", "import-review.txt"), result.reviewLines.join("\n") + (result.reviewLines.length ? "\n" : ""));
+  fs.writeFileSync(path.join(repoRoot, "private", "import-review.txt"), result.reviewLines.join("\n") + (result.reviewLines.length ? "\n" : ""), { mode: 0o600 });
   console.log("review file: private/import-review.txt");
 } catch (e) {
   console.error(e.message);

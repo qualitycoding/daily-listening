@@ -23,10 +23,14 @@ function writeAtomic(file, value) {
   fs.renameSync(tmp, file);
 }
 
+const isEntry = (e) => isObject(e) && typeof e.date === "string" && Number.isInteger(e.releaseId);
+const isAlbum = (a) => isObject(a) && Number.isInteger(a.releaseId) && typeof a.title === "string" && Array.isArray(a.artists);
+const isDay = (d) => isObject(d) && typeof d.date === "string" && Number.isInteger(d.pick) && Array.isArray(d.shortlist) && d.shortlist.every(Number.isInteger);
+
 const STATE = [
-  ["collection.json", (v) => Array.isArray(v?.albums)],
-  ["picks.json", (v) => Array.isArray(v?.entries)],
-  ["listened.json", (v) => Array.isArray(v?.entries)],
+  ["collection.json", (v) => Array.isArray(v?.albums) && v.albums.every(isAlbum)],
+  ["picks.json", (v) => Array.isArray(v?.entries) && v.entries.every(isEntry)],
+  ["listened.json", (v) => Array.isArray(v?.entries) && v.entries.every(isEntry)],
   ["mbids.json", isObject],
 ];
 
@@ -46,7 +50,7 @@ export async function runDaily(opts) {
   let published;
   try {
     for (const [name, isValid] of STATE) state[name] = readState(path.join(dataDir, name), isValid);
-    published = readState(path.join(siteDataDir, "today.json"), (v) => Array.isArray(v?.days));
+    published = readState(path.join(siteDataDir, "today.json"), (v) => Array.isArray(v?.days) && v.days.every(isDay));
   } catch (e) {
     log(`::error::A state file could not be read (${e.message}); nothing was written`);
     return finish(3, "none");

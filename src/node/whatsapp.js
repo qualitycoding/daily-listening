@@ -14,7 +14,7 @@ const isRealDate = (y, m, d) => {
 /** Parse an exported chat. @param {string} text @param {{dateOrder?: 'dmy'|'mdy'|'auto'}} [opts] @returns {Message[]} */
 export function parseExport(text, opts) {
   const requested = opts?.dateOrder ?? "auto";
-  const cleaned = text.replace(/[  ]/g, " ").replace(/\p{Cf}/gu, "");
+  const cleaned = text.replace(/[\u202f\u00a0]/g, " ").replace(/\p{Cf}/gu, "");
   const headers = [];
   let dayFirstLine = null;
   let monthFirstLine = null;
@@ -59,22 +59,27 @@ export function parseExport(text, opts) {
 
 /** Normalise text for matching. @param {string} s @returns {string} */
 export function normalise(s) {
-  const folded = s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("&", " and ").trim().replace(/\s*\(\d+\)$/, "");
+  const folded = s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replaceAll("&", " and ").replace(/\s+/g, " ").trim().replace(/ ?\(\d+\)$/, "");
   const words = folded.replace(/[^\p{L}\p{N}]+/gu, " ").replace(/ +/g, " ").trim();
   return words.startsWith("the ") ? words.slice(4) : words;
 }
 
 const containsWords = (text, phrase) => phrase !== "" && ` ${text} `.includes(` ${phrase} `);
 
-function candidatesFor(text, albums) {
-  const found = [];
-  for (const album of albums) {
+/** Normalises each album once per matchMessages call. */
+function indexAlbums(albums) {
+  return albums.map((album) => {
     const title = normalise(album.title);
     const artist = normalise(album.artists[0] ?? "");
     const lastWord = artist.split(" ").at(-1) ?? "";
-    const artistSeen = containsWords(text, artist) || (/^\p{L}{4,}$/u.test(lastWord) && containsWords(text, lastWord));
-    if (containsWords(text, title) && artistSeen) found.push({ album, title, artist });
-  }
+    return { album, title, artist, lastWord: /^\p{L}{4,}$/u.test(lastWord) ? lastWord : "" };
+  });
+}
+
+function candidatesFor(text, index) {
+  const padded = ` ${text} `;
+  const has = (phrase) => phrase !== "" && padded.includes(` ${phrase} `);
+  const found = index.filter((c) => has(c.title) && (has(c.artist) || has(c.lastWord)));
   return found.filter((c) => !found.some((o) => o.title !== c.title && containsWords(o.title, c.title)));
 }
 
@@ -86,9 +91,10 @@ export function matchMessages(messages, albums) {
   const matches = [];
   const unmatched = [];
   const ambiguous = [];
+  const index = indexAlbums(albums);
   for (const message of messages) {
     if (message.system) continue;
-    const found = candidatesFor(normalise(message.text), albums);
+    const found = candidatesFor(normalise(message.text), index);
     const groups = new Set(found.map((c) => `${c.title}\u0000${c.artist}`));
     if (found.length === 0) unmatched.push(message);
     else if (groups.size === 1) for (const c of found) matches.push({ date: message.date, releaseId: c.album.releaseId });

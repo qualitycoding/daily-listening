@@ -22,9 +22,10 @@ export function viewModel(published, now, index) {
   const label = stale ? "stale" : day.date === today ? "today" : "yesterday";
   const safeIndex = Number.isInteger(index) && index >= 0 && index <= day.shortlist.length ? index : 0;
   const releaseId = choiceAt(day, safeIndex);
-  const album = published.albums[releaseId];
+  const album = published.albums?.[releaseId];
+  if (!album) return { empty: true };
   const lateDays = published.generatedFor ? Math.max(0, daysBetween(published.generatedFor, today) - 1) : 0;
-  const collectionAgeDays = published.collectionFetchedAt
+  const collectionAgeDays = Number.isFinite(Date.parse(published.collectionFetchedAt))
     ? Math.max(0, daysBetween(londonParts(new Date(published.collectionFetchedAt)).date, today))
     : 0;
   return {

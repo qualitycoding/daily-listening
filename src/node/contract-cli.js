@@ -24,7 +24,7 @@ try {
   console.log(`identity matches: ${matches ? "yes" : "no"}`);
   if (!matches) process.exit(1);
 
-  const albums = await fetchCollection({ username, token, fetchImpl: fetch, sleep });
+  const albums = await fetchCollection({ username, token, fetchImpl: fetch, sleep, state });
   console.log(`albums: ${albums.length}`);
   if (albums.length === 0) process.exit(1);
 
@@ -43,7 +43,7 @@ try {
     console.log("cover HEAD status: no cover images");
   } else {
     try {
-      const head = await fetch(covered.coverImage, { method: "HEAD", redirect: "manual" });
+      const head = await fetch(covered.coverImage, { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(30000) });
       console.log(`cover HEAD status: ${head.status}`);
     } catch (e) {
       console.log(`cover HEAD status: error ${e.message}`);

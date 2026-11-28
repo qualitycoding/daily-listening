@@ -57,7 +57,7 @@ export function buildSchedule(input) {
     const usable = [prev.pick, ...prev.shortlist].every((id) => inCollection.has(id) && !blocked.has(id));
     if (!usable) continue;
     fixed.set(date, prev);
-    lastPicked.set(prev.pick, date);
+    later(lastPicked, prev.pick, date);
   }
 
   const result = [];
@@ -77,7 +77,7 @@ export function buildSchedule(input) {
         });
     const pick = ordered[0];
     result.push({ date, pick, shortlist: ordered.slice(1, 1 + Math.min(shortlistSize, ordered.length - 1)), relaxed });
-    lastPicked.set(pick, date);
+    later(lastPicked, pick, date);
   }
 
   const picksToRecord = [];

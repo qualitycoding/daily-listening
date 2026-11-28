@@ -50,6 +50,7 @@ function render() {
 
   $("title").textContent = v.album.title;
   $("artist").textContent = v.album.artists.join(", ");
+  $("cover").alt = `Cover of ${v.album.title} by ${v.album.artists.join(", ")}`;
   $("year").textContent = v.album.year === null ? "" : String(v.album.year);
   $("label").textContent = v.label === "today" ? `Today's album, ${formatDate(v.date)}`
     : v.label === "yesterday" ? "Yesterday's album (today's arrives at 07:30)"
@@ -82,7 +83,11 @@ async function load() {
   } catch {
     failed = true;
   }
-  render();
+  try {
+    render();
+  } catch {
+    failed = true;
+  }
   // A failed re-fetch keeps whatever was already on screen, but says so.
   if (failed) $("status").textContent = "Could not load today's album.";
 }
