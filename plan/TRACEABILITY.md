@@ -17,7 +17,7 @@
 
 | Test file | Tests | Enforces |
 |---|---|---|
-| `tests/t001-pick.test.mjs` | T-001b to T-001n | SC-1, SC-3, SC-4, SC-5, SC-7, A-016, A-017, performance target (T-001n, `ubuntu-24.04`, 500 ms) |
+| `tests/t001-pick.test.mjs` | T-001b to T-001o | SC-1, SC-3, SC-4, SC-5, SC-7, A-016, A-017, performance target (T-001n, `ubuntu-24.04`, 500 ms) |
 | `tests/t002-whatsapp.test.mjs` | T-002b to T-002n | SC-3, SC-8, D-009, A-018, C-011, C-012, C-021 |
 | `tests/t003-refresh.test.mjs` | T-003a to T-003e | SC-5, A-007 |
 | `tests/t004-time-view.test.mjs` | T-004b to T-004j | SC-1, SC-2, SC-5, SC-6, SC-7, C-010 |

@@ -1,7 +1,7 @@
 {
   "run_id": "gen-20261128T001500Z-daily-listening",
   "branch": "gen-20261128T001500Z-daily-listening",
-  "sequence": 5,
+  "sequence": 6,
   "protocol_versions": {
     "protocols/planning-protocol.md": "core v4.0",
     "protocols/modules/software-ci.md": "v1.0",
@@ -50,12 +50,12 @@
   },
   "tier_substitutions": [],
   "phase": "3",
-  "subphase": "3.6-pass2",
+  "subphase": "3.6-pass3",
   "rounds": {
     "research": 5,
     "exploration": 0,
     "proof_review": 0,
-    "cold_read": 2,
+    "cold_read": 3,
     "premortem": 0,
     "audit": 0
   },
@@ -122,15 +122,15 @@
     "lessons/L-20261128T020500Z-lookahead-missed-days-not-seeded.md": "4c24f6f6c8775c81ded8523a54565f1e4d97b47d914c0bbbf837389e6daef558",
     "package.json": "fa682aa735afc17ed437f6bdef96c909b3fec9877f5d85a5c5f23928bc44d809",
     "plan/ASSUMPTIONS.md": "a428a564b6e1fd2ce301467f411986ca348cee9855ee6ce686a5d0b01d8fecdd",
-    "plan/DECISIONS.md": "39fe9816bfc31f76eff598d00c2ce71078b1f11422c727f5c72add230214f1c0",
-    "plan/ENVIRONMENT.md": "e239060750d62e07a9e6f31eeb8aeee5d02f2604d5630bc8ef835aafc0108a77",
-    "plan/GATES.md": "691c93d257360222bc3d26d6a7e3601992451567fdb1c3f4fe8441ef6999aa4c",
+    "plan/DECISIONS.md": "5dabef913d597c22fb818c6969191309852ba69b4469e8c2d84c643b09a7fbd8",
+    "plan/ENVIRONMENT.md": "39c699433058de7c8ef4fdef997d5705036ed2ef5723d00b8ecba3101485b880",
+    "plan/GATES.md": "f0fb4ca03c5f44e6166d4ed8353af8c3a0bb79d198342bafdc54ea4f4717b3d0",
     "plan/OPERATIONS.md": "9db3b1e77c34fee839f14714f97123fba156c1f5f587f5f54645fc94381918a2",
-    "plan/PLAN.md": "65be30ac78278e769a8d161a3278c2d07ef7b51c552f16d1f4d80b220bcbaf4c",
+    "plan/PLAN.md": "17d36cc88cb82e8c1ae43cb2b70a52f3939cdd05ddfb504a1fd36c9fbd00e744",
     "plan/PROFILE.md": "01c959a13c74add8828efc796168b6f9f259e3819f6fde4c08741f6ce57f6a3e",
     "plan/TEMPLATES.md": "bf76b90fefdadad32892cf678341e27672aaf95e359e510d6b23c313ef8defa7",
-    "plan/TRACEABILITY.md": "d5bf22bd30f3243606cf163c41e330d19deb888278d7762d9c242b5eac501f5c",
-    "premortem/COLD_READ.md": "a757f25a8a2c6d90c804a296ac431a427b2252b810f9c24209c0791507dea0a8",
+    "plan/TRACEABILITY.md": "33a76e9536deb21463fb5930b1493a67eaac4c0cff8d62f30fbdcb9004701948",
+    "premortem/COLD_READ.md": "bf7c8c6a03b2add761e47eeee723c42a6019b2fa6153ae55d8f4a42b687f39e1",
     "premortem/RISK_REGISTER.md": "51db19f3cb477dd2c423c80c1bfcef61c219985b0a230252e5853dfd433f1e68",
     "research/PRIOR_KNOWLEDGE.md": "ac5ec95c36b2ececcd9096bd4370e84de4d47e7560047f3a3edd09ca82149741",
     "research/QUESTIONS.md": "0eb4de74723b7ae2fbc72ded0fe2785992e44d2bf615b869010c208799ed26e7",
@@ -235,5 +235,5 @@
     "K-20261128T002023Z-actions-enable-workflow-endpoint",
     "K-20261128T005900Z-source-register-daily-listening"
   ],
-  "updated_at": "2026-11-28T00:58:44Z"
+  "updated_at": "2026-11-28T01:08:20Z"
 }

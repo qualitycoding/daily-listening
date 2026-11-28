@@ -39,7 +39,7 @@ python3 scripts/check_knowledge_schema.py
 
 In the planning sandbox:
 - the first two commands printed `v22.23.5` and `10.9.9`;
-- the third reported 81 tests, failing against the stubs as designed (`research/spikes/red-run.out`);
+- the third reported 82 tests, failing against the stubs as designed (`research/spikes/red-run.out`);
 - the freeze check passed (`research/spikes/freeze-check.out`);
 - the schema check printed `all entries valid`.
 

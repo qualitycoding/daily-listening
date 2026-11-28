@@ -88,7 +88,7 @@ Round limit: no limit. Rounds are numbered in the order they open, and each gate
 - **Trigger step:** S-KNOW.
 - **Evidence bundle:**
   - the lessons and knowledge items to push (IDs, titles, tags);
-  - the source register on its own line, with its source count and the number of rows whose licence is `unknown`.
+  - the source register on its own line, with its source count and the number of rows whose licence is `unknown` or `none stated`.
 - **Questions:** push to the proposed stores?
 - **Proposed targets:** `qualitycoding/Lessons` for `lessons/` and `qualitycoding/knowledge` for `knowledge/`.
 - **Allowed responses:** `push-to-proposed`, `push-to: <lesson-target> [knowledge-target]`, `do-not-push`.

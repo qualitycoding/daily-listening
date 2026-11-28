@@ -163,7 +163,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - `label` is `stale` when stale; otherwise `today` when the day's date equals `londonParts(now).date`, and `yesterday` otherwise.
      - An index outside `0 .. shortlist.length` becomes 0.
      - Return `{date, label, stale, album: published.albums[choiceAt(day, index)], images: imageCandidates(album, published.mbids[releaseId] ?? null), index, canRefresh: nextIndex(day, index) !== null}`.
-  4. `node --test --test-reporter=tap tests/t003-refresh.test.mjs tests/t004-time-view.test.mjs tests/t006-images.test.mjs`: all must pass.
+  4. `node --test --test-reporter=tap tests/t003-refresh.test.mjs tests/t004-time-view.test.mjs` must pass entirely, and `node --test --test-reporter=tap --test-name-pattern="T-006[abc] " tests/t006-images.test.mjs` must pass (T-006d to T-006f belong to S-003).
 - Outputs: `src/core/refresh.js`, `src/core/images.js`, `src/core/view.js`
 - Evidence produced: T-003, T-004, T-006a to T-006c green
 - Done when: those tests pass
@@ -275,7 +275,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Tier: T2 (a fresh-context subagent that wrote none of the code; if subagents are unavailable, a new session given only the branch)
 - Profile: software
 - Depends on: S-008
-- Inputs: `git diff gen-20261128T001500Z-daily-listening...HEAD`; the frozen tests
+- Inputs: `git diff origin/gen-20261128T001500Z-daily-listening...HEAD`; the frozen tests
 - Actions:
   1. Review per `HANDOFF.md` § Code review steps item 1, plus the British-English check on `README.md` and page text (D-012).
   2. Classify findings with the severity rubric in `HANDOFF.md` § Severity rubric. Fix every Critical and High finding in new commits. Record each fix of the implementer's own mistake as a lesson (Rule 11). Record accepted findings as new `R-###` rows in `premortem/RISK_REGISTER.md`.
@@ -357,7 +357,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
      - **`Daily`**: it must be green, with the deploy job skipped. It produces the first data commit, because the credentials exist (S-009).
 - Outputs: branch `main` (default), the first data commit
 - Evidence produced: green CI and Daily runs on `main`
-- Done when: `main` exists at the "Create main" commit, it is the default branch, and both runs are green
+- Done when: `main` was created from the "Create main" commit (`git merge-base --is-ancestor <that commit> origin/main` succeeds), it is the default branch, and both runs are green
 - Checkpoint: `S-INTEGRATE pass`
 - On failure:
   - A red CI run means halt with `BLOCKED.md`.

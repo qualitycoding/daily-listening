@@ -45,3 +45,17 @@ Two new fresh-context agents ran.
   - D-011 classifies every travelling path;
   - HANDOFF restates software-ci 3.9 items 1 to 3 and explains provenance-only citations.
 - **Suite:** 82 tests.
+
+## Pass 3
+
+Two new fresh-context agents ran.
+- **Items found:** 2 from the dry run and 5 from the mechanical check, all resolved.
+- **Dry run.** The dry-run agent wrote throwaway implementations of every stub, plus `site/` and the Appendix W workflows, following the plan. The suite then reported 82 of 82 tests passing, which shows the plan and the frozen tests are mutually satisfiable.
+- **Fixes:**
+  - the MusicBrainz spacing is a fixed `sleep(1100)`;
+  - S-005 runs only T-006a to T-006c;
+  - the ENVIRONMENT count is 82;
+  - the TRACEABILITY range includes T-001o;
+  - the S-REVIEW diff base is `origin/gen-…`;
+  - the G-003 count includes `none stated`;
+  - the S-INTEGRATE done-when uses `merge-base --is-ancestor`.
