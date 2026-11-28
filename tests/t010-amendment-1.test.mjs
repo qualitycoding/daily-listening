@@ -260,9 +260,9 @@ test("T-010g importChat reports how many messages it treated as system messages 
   for (const s of logs) assert.ok(!/Ann|Ben|Kind of Blue|encrypted/.test(s), "no sender or message text in the log");
 });
 
-// ---------- AD-002: the relaxed branch rotates by lastPicked ----------
+// ---------- AD-002, P6-2, P6-4: the relaxed branch rotates by each album's later date ----------
 
-test("T-010h when the history blocks every album, the relaxed days rotate by least recently picked, then listened date (AD-002, D-004, SC-4)", () => {
+test("T-010h when the history blocks every album, the relaxed days rotate by the later of last pick and last listen (AD-002, D-004, SC-4)", () => {
   const all = [1, 2, 3].map(ALBUM);
   const listened = [
     { date: "2026-11-01", releaseId: 1 },

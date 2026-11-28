@@ -40,10 +40,20 @@ index b89fdb1..5ba1cb1 100644
    };
  
 diff --git a/src/core/pick.js b/src/core/pick.js
-index c02e8d9..b4477f1 100644
+index c02e8d9..3c8878b 100644
 --- a/src/core/pick.js
 +++ b/src/core/pick.js
-@@ -66,15 +66,20 @@ export function buildSchedule(input) {
+@@ -43,8 +43,7 @@ export function buildSchedule(input) {
+   for (const e of picks) later(lastPicked, e.releaseId, e.date);
+   for (const d of previous ?? []) if (d.date < startDate && !pickedDates.has(d.date)) later(lastPicked, d.pick, d.date);
+ 
+-  const lastListened = new Map();
+-  for (const e of listened) later(lastListened, e.releaseId, e.date);
++  const heardBy = (id, date) => listened.reduce((m, e) => (e.releaseId === id && e.date <= date && e.date > m ? e.date : m), "");
+ 
+   const dates = Array.from({ length: days }, (_, i) => addDays(startDate, i));
+   const blockedOn = new Map(dates.map((d) => [d, blockedByHistory(listened, d)]));
+@@ -66,15 +65,20 @@ export function buildSchedule(input) {
      const blocked = blockedOn.get(date);
      const position = new Map(seededShuffle(ids, "daily-listening:" + date).map((id, i) => [id, i]));
      const eligible = ids.filter((id) => !blocked.has(id));
@@ -63,8 +73,8 @@ index c02e8d9..b4477f1 100644
 -          return byRank(a, b);
 -        });
 +      ? [...ids].sort((a, b) => {
-+          const ka = [lastPicked.get(a) ?? "", lastListened.get(a) ?? ""].sort().pop();
-+          const kb = [lastPicked.get(b) ?? "", lastListened.get(b) ?? ""].sort().pop();
++          const ka = [lastPicked.get(a) ?? "", heardBy(a, date)].sort().pop();
++          const kb = [lastPicked.get(b) ?? "", heardBy(b, date)].sort().pop();
 +          return ka.localeCompare(kb) || byRank(a, b);
 +        })
 +      : eligible.sort((a, b) => byPicked(a, b) || byRank(a, b));

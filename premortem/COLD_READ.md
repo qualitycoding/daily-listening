@@ -155,3 +155,16 @@ One fresh-context agent ran both passes, scoped to `git diff 54cf7ce 0aa5e2a`, w
   - S-ADVERSARIAL: action 4 moved, inputs, outputs and lessons completed, and the review kind stated;
   - R-071 records SC-2 and SC-6 as page behaviours not run under the fake DOM, and the SC rows list S-ADVERSARIAL.
 - **Mechanical checks:** passed (manifest, counts, headers, IDs, no failure-swallowing idioms).
+
+## Re-read after amendment 1, pass 2
+
+A new fresh-context agent ran both passes on `8a62f0b`, following HANDOFF step 1 literally in a scratch worktree (exactly two conflicts; the freeze check 15 of 15 OK; 98 of 98 with the reference fix). All pass-1 items were confirmed fixed.
+- **Items found:** 8. All were fixed:
+  - D-013 now states every limit of the fake DOM (globals, `document`, element members, the interval, the import folder);
+  - `.checkpoints/` updated for amendment 1;
+  - the T-010h title and its section comment now describe the later-date order (re-frozen);
+  - HANDOFF: R-002 in the register bullet, the reference fix's stale `refresh.js` hunk, copying the JSDoc, and `git add` for a frozen-file conflict;
+  - G-004 question 2 now uses the allowed `accept` response;
+  - OPERATIONS cites R-083 for a wrong `system`, separately from R-040;
+  - the Pick algorithm says that only listens on or before `D` count, and that a collection under 11 albums is always relaxed.
+- **Mechanical checks:** passed.
