@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://coverartarchive.org https://*.archive.org https://i.discogs.com https://archive.org; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily listening</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<p id="label"></p>
+<img id="cover" alt="">
+<h1 id="title"></h1>
+<p id="artist"></p>
+<p id="year"></p>
+<button type="button" id="refresh">Pick another</button>
+<p id="status" role="status"></p>
+</main>
+<footer><p>Data provided by <a href="https://www.discogs.com/" rel="noopener">Discogs</a>. Cover art from the <a href="https://coverartarchive.org/" rel="noopener">Cover Art Archive</a> where available.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
