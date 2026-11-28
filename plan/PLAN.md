@@ -1,6 +1,6 @@
 # Plan: daily-listening
 
-**Status: BLOCKED — HUMAN DECISION REQUIRED** (decision D1 below; everything else is ready)
+**Status: READY** (D1 accepted by the owner in chat on 2026-11-28: the round-5 mitigations stand as written)
 
 - **Profiles:** `software` (`software.deploys = true`). Rigour `standard`. Environment `ephemeral`.
 - **Claims:** 24 in total: 7 verified, 10 corroborated, 4 single-source, 3 inferred.
@@ -15,11 +15,11 @@
 - **Reviews planned:** S-REVIEW and S-ADVERSARIAL. S-MUTATE is opted out (D-019).
 - **Risks:** 70 (17 Critical, 10 High, 25 Medium, 18 Low).
   - 54 mitigated, 14 accepted, 1 speculative.
-  - 1 open: R-063.
+  - 0 open; R-063 accepted (owner).
 - **Assumption audit (pass 1 rows):** 33 confirmed, 8 falsified (all amended under D-025), 23 unverifiable (each mapped to a mitigation).
 
 **D1 (R-063).** The pre-mortem reached its 5-round limit. Round 5 found three Critical findings, all at remote likelihood (R-056, R-057, R-058), and they were mitigated by plan text. No further round was allowed to review those mitigations. The owner's options:
-- (a) accept the round-5 mitigations as written, and the plan becomes READY;
+- (a) accept the round-5 mitigations as written, and the plan becomes READY; **chosen**;
 - (b) authorise one more pre-mortem round on them.
 
 
