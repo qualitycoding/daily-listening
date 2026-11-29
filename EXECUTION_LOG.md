@@ -20,3 +20,4 @@
 | 2026-11-28T23:40:48Z | S-012 | 1 | note | 8768f3f | import run locally: matched 45, unmatched 1239, ambiguous 5, system 50; G-004 opened |
 | 2026-11-28T23:46:00Z | S-013 | 1 | pass | bee0716 | G-002 round 2 checklist-passed (owner, chat); deploy and rehearsal runs green |
 | 2026-11-28T23:47:43Z | S-012 | 1 | note | 9bd7311 | G-004 accept (owner, chat); pull request https://github.com/qualitycoding/daily-listening/pull/1 opened with data/listened.json only; waiting for the owner to merge |
+| 2026-11-29T00:13:05Z | S-012 | 2 | note | dc5e1ea | re-export with captions imported: matched 909, unmatched 476, ambiguous 115, system 50 (907 entries, 788 albums); PR 1 updated; G-004 round 2 opened |
