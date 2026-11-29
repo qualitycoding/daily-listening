@@ -1,5 +1,5 @@
 # GATE G-003 (round 1 of no limit)
-- Status: OPEN
+- Status: ANSWERED
 - Opened: 2026-11-29T00:33:25Z, commit d0b18ff, step S-KNOW
 - Blocks: S-KNOW (the pushes to the lesson and knowledge stores)
 - Continues meanwhile: none
@@ -72,7 +72,7 @@ Proposed targets: qualitycoding/Lessons for lessons/, and qualitycoding/knowledg
 ## Allowed responses
 push-to-proposed, push-to: <lesson-target> [knowledge-target], do-not-push
 ## Response
-- Response:
-- Given by:
-- Verbatim:
-- Recorded by:
+- Response: push-to-proposed
+- Given by: the owner (qualitycoding), 2026-11-29T00:41:16Z, via chat
+- Verbatim: "push-to-proposed"
+- Recorded by: implementer agent, commit 1480061
