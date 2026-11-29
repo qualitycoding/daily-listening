@@ -22,3 +22,4 @@
 | 2026-11-28T23:47:43Z | S-012 | 1 | note | 9bd7311 | G-004 accept (owner, chat); pull request https://github.com/qualitycoding/daily-listening/pull/1 opened with data/listened.json only; waiting for the owner to merge |
 | 2026-11-29T00:13:05Z | S-012 | 2 | note | dc5e1ea | re-export with captions imported: matched 909, unmatched 476, ambiguous 115, system 50 (907 entries, 788 albums); PR 1 updated; G-004 round 2 opened |
 | 2026-11-29T00:18:01Z | S-012 | 1 | pass | 4067a4e | G-004 round 2 accept (owner, chat); PR 1 merged (5ac480e); data/listened.json on main has only importedAt and entries of date and releaseId (907 entries); no tracked private files; exports and worktree deleted |
+| 2026-11-29T00:33:12Z | S-RETRO | 1 | pass | bd4b541 | RETROSPECTIVE.md written; 9 lessons and 6 knowledge items added; schema check passes; 99/99; DEVIATIONS.md gained the two entries the retrospective found missing |
