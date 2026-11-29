@@ -19,8 +19,8 @@ All of these are in the repository's Settings.
 
 The history of albums already posted in the chat is imported locally from a WhatsApp export. The export itself is personal data and must never be committed.
 
-1. In WhatsApp, open the chat and choose Export chat, then Without media.
-2. On a branch (not `main`), save the file as `private/chat.txt`. The `private/` folder is ignored by git.
+1. In WhatsApp, open the chat and choose Export chat, then **Include media**. Do not choose Without media: that option drops the captions of picture posts, and most albums are posted as a picture with a caption, so almost nothing would match.
+2. The export is a zip file that can be hundreds of megabytes because of the pictures. Only the text file inside it is needed. Unzip it and, on a branch (not `main`), save that text file as `private/chat.txt`. The `private/` folder is ignored by git.
 3. Run `npm run import-chat -- private/chat.txt`. Add `--date-order dmy` or `--date-order mdy` if the date format is not detected, and `--add <releaseId>:<YYYY-MM-DD>` for each album the importer could not match.
 4. The command prints counts only. Messages it could not match are written to `private/import-review.txt`, which is also ignored. Read it privately.
 5. Commit only `data/listened.json`, which holds release ids and dates and nothing else, and open a pull request.
