@@ -115,3 +115,11 @@ Working list from which R7 compiles the source register (`knowledge/K-20261128T0
 ### C-024 (corroborated)
 - GitHub REST API: workflows (Enable a workflow): https://docs.github.com/en/enterprise-server@3.22/rest/actions/workflows (tier 1, locator: Enable a workflow, accessed 2026-11-28)
 - Independent API registry entry: https://aprovanlabs.github.io/registry/providers/github/actions/enable-workflow (tier 3, locator: PUT enable, accessed 2026-11-28)
+
+## Added after the implementation run (S-RETRO)
+
+Sources used during implementation that were missing from the register. They are rows 94 to 96 of `knowledge/K-20261128T005900Z-source-register-daily-listening.md`.
+
+- Node.js v22.23.5 linux-x64 distribution and checksum file: https://nodejs.org/dist/v22.23.5/ (tier 1, locator: tarball and SHA256 list, accessed 2026-11-28)
+- Playwright 1.65.1 package: https://www.npmjs.com/package/playwright (tier 1, locator: license field of the installed package.json, accessed 2026-11-28)
+- Live API responses through the contract run: https://github.com/qualitycoding/daily-listening/actions/runs/46201172912 (tier 1, locator: field-name, mbid and cover HEAD lines, accessed 2026-11-29)
