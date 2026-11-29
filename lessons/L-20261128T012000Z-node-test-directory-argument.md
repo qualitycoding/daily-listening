@@ -1,6 +1,6 @@
 ---
 id: L-20261128T012000Z-node-test-directory-argument
-title: "node --test tests/" fails on Node 22 because a directory argument is treated as a module path
+title: "\"node --test tests/\" fails on Node 22 because a directory argument is treated as a module path"
 status: active
 supersedes: []
 recurrence_of: null
