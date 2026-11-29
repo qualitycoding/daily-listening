@@ -20,16 +20,18 @@
 
 ## Routine tasks
 
-- **Refresh the two-year history.** This is for the owner, or a later session, after the implementation run; during the run the import is S-012. Export "Daily Listening" from WhatsApp without media. Then, in a clean checkout of the repository with no uncommitted changes, do this on a branch, never on `main`:
+- **Refresh the two-year history.** This is for the owner, or a later session, after the implementation run; during the run the import is S-012. Export "Daily Listening" from WhatsApp with **Include media**, not Without media: most albums are posted as a picture with the album in its caption, and the Without media export drops those captions, so the first import matched only 45 albums instead of 909 (corrected in plan revision 1). The export is a zip. With media, WhatsApp exports at most the latest 10,000 messages, so check below that it reaches back two years. Then, in a clean checkout of the repository with no uncommitted changes, do this on a branch, never on `main`:
 
   ```bash
   git fetch origin main
   git checkout -B reimport-$(date -u +%Y%m%d) origin/main
-  mkdir -p private          # copy the export to private/chat.txt
+  mkdir -p private          # copy the export zip to private/export.zip
+  unzip -o private/export.zip -d private/
+  # rename the one .txt file it contains (_chat.txt on iOS) to private/chat.txt; ask if there is more than one
   npm run import-chat -- private/chat.txt
   ```
 
-  The command prints counts only and writes the unmatched messages to `private/import-review.txt`, which is git-ignored. Read that file privately. Check that `matched` is not 0 and that the `covers` end date is within a week of the export. Otherwise the phone's date format was not recognised: stop and ask for help (R-040). Separately, check `system`: about 1 for an Android export; for an iOS export, the chat's own notices (group changes). A `system` of 0 on an iOS export that has group changes means the export did not start with the encryption notice, so a group notice quoting an album title may count as a listen (R-083); the import is still usable. Only then:
+  The command prints counts only and writes the unmatched messages to `private/import-review.txt`, which is git-ignored. Read that file privately. Check that `matched` is in the hundreds, not a few dozen (a few dozen means the export was made Without media: export again with Include media), that the `covers` end date is within a week of the export, and that the `covers` start date is at least two years before it (otherwise the chat has passed the 10,000-message limit for exports with media: ask for help). Otherwise the phone's date format was not recognised: stop and ask for help (R-040). Separately, check `system`: about 1 for an Android export; for an iOS export, the chat's own notices (group changes). A `system` of 0 on an iOS export that has group changes means the export did not start with the encryption notice, so a group notice quoting an album title may count as a listen (R-083); the import is still usable. Only then:
 
   ```bash
   git add data/listened.json
