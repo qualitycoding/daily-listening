@@ -453,7 +453,7 @@ S-000 probes each of these. Wherever a probe failed, the step that needs it asks
 - Depends on: S-011
 - Inputs: the owner's export (attached to the session, copied to `private/chat.txt`); `data/collection.json` on `main`
 - Actions:
-  1. Ask the owner in chat for the "Daily Listening" export (WhatsApp → chat → Export chat → Without media).
+  1. Ask the owner in chat for the "Daily Listening" export (WhatsApp → chat → Export chat → Include media). Not Without media: it drops the captions of picture posts, where most albums are named (corrected in plan revision 1).
   2. Work in a separate worktree so that the implementation branch keeps receiving gate records: `git fetch origin main && git worktree add ../dl-history -B history-import origin/main`, then `cd ../dl-history && mkdir -p private`.
      - A `.txt` attachment is copied to `private/chat.txt`.
      - A `.zip` attachment is copied to `private/export.zip` and unpacked with `unzip -o private/export.zip -d private/`. The chat is the one `.txt` file it contains (`_chat.txt` on iOS); rename it to `private/chat.txt`. More than one `.txt` file means asking the owner which one.
@@ -620,6 +620,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     permissions:
       contents: write
       actions: write
@@ -686,6 +687,7 @@ jobs:
     needs: build
     if: ${{ !cancelled() && vars.DEPLOY_ENABLED == 'true' && needs.build.outputs.uploaded == 'true' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
