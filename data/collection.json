@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T15:25:11.873Z",
+  "fetchedAt": "2026-12-01T22:37:08.923Z",
   "albums": [
     {
       "releaseId": 874,
@@ -987,6 +987,15 @@
       ],
       "year": 1995,
       "coverImage": "https://i.discogs.com/mNkHH1AOBvWVFLYC0Fu14GU0ZbljipFaP-ZKXlP6SXo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQyODYx/LTE0OTQ4NzMzMjEt/MTQ5NS5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 42980,
+      "title": "New Beat - Take 2",
+      "artists": [
+        "Various"
+      ],
+      "year": 1988,
+      "coverImage": "https://i.discogs.com/1mB7lEzXBL9Vk1m03KhZhsTqB-Vx1hOiooAxBN05wPM/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQyOTgw/LTE0Mjk3Mzg2MDAt/NDI4NS5qcGVn.jpeg"
     },
     {
       "releaseId": 44009,
@@ -20966,6 +20975,15 @@
       "coverImage": "https://i.discogs.com/HhlJURkD7fobqMvHTGddVnDmQj35G2NiIUH4VAwHFz0/rs:fit/g:sm/q:90/h:530/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgwMjM4/OS0xNDc5MjEzNTYy/LTUwOTQuanBlZw.jpeg"
     },
     {
+      "releaseId": 802452,
+      "title": "Raise!",
+      "artists": [
+        "Earth, Wind & Fire"
+      ],
+      "year": 1981,
+      "coverImage": "https://i.discogs.com/dKt2P2rO6sOTjtkivqXAskArk4HZESMpL4iUFei7mcU/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgwMjQ1/Mi0xMzUxNzgxNzIz/LTYzNTEuanBlZw.jpeg"
+    },
+    {
       "releaseId": 802467,
       "title": "Look What The Cat Dragged In",
       "artists": [
@@ -40343,7 +40361,7 @@
       "releaseId": 1903983,
       "title": "XX",
       "artists": [
-        "The XX"
+        "The xx"
       ],
       "year": 2009,
       "coverImage": "https://i.discogs.com/w2Pjof8aIFv0BiKGLSAFEHvTCKuiktSRghFrjFaIJqU/rs:fit/g:sm/q:90/h:534/w:598/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MDM5/ODMtMTMzNjMwMzIw/MC5qcGVn.jpeg"
@@ -48720,7 +48738,7 @@
       "releaseId": 2546873,
       "title": "xx",
       "artists": [
-        "The XX"
+        "The xx"
       ],
       "year": 2009,
       "coverImage": "https://i.discogs.com/z_qurw0quHVGtJ11xJCce4u5iNvIkBlYDuVvtVygYiI/rs:fit/g:sm/q:90/h:589/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1NDY4/NzMtMTUxMjkyMDAz/Ni0xNzMyLmpwZWc.jpeg"
@@ -60138,7 +60156,7 @@
       "releaseId": 3850815,
       "title": "Coexist",
       "artists": [
-        "The XX"
+        "The xx"
       ],
       "year": 2012,
       "coverImage": "https://i.discogs.com/2umOjYfODgBpeG9B_Skzb6YIEef8363Eqk4XFAMcVlo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NTA4/MTUtMTM0NzM1NTQ0/OS00MDI0LmpwZWc.jpeg"
@@ -93175,7 +93193,7 @@
     },
     {
       "releaseId": 11938454,
-      "title": "Keiser av en Dimensjon Ukjent",
+      "title": "Keiser Av En Dimensjon Ukjent",
       "artists": [
         "Mortiis"
       ],
@@ -120393,7 +120411,7 @@
         "Vorga"
       ],
       "year": 2019,
-      "coverImage": "https://i.discogs.com/eTEgLNAXhq8n1NiQxmv-E_o08sfzeuQLx1HiIOwbVKE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxMzYy/NDM3LTE2Mzk1OTEw/OTItODk0Mi5qcGVn.jpeg"
+      "coverImage": "https://i.discogs.com/lEnQ6cWbH70Btv-naE92N2hCMlkzRU3XklCKwpvMqiY/rs:fit/g:sm/q:90/h:548/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxMzYy/NDM3LTE3OTYxMTM0/NDQtNzQ4Ny5qcGVn.jpeg"
     },
     {
       "releaseId": 21362497,
