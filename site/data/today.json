@@ -1,28 +1,11 @@
 {
-  "generatedAt": "2026-12-06T13:28:13.928Z",
-  "generatedFor": "2026-12-06",
+  "generatedAt": "2026-12-07T15:17:49.106Z",
+  "generatedFor": "2026-12-07",
   "collectionSource": "live",
-  "collectionFetchedAt": "2026-12-06T13:28:13.928Z",
+  "collectionFetchedAt": "2026-12-07T15:17:49.106Z",
   "timeZone": "Europe/London",
   "reveal": "07:30",
   "days": [
-    {
-      "date": "2026-12-06",
-      "pick": 13056788,
-      "shortlist": [
-        6703707,
-        249821,
-        24856319,
-        3165063,
-        18761596,
-        12778135,
-        3746757,
-        23672462,
-        26268542,
-        25485250
-      ],
-      "relaxed": false
-    },
     {
       "date": "2026-12-07",
       "pick": 2915062,
@@ -124,6 +107,23 @@
         10601385
       ],
       "relaxed": false
+    },
+    {
+      "date": "2026-12-13",
+      "pick": 25870501,
+      "shortlist": [
+        5678582,
+        166427,
+        2369951,
+        236342,
+        1932954,
+        2404219,
+        6963070,
+        30436742,
+        3883693,
+        2843997
+      ],
+      "relaxed": false
     }
   ],
   "albums": {
@@ -136,14 +136,23 @@
       "year": 1997,
       "coverImage": "https://i.discogs.com/06c4LGEG9NZ8XYD2SwO_ToEWhfVTtW6sPEd882QYhKg/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNjM2/LTEzNjI4NTAxMDEt/MjAxNi5qcGVn.jpeg"
     },
-    "249821": {
-      "releaseId": 249821,
-      "title": "Gay Bar",
+    "166427": {
+      "releaseId": 166427,
+      "title": "70's Rock Must Die",
       "artists": [
-        "Electric Six"
+        "Lard"
       ],
-      "year": 2003,
-      "coverImage": "https://i.discogs.com/NxbpV5TcaCv6gAKf-2sXg6CXx8bT0KaQT_PrIPt9vBw/rs:fit/g:sm/q:90/h:600/w:594/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0OTgy/MS0xNTczMzk1NzE2/LTg5MzguanBlZw.jpeg"
+      "year": 2000,
+      "coverImage": "https://i.discogs.com/4Gwm6I1M9a9sPHv9IHM-_KG5PcOHntf2SXgE3dAYKgM/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NjQy/Ny0xMzMyMTQ2ODUy/LmpwZWc.jpeg"
+    },
+    "236342": {
+      "releaseId": 236342,
+      "title": "Prescription : Medicide",
+      "artists": [
+        "Grendel"
+      ],
+      "year": 2004,
+      "coverImage": "https://i.discogs.com/PBNsyR3u2RrdMN9gtOUJJ7YncjYuvAoxoXAbnoMFaSM/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNjM0/Mi0xMTcxNDAwNTkw/LmpwZWc.jpeg"
     },
     "292251": {
       "releaseId": 292251,
@@ -300,6 +309,15 @@
       "year": 1996,
       "coverImage": "https://i.discogs.com/xbzDrcC5XpgNk5z-z6BgNV6juqziMmo5H4IoA2UuMbY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MjI3/MTUtMTUzMDEyNzU0/Ny0zNzI5LmpwZWc.jpeg"
     },
+    "1932954": {
+      "releaseId": 1932954,
+      "title": "Dr. Stein",
+      "artists": [
+        "Helloween"
+      ],
+      "year": 1988,
+      "coverImage": "https://i.discogs.com/Z1P_Shu8sO7HmBA_26bRMY9p7s9F8FqysRgsazUpN-I/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MzI5/NTQtMTQwMjE3Njg2/OC00ODcxLmpwZWc.jpeg"
+    },
     "1933131": {
       "releaseId": 1933131,
       "title": "Wigsville Spliffs",
@@ -318,6 +336,33 @@
       "year": 1980,
       "coverImage": "https://i.discogs.com/EzGiVrRQXx3lFGM-YqOSCcHncaHxs1fS4w3NvkbVDig/rs:fit/g:sm/q:90/h:589/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyNjM2/MzAtMTI3MzEzNzgy/MC5qcGVn.jpeg"
     },
+    "2369951": {
+      "releaseId": 2369951,
+      "title": "A New Flame",
+      "artists": [
+        "Simply Red"
+      ],
+      "year": 1989,
+      "coverImage": "https://i.discogs.com/G0LwaZDbr5Y_qKa9fbzG9jNVpFlNtuO91kBpR9g3Z0g/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNjk5/NTEtMTI4MDA2MzEy/MS5qcGVn.jpeg"
+    },
+    "2404219": {
+      "releaseId": 2404219,
+      "title": "Gotta Tell You",
+      "artists": [
+        "Samantha Mumba"
+      ],
+      "year": 2001,
+      "coverImage": "https://i.discogs.com/fJz0Fj5rKV_gJM77tNCRGTrI16eThEO44H68GwTg--s/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0MDQy/MTktMTM1NzQ5OTYx/MS04MDgyLmpwZWc.jpeg"
+    },
+    "2843997": {
+      "releaseId": 2843997,
+      "title": "Return Of The Fabulous Metal Bozo Clowns",
+      "artists": [
+        "Lawnmower Deth"
+      ],
+      "year": 1992,
+      "coverImage": "https://i.discogs.com/MazjMq5IDMy19E6MmPlW3U1O5LOY3IstJEiiXdZR_74/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4NDM5/OTctMTQwNjY0NTQ3/OS02MTQ3LmpwZWc.jpeg"
+    },
     "2915062": {
       "releaseId": 2915062,
       "title": "Korn",
@@ -326,15 +371,6 @@
       ],
       "year": null,
       "coverImage": "https://i.discogs.com/Nn38FwXSRTQrGVP-8XKESP68UiLxDrvMU-qaZ7flvp0/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MTUw/NjItMTU3NTYyMDQ1/OC02MTg3LmpwZWc.jpeg"
-    },
-    "3165063": {
-      "releaseId": 3165063,
-      "title": "The Age Of Hell",
-      "artists": [
-        "Chimaira"
-      ],
-      "year": 2011,
-      "coverImage": "https://i.discogs.com/fOEOM9THZFkZSIrrQN3TyZ4N4aCBFV6bMBP--a7z5rs/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNjUw/NjMtMTU2ODI2NjM4/MS0zNTA5LmpwZWc.jpeg"
     },
     "3408556": {
       "releaseId": 3408556,
@@ -363,14 +399,14 @@
       "year": null,
       "coverImage": "https://i.discogs.com/6W0poUToptZxhBuH29K7XX9OrGmlw9igxtVel8TmfJk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM1NDUz/ODQtMTU5MTcyNDAx/OS0zMjMwLmpwZWc.jpeg"
     },
-    "3746757": {
-      "releaseId": 3746757,
-      "title": "The Soul Sessions Vol 2",
+    "3883693": {
+      "releaseId": 3883693,
+      "title": "The Threnody Of Triumph",
       "artists": [
-        "Joss Stone"
+        "Winterfylleth"
       ],
       "year": 2012,
-      "coverImage": "https://i.discogs.com/Fv68pox8Q3RZJoCJXYJgMX5JSFxE4BZCZX8sILY2dRQ/rs:fit/g:sm/q:90/h:500/w:499/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NDY3/NTctMTM0MjcwOTAy/Ny04OTQ1LmpwZWc.jpeg"
+      "coverImage": "https://i.discogs.com/8r9fC8psJLKP2Ph4CZ3_bjA6a06tpMF3MKnadnv96js/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4ODM2/OTMtMTYyOTY2MzIz/OS02MjYzLmpwZWc.jpeg"
     },
     "3994542": {
       "releaseId": 3994542,
@@ -462,6 +498,15 @@
       "year": 2014,
       "coverImage": "https://i.discogs.com/Gih_a4WExcOCwC54qmbtMsqzBjYhzyvmrCk4ks9cpmE/rs:fit/g:sm/q:90/h:216/w:216/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU2MzQx/MDItMTM5ODUzNDg2/MS05MjkwLmpwZWc.jpeg"
     },
+    "5678582": {
+      "releaseId": 5678582,
+      "title": "Always Outnumbered, Never Outgunned",
+      "artists": [
+        "The Prodigy"
+      ],
+      "year": 2004,
+      "coverImage": "https://i.discogs.com/jBHqvr28P8MIcPOr8UR4b_GVP_bSRnLWnGXLoT37cUc/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU2Nzg1/ODItMTM5OTcxMDIx/NS05ODA3LmpwZWc.jpeg"
+    },
     "5991876": {
       "releaseId": 5991876,
       "title": "Turn Back The Clock",
@@ -489,14 +534,14 @@
       "year": 1991,
       "coverImage": "https://i.discogs.com/kuHkcj5yZMuClbpUdxH7HIG1ewiYAgWk5NdvWsx1j9g/rs:fit/g:sm/q:90/h:600/w:597/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2MzIw/OTctMTQyNDAxNzM4/My0zNzkzLmpwZWc.jpeg"
     },
-    "6703707": {
-      "releaseId": 6703707,
-      "title": "Breaking Bangers",
+    "6963070": {
+      "releaseId": 6963070,
+      "title": "Pet Sounds",
       "artists": [
-        "Various"
+        "The Beach Boys"
       ],
-      "year": 2014,
-      "coverImage": "https://i.discogs.com/3DkbvA27f18UAwrssHr4ARTCpWuWQDXq4RAW31HhtXw/rs:fit/g:sm/q:90/h:536/w:543/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY3MDM3/MDctMTQyNDk3MjEx/My0yMjQ3LmpwZWc.jpeg"
+      "year": 2000,
+      "coverImage": "https://i.discogs.com/1OV9mMm6NxS3h3NMlc4z5-7KDeJd5wmOYxgT2Jd2IVk/rs:fit/g:sm/q:90/h:582/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY5NjMw/NzAtMTQzMDUxMDEx/OC0xOTI5LmpwZWc.jpeg"
     },
     "7188380": {
       "releaseId": 7188380,
@@ -570,25 +615,6 @@
       "year": 2009,
       "coverImage": "https://i.discogs.com/mO4_agJzVbyApbJetCCvzLPq_4sT8u-_e3DoYfIV-Is/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNjAx/Mzg1LTE1MDA3MzY1/NzktNzE3NS5qcGVn.jpeg"
     },
-    "12778135": {
-      "releaseId": 12778135,
-      "title": "The Capitol Studios Sessions",
-      "artists": [
-        "Jeff Goldblum",
-        "The Mildred Snitzer Orchestra"
-      ],
-      "year": 2018,
-      "coverImage": "https://i.discogs.com/9lS93NCRItd26-EnzpUnb6HaydlsND6qPBuZSQYLN5g/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNzc4/MTM1LTE1NDMyNTEy/OTMtODMxOC5qcGVn.jpeg"
-    },
-    "13056788": {
-      "releaseId": 13056788,
-      "title": "Debemur Morti / Servants Of Chaos II",
-      "artists": [
-        "Various"
-      ],
-      "year": 2018,
-      "coverImage": "https://i.discogs.com/wYpOSIKeVj90MCKBwmqaAFkVhzs1FGL_ZNsrMVFNrHM/rs:fit/g:sm/q:90/h:600/w:571/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzMDU2/Nzg4LTE3MTczNjI3/NzgtNjMwMS5qcGVn.jpeg"
-    },
     "13692425": {
       "releaseId": 13692425,
       "title": "Version",
@@ -651,15 +677,6 @@
       ],
       "year": 2018,
       "coverImage": "https://i.discogs.com/vWT4ArzPVLSJt7hs_ZvZR4cpkmEzdGQC1g02Y7c_Aq8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4MDUz/NDgyLTE2MTY5NTcy/MjgtNTkyMC5qcGVn.jpeg"
-    },
-    "18761596": {
-      "releaseId": 18761596,
-      "title": "Tage Der Nacht",
-      "artists": [
-        "Kâl"
-      ],
-      "year": 2019,
-      "coverImage": "https://i.discogs.com/3aENNIOtkJgAcZmyVNnfI-thV1JLBusTjsBz_5GgT4A/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4NzYx/NTk2LTE2MjEyMzI2/ODctMTcxOC5qcGVn.jpeg"
     },
     "19424395": {
       "releaseId": 19424395,
@@ -752,15 +769,6 @@
       "year": 2021,
       "coverImage": "https://i.discogs.com/DkBbjIFaEaycIo88eclK1Jd8HsQFlp1AhQRG76NX3g0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzMzY0/NTE1LTE2NTM1OTI4/NTQtMTI3NC5qcGVn.jpeg"
     },
-    "23672462": {
-      "releaseId": 23672462,
-      "title": "Retribution",
-      "artists": [
-        "Black Lakes"
-      ],
-      "year": 2015,
-      "coverImage": "https://i.discogs.com/wM5vl6vxk_kbb60Dl1ZhvbU2HDho0oZXY5iZbhPfGBw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNjcy/NDYyLTE2NTYwMTQ2/MjgtOTExMy5qcGVn.jpeg"
-    },
     "24323117": {
       "releaseId": 24323117,
       "title": "Keepers Of The Fungal Order",
@@ -770,33 +778,14 @@
       "year": 2021,
       "coverImage": "https://i.discogs.com/jNFC5Sm9Vwd1bIw-ITXI_OhQ3250EdHVsF4jQxEcDdg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0MzIz/MTE3LTE2ODY1NDA1/MTAtNDM0MC5qcGVn.jpeg"
     },
-    "24856319": {
-      "releaseId": 24856319,
-      "title": "Cabinet Of Curiosities",
+    "25870501": {
+      "releaseId": 25870501,
+      "title": "Arcanes",
       "artists": [
-        "Steve Lawson"
+        "Spectrale"
       ],
-      "year": 2021,
-      "coverImage": "https://i.discogs.com/z2K7pbMdly7Cdat_2K7nnmf4UkMIcaPj5pZI-GUixGM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0ODU2/MzE5LTE2NjYwMzQ3/NjItNjg2Ni5qcGVn.jpeg"
-    },
-    "25485250": {
-      "releaseId": 25485250,
-      "title": "Atra Musica",
-      "artists": [
-        "Darkenhöld",
-        "Griffon"
-      ],
-      "year": 2019,
-      "coverImage": "https://i.discogs.com/pbCEGUVuBpXu4JAyd3m-DPoMJ80A6pUGEmeho5cOUzU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1NDg1/MjUwLTE2NzEyMjI1/NjMtOTU4Ni5qcGVn.jpeg"
-    },
-    "26268542": {
-      "releaseId": 26268542,
-      "title": "The Day The Country Died",
-      "artists": [
-        "Subhumans"
-      ],
-      "year": 2023,
-      "coverImage": "https://i.discogs.com/puqRhyoA_QYCg-twPz1cRPJNb6PgrDUc8CG0V_jboNY/rs:fit/g:sm/q:90/h:600/w:589/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2MjY4/NTQyLTE2Nzc2ODg5/NjAtMzQ5My5qcGVn.jpeg"
+      "year": 2020,
+      "coverImage": "https://i.discogs.com/xiXzFKx2WUxuaByLldnP3bz6PfvIurvld6pkowJxqwM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1ODcw/NTAxLTE2NzQ1NjY5/NzctNTcwNS5qcGVn.jpeg"
     },
     "26450549": {
       "releaseId": 26450549,
@@ -806,6 +795,15 @@
       ],
       "year": 2018,
       "coverImage": "https://i.discogs.com/5-euLB3tk-hnpyIeDoo5Qw48EXfYLVtMjKD0Ny3QIx0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2NDUw/NTQ5LTE2NzkwNjI3/MDktODUwNS5qcGVn.jpeg"
+    },
+    "30436742": {
+      "releaseId": 30436742,
+      "title": "Pink Pony Club",
+      "artists": [
+        "Chappell Roan"
+      ],
+      "year": 2024,
+      "coverImage": "https://i.discogs.com/VqmypJLyHkpltMTFYkZTb-C3dbL3QA35uEE7ZfDFoeE/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMwNDM2/NzQyLTE3MTM2MzAx/NzctNTgzNi5qcGVn.jpeg"
     },
     "31919977": {
       "releaseId": 31919977,
@@ -828,7 +826,8 @@
   },
   "mbids": {
     "31636": "c83ced6f-ea72-4659-9144-94e50165158b",
-    "249821": "da55a92a-f6a0-4e21-b0e3-8f9e61dce460",
+    "166427": "75b80c4a-e818-487c-b645-a3bea84ab387",
+    "236342": "b4db0ae3-dca1-3554-9682-10faca0cd747",
     "292251": "78a92425-589a-351b-86bd-4409ae3e9968",
     "310469": "a4c667b8-1fc1-4b93-9c6b-699f341576b0",
     "333172": null,
@@ -846,14 +845,17 @@
     "1583479": null,
     "1780720": null,
     "1922715": "b1bcbbff-c1f3-4a6a-aac1-ec63823f5f63",
+    "1932954": null,
     "1933131": "24dc8365-8ade-48b6-8522-831bd62c73c4",
     "2263630": "c9e96e3a-2f4c-4b3f-aa22-4c000d6e911c",
+    "2369951": "8112ea81-8dea-43c9-8f83-601c23af390c",
+    "2404219": "436ea98d-505e-4cb4-ba4c-902fd349b699",
+    "2843997": null,
     "2915062": "3d698547-86b1-4f0b-8556-32e47b22ac74",
-    "3165063": null,
     "3408556": null,
     "3430544": null,
     "3545384": null,
-    "3746757": null,
+    "3883693": "cd31df08-d7ee-4b73-a9b0-847e3a836446",
     "3994542": "17f54f5e-c26f-4026-80d1-0a22353d28ac",
     "4039875": "94924b89-f416-4a8b-b15c-e362bc6204e4",
     "4045377": null,
@@ -864,10 +866,11 @@
     "5428692": null,
     "5459178": null,
     "5634102": null,
+    "5678582": null,
     "5991876": null,
     "6124461": "d9bc52ae-4b9a-4745-80eb-3399c066ee04",
     "6632097": null,
-    "6703707": null,
+    "6963070": null,
     "7188380": "035bba8b-7c3d-4e09-9550-0a0f31cc409f",
     "7798886": null,
     "7894197": null,
@@ -876,8 +879,6 @@
     "10189210": null,
     "10467794": null,
     "10601385": null,
-    "12778135": "647a04ae-350c-4218-94f2-6673aa158851",
-    "13056788": null,
     "13692425": "88583a20-83ee-477a-9ff6-5b8a1ab4b2e6",
     "15565982": null,
     "16414953": null,
@@ -885,7 +886,6 @@
     "17876071": null,
     "17964940": null,
     "18053482": null,
-    "18761596": null,
     "19424395": null,
     "20188924": null,
     "22182004": null,
@@ -896,12 +896,10 @@
     "23327075": null,
     "23353652": "1abed0ba-62bb-4863-8f1e-4abf93a21714",
     "23364515": null,
-    "23672462": null,
     "24323117": null,
-    "24856319": null,
-    "25485250": null,
-    "26268542": null,
+    "25870501": null,
     "26450549": null,
+    "30436742": "f51989cf-845b-4f29-90f3-f24d86de9477",
     "31919977": null,
     "36614023": null
   }
