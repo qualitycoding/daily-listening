@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T19:38:19.092Z",
+  "fetchedAt": "2026-12-13T19:03:50.533Z",
   "albums": [
     {
       "releaseId": 874,
@@ -4799,6 +4799,15 @@
       ],
       "year": 1989,
       "coverImage": "https://i.discogs.com/a4ASn5y-qQgVjY5l4FbXewl4X4k7Rh2zKzu0zi4DTQA/rs:fit/g:sm/q:90/h:403/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxNTY4/Ny0xMTE0NzE3ODA2/LmpwZw.jpeg"
+    },
+    {
+      "releaseId": 215954,
+      "title": "On The Bible",
+      "artists": [
+        "Deuce"
+      ],
+      "year": 1995,
+      "coverImage": "https://i.discogs.com/2LDkF72qI_Tkd_XziUwDk8x2RURdF2Z1AN3xaqbMFXM/rs:fit/g:sm/q:90/h:461/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxNTk1/NC0xNDg4MTAzNDY2/LTI1NjMuanBlZw.jpeg"
     },
     {
       "releaseId": 216167,
@@ -139993,6 +140002,15 @@
       ],
       "year": 2026,
       "coverImage": "https://i.discogs.com/QD4Ply62lpJ_uLapZqZ0l_xj9zMEvOVlWXrQODbHYMQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Mjcz/MTMwLTE3ODgxMzgw/OTMtMTMwMy5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 38277786,
+      "title": "Witch",
+      "artists": [
+        "In This Moment"
+      ],
+      "year": 2026,
+      "coverImage": "https://i.discogs.com/7uzxfimpWiSb6yTfAXhlxCUJnGDPHkQ573UZ2G63RqE/rs:fit/g:sm/q:90/h:600/w:598/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Mjc3/Nzg2LTE3ODc5NTMw/MDUtMjk0OS5qcGVn.jpeg"
     },
     {
       "releaseId": 38309109,
