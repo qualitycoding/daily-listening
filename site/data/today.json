@@ -1,45 +1,11 @@
 {
-  "generatedAt": "2026-12-14T20:51:02.284Z",
-  "generatedFor": "2026-12-14",
+  "generatedAt": "2026-12-16T00:21:14.431Z",
+  "generatedFor": "2026-12-16",
   "collectionSource": "live",
-  "collectionFetchedAt": "2026-12-14T20:51:02.284Z",
+  "collectionFetchedAt": "2026-12-16T00:21:14.431Z",
   "timeZone": "Europe/London",
   "reveal": "07:30",
   "days": [
-    {
-      "date": "2026-12-14",
-      "pick": 19787,
-      "shortlist": [
-        6928520,
-        14713257,
-        496062,
-        1140891,
-        15752586,
-        4912096,
-        3239902,
-        678559,
-        19898041,
-        1444474
-      ],
-      "relaxed": false
-    },
-    {
-      "date": "2026-12-15",
-      "pick": 400100,
-      "shortlist": [
-        19853509,
-        7001910,
-        16128118,
-        383468,
-        4960996,
-        1758221,
-        5807904,
-        1907568,
-        1905596,
-        4514764
-      ],
-      "relaxed": false
-    },
     {
       "date": "2026-12-16",
       "pick": 429455,
@@ -124,18 +90,43 @@
         3668807
       ],
       "relaxed": false
+    },
+    {
+      "date": "2026-12-21",
+      "pick": 8724901,
+      "shortlist": [
+        6272141,
+        826096,
+        22462420,
+        367882,
+        26315093,
+        2296823,
+        730651,
+        12026490,
+        15311732,
+        3641922
+      ],
+      "relaxed": false
+    },
+    {
+      "date": "2026-12-22",
+      "pick": 11957114,
+      "shortlist": [
+        19553467,
+        4455311,
+        17213272,
+        385370,
+        14609363,
+        15113591,
+        1568049,
+        6653802,
+        765998,
+        12855399
+      ],
+      "relaxed": false
     }
   ],
   "albums": {
-    "19787": {
-      "releaseId": 19787,
-      "title": "All Is Full Of Love",
-      "artists": [
-        "Björk"
-      ],
-      "year": 1999,
-      "coverImage": "https://i.discogs.com/7QK0nVj6Lx2Smh1Mwl5dDf834YnD_pFiA-Ee3jnEUEA/rs:fit/g:sm/q:90/h:600/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5Nzg3/LTE1OTY1NTcwOTYt/NTc1NC5qcGVn.jpeg"
-    },
     "139479": {
       "releaseId": 139479,
       "title": "III (Temples Of Boom)",
@@ -153,6 +144,15 @@
       ],
       "year": 2001,
       "coverImage": "https://i.discogs.com/RX2EeZoIvswNT-OMkbe6zj0mApUxq5XM71ls5S-ZGUY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2MTc5/Mi0xNTQ4NTUxOTMw/LTQyNjEuanBlZw.jpeg"
+    },
+    "367882": {
+      "releaseId": 367882,
+      "title": "Blood Sugar Sex Magik",
+      "artists": [
+        "Red Hot Chili Peppers"
+      ],
+      "year": 1991,
+      "coverImage": "https://i.discogs.com/gpTtp4SE3HBlfBP1Fv61IzQhIslfDpVfzJx97RskUrQ/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2Nzg4/Mi0xMTkzNTU5OTk2/LmpwZWc.jpeg"
     },
     "380817": {
       "releaseId": 380817,
@@ -172,23 +172,14 @@
       "year": 1985,
       "coverImage": "https://i.discogs.com/B4OPVt5R9oXaBi3bvU_p-UHV6X9WJwpAag5YDsB1Ix8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MjE3/Ny0xMjMwODUzNjE2/LmpwZWc.jpeg"
     },
-    "383468": {
-      "releaseId": 383468,
-      "title": "Don't Throw It All Away",
+    "385370": {
+      "releaseId": 385370,
+      "title": "One Day In Your Life",
       "artists": [
-        "Chaotic Dischord"
+        "Anastacia"
       ],
-      "year": 1984,
-      "coverImage": "https://i.discogs.com/tCKOlp2bw8CQaDdgKWco5bzYMrWWkeP-87RDlGAjsFY/rs:fit/g:sm/q:90/h:600/w:595/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MzQ2/OC0xMzYwMzY0ODc4/LTMyNTUuanBlZw.jpeg"
-    },
-    "400100": {
-      "releaseId": 400100,
-      "title": "Dog In The Sand",
-      "artists": [
-        "Frank Black And The Catholics"
-      ],
-      "year": 2000,
-      "coverImage": "https://i.discogs.com/qrXTYdtsDvFgXDdYRzGC2ahoi2YXeAwvKrn4epzsviQ/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQwMDEw/MC0xNDYzMDQxMTcy/LTYxNzIuanBlZw.jpeg"
+      "year": 2002,
+      "coverImage": "https://i.discogs.com/3VyGzoi_7AHTHA16GLYjVJTEX0ZXzuTCPcrPSCKh4lo/rs:fit/g:sm/q:90/h:522/w:595/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4NTM3/MC0xMjgwNjQ5MjU3/LmpwZWc.jpeg"
     },
     "429455": {
       "releaseId": 429455,
@@ -199,15 +190,6 @@
       "year": 1994,
       "coverImage": "https://i.discogs.com/oAKuCiTzN4ZhGWsm9uwaagCS6vcCRBrnST5tlfougP4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQyOTQ1/NS0xNzc2OTYzODk3/LTI0NTYuanBlZw.jpeg"
     },
-    "496062": {
-      "releaseId": 496062,
-      "title": "7 Year Scratch (77284)",
-      "artists": [
-        "Poison Girls"
-      ],
-      "year": 1984,
-      "coverImage": "https://i.discogs.com/H52awK_fNaIv9EG1TUGKReapGsP6iBXA4F88Gmz3u18/rs:fit/g:sm/q:90/h:600/w:598/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5NjA2/Mi0xNzY0NjM3NjU3/LTg0MTguanBlZw.jpeg"
-    },
     "552327": {
       "releaseId": 552327,
       "title": "Legends Act 2: Vampires",
@@ -217,14 +199,32 @@
       "year": 2004,
       "coverImage": "https://i.discogs.com/0O8wRUpX-6hcukumBEagegMMWARRSb1DmMBxOltj154/rs:fit/g:sm/q:90/h:600/w:596/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1MjMy/Ny0xNDk1MDk1Mjgy/LTcxNDAuanBlZw.jpeg"
     },
-    "678559": {
-      "releaseId": 678559,
-      "title": "Pretty In Pink",
+    "730651": {
+      "releaseId": 730651,
+      "title": "Shatterproof Is Not A Challenge",
       "artists": [
-        "The Psychedelic Furs"
+        "Hundred Reasons"
       ],
-      "year": 1986,
-      "coverImage": "https://i.discogs.com/JODftNey8wxii26Mioj585Rdi0Pgfk-biuassB3JJxE/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY3ODU1/OS0xNTg4NjA1MDQ5/LTQ0NzUuanBlZw.jpeg"
+      "year": 2004,
+      "coverImage": "https://i.discogs.com/4EDEmSaZVBABbkU4rv0gu90kzkWUqfnIIIxlZ7myQuw/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTczMDY1/MS0xNjkzMjgzOTY5/LTY2MDUuanBlZw.jpeg"
+    },
+    "765998": {
+      "releaseId": 765998,
+      "title": "World Of Noise",
+      "artists": [
+        "Various"
+      ],
+      "year": 1995,
+      "coverImage": "https://i.discogs.com/TCFzcfsJxvJ7yQCekcmF51hqC7BdHWdGx5cJCK0exH4/rs:fit/g:sm/q:90/h:584/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc2NTk5/OC0xNTgwNTA2MTE5/LTM5MjAuanBlZw.jpeg"
+    },
+    "826096": {
+      "releaseId": 826096,
+      "title": "Heart Of Stone",
+      "artists": [
+        "Cher"
+      ],
+      "year": 1989,
+      "coverImage": "https://i.discogs.com/sXoAC45znuiRnZ6SPlW4-4KdXnxrJpGoznT4HfEJbmY/rs:fit/g:sm/q:90/h:480/w:480/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgyNjA5/Ni0xMTYyNzM2Nzcx/LmpwZWc.jpeg"
     },
     "868657": {
       "releaseId": 868657,
@@ -262,15 +262,6 @@
       "year": 1981,
       "coverImage": "https://i.discogs.com/wECu-vcqwMW9S98CnNsClLKG-GO0Bxyr5hq4pGM2j1o/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwODg3/ODQtMTcxNzkwMjM4/Ny04MDA3LmpwZWc.jpeg"
     },
-    "1140891": {
-      "releaseId": 1140891,
-      "title": "Magic Hotel",
-      "artists": [
-        "Toploader"
-      ],
-      "year": 2002,
-      "coverImage": "https://i.discogs.com/U9pgjXEzhdpqAYHr3l_kWs8qfLyZTh6ShnOwy4hFOHo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNDA4/OTEtMTMzNTI4NjE3/MS5qcGVn.jpeg"
-    },
     "1373333": {
       "releaseId": 1373333,
       "title": "Apocalypso",
@@ -279,15 +270,6 @@
       ],
       "year": 2008,
       "coverImage": "https://i.discogs.com/lFWyCq2VDRbfoi4PHQvoS2-SFXeQEGFPytCjhlJTQ60/rs:fit/g:sm/q:90/h:600/w:596/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNzMz/MzMtMTUyODgwMTI0/MC0xNzE4LmpwZWc.jpeg"
-    },
-    "1444474": {
-      "releaseId": 1444474,
-      "title": "Vargtime",
-      "artists": [
-        "Eikind"
-      ],
-      "year": 2004,
-      "coverImage": "https://i.discogs.com/B118B5__Iw8e0c-8o3oxZrAt--2AKKFl-OcYg0Gu0kA/rs:fit/g:sm/q:90/h:332/w:358/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NDQ0/NzQtMTI0MjY2ODkx/OS5naWY.jpeg"
     },
     "1542487": {
       "releaseId": 1542487,
@@ -298,6 +280,15 @@
       "year": 2008,
       "coverImage": "https://i.discogs.com/20J_qonlTuqbqJuZtnB6E-3gHoKb7p70gmbt4jboOrU/rs:fit/g:sm/q:90/h:551/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NDI0/ODctMTM1MTMwMTIy/NC05ODA3LmpwZWc.jpeg"
     },
+    "1568049": {
+      "releaseId": 1568049,
+      "title": "Rock Ain't Dead",
+      "artists": [
+        "Heavy Pettin"
+      ],
+      "year": 1985,
+      "coverImage": "https://i.discogs.com/dRyR5Tc4jlzVK-2db3uTaenW9_UqOMqHdfUQDhb0o2Q/rs:fit/g:sm/q:90/h:596/w:570/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1Njgw/NDktMTM2NTk2MTE4/MC05OTkzLmpwZWc.jpeg"
+    },
     "1690353": {
       "releaseId": 1690353,
       "title": "Das Winterreich / Visions Of The Palantiri",
@@ -307,15 +298,6 @@
       ],
       "year": 2007,
       "coverImage": "https://i.discogs.com/dYgf0PesZQjL4WnrOSjV9XvJEgx1ZWmfU3u1lglxWvk/rs:fit/g:sm/q:90/h:563/w:570/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2OTAz/NTMtMTIzNzE0NjE3/Ni5qcGVn.jpeg"
-    },
-    "1758221": {
-      "releaseId": 1758221,
-      "title": "Long Road Out Of Eden",
-      "artists": [
-        "Eagles"
-      ],
-      "year": 2007,
-      "coverImage": "https://i.discogs.com/EzFLO07MWrfMbV9mFRvu4Ho-4Xd_m-Tz9kG2pCiFSTo/rs:fit/g:sm/q:90/h:544/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3NTgy/MjEtMTMyMzk4Mzkw/OC5qcGVn.jpeg"
     },
     "1791066": {
       "releaseId": 1791066,
@@ -334,25 +316,6 @@
       ],
       "year": 1991,
       "coverImage": "https://i.discogs.com/Z4Pk8ShFTxVvrgZDrZHJ1y6P0mB4NZwhssjI8fyhfWo/rs:fit/g:sm/q:90/h:566/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4NTEx/MjYtMTc2OTYyODA3/NS04MjAwLmpwZWc.jpeg"
-    },
-    "1905596": {
-      "releaseId": 1905596,
-      "title": "The Best Of",
-      "artists": [
-        "Roy Wood",
-        "Wizzard"
-      ],
-      "year": 1996,
-      "coverImage": "https://i.discogs.com/1IrFx_xs8igp5uteg8--OQKBV9NRBi6hFmSH8dBWyz8/rs:fit/g:sm/q:90/h:493/w:501/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MDU1/OTYtMTI1MTQ5NzE4/Mi5qcGVn.jpeg"
-    },
-    "1907568": {
-      "releaseId": 1907568,
-      "title": "Album / Glorious Results Of A Misspent Youth",
-      "artists": [
-        "Joan Jett & The Blackhearts"
-      ],
-      "year": 2006,
-      "coverImage": "https://i.discogs.com/ttUBBP1B4Z5xwL5E6hK6vaq-1vXw3kjTV6QIAJvWJgU/rs:fit/g:sm/q:90/h:600/w:591/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MDc1/NjgtMTI1MTY0OTY5/MS5qcGVn.jpeg"
     },
     "1951186": {
       "releaseId": 1951186,
@@ -389,6 +352,15 @@
       ],
       "year": 1987,
       "coverImage": "https://i.discogs.com/Xm_Mla0LVPWn0K0bos-nUjb3Rhsy3efZ7IoJyUHADJc/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyOTU4/MzMtMTc1OTg5ODI4/Mi01Njg0LmpwZWc.jpeg"
+    },
+    "2296823": {
+      "releaseId": 2296823,
+      "title": "Taste The Sin",
+      "artists": [
+        "Black Tusk"
+      ],
+      "year": 2010,
+      "coverImage": "https://i.discogs.com/Craj-KTdAReVX0cjROP-yaqm6CF4IAQWJmiP7zY6FDU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyOTY4/MjMtMTMxMTE4MTY5/MS5qcGVn.jpeg"
     },
     "2325547": {
       "releaseId": 2325547,
@@ -435,15 +407,6 @@
       "year": 1987,
       "coverImage": "https://i.discogs.com/V-5dXo4janZrvY51UdC207yal-zajacBZRr6Wv6C_pA/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5Mzc4/MzMtMTUyODU2NTk2/My05NzM5LmpwZWc.jpeg"
     },
-    "3239902": {
-      "releaseId": 3239902,
-      "title": "Patagonian Rats",
-      "artists": [
-        "Tera Melos"
-      ],
-      "year": 2010,
-      "coverImage": "https://i.discogs.com/1Ee4shnobre-goR-MaOTDB3yMytQMPzb72Bt0WrwEAY/rs:fit/g:sm/q:90/h:537/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyMzk5/MDItMTYzNDQxNzY2/Mi03ODIyLmpwZWc.jpeg"
-    },
     "3323788": {
       "releaseId": 3323788,
       "title": "The Best Of T-Bone Walker",
@@ -471,6 +434,15 @@
       ],
       "year": 2011,
       "coverImage": "https://i.discogs.com/CKFy1NnpFFC7jMzAPCtDGxaadxSjmO46-71Lsu5cuM4/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2MTMw/NDEtMTc0NDc0ODk2/Ny01ODQ5LmpwZWc.jpeg"
+    },
+    "3641922": {
+      "releaseId": 3641922,
+      "title": "The Industrialist",
+      "artists": [
+        "Fear Factory"
+      ],
+      "year": 2012,
+      "coverImage": "https://i.discogs.com/MbCHVoCn6lNAwc_t_QKn0y31Rr5E0b6GYR5AvTU7OF8/rs:fit/g:sm/q:90/h:540/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDE5/MjItMTM0OTU0MjU1/Ny05MzM2LmpwZWc.jpeg"
     },
     "3668807": {
       "releaseId": 3668807,
@@ -508,41 +480,14 @@
       "year": 2001,
       "coverImage": "https://i.discogs.com/ZbaqtGWxzlHW3lXEUIA_xISHoGGjEQT26QMcpmnDkZk/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQxOTA2/MDctMTM1ODA4MDY0/Ny00MjUxLmpwZWc.jpeg"
     },
-    "4514764": {
-      "releaseId": 4514764,
-      "title": "Infestissumam",
+    "4455311": {
+      "releaseId": 4455311,
+      "title": "Get A Load Of This",
       "artists": [
-        "Ghost"
+        "Slunt"
       ],
-      "year": 2013,
-      "coverImage": "https://i.discogs.com/O25Yj09cfetTx8nQ-O9cDfnvyX0QJqD1i7Mj-1d63Ak/rs:fit/g:sm/q:90/h:491/w:548/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ1MTQ3/NjQtMTM4ODU4Njcw/OS0yNTQ5LmpwZWc.jpeg"
-    },
-    "4912096": {
-      "releaseId": 4912096,
-      "title": "The Who Sell Out",
-      "artists": [
-        "The Who"
-      ],
-      "year": 1988,
-      "coverImage": "https://i.discogs.com/rsyemDhwXsv-V5j9CJUC7y942B7Vh6AbPph959_vfwM/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5MTIw/OTYtMTQ4ODgzMTQw/MS0yNzc1LmpwZWc.jpeg"
-    },
-    "4960996": {
-      "releaseId": 4960996,
-      "title": "Money For Nothing",
-      "artists": [
-        "Dire Straits"
-      ],
-      "year": 1988,
-      "coverImage": "https://i.discogs.com/XG3VpjKJ04TDc-X4rD5r5EbRxeAsdBpj6I4xbQzeLZ8/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5NjA5/OTYtMTM4MDY2MjM3/MS0zNTk2LmpwZWc.jpeg"
-    },
-    "5807904": {
-      "releaseId": 5807904,
-      "title": "Human",
-      "artists": [
-        "Rod Stewart"
-      ],
-      "year": 2001,
-      "coverImage": "https://i.discogs.com/dVUcp0X59LlHbtfFDBiyzON1BKL6MZCSCcFDqXjC8-w/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU4MDc5/MDQtMTYxMTI4MjUw/Ni0xNTA0LmpwZWc.jpeg"
+      "year": 2004,
+      "coverImage": "https://i.discogs.com/YDxQv1XHSZm7WEEFhjCdEOfIX2LEhTEz4CBrLmPzPzg/rs:fit/g:sm/q:90/h:600/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ0NTUz/MTEtMTQzMjczNjEz/Ni0zMTAwLmpwZWc.jpeg"
     },
     "5881088": {
       "releaseId": 5881088,
@@ -571,6 +516,15 @@
       "year": null,
       "coverImage": "https://i.discogs.com/5Kwur_x_uHDZTdnpVaHdn38IzCjzp6AyHqz1OVnpbuM/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYxOTMx/NTItMTU2OTg2MTY0/My02NDIyLmpwZWc.jpeg"
     },
+    "6272141": {
+      "releaseId": 6272141,
+      "title": "Virus",
+      "artists": [
+        "KMFDM"
+      ],
+      "year": null,
+      "coverImage": "https://i.discogs.com/yF3FT_exi8DhEDd_5VsJ_9vYviLqUVoqm8Ues5taJZU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyNzIx/NDEtMTc1NzMyNTA0/MS05NzEyLmpwZWc.jpeg"
+    },
     "6617042": {
       "releaseId": 6617042,
       "title": "The Best Of",
@@ -580,23 +534,14 @@
       "year": 2015,
       "coverImage": "https://i.discogs.com/v_Zij6_98YxNvVTLb62J4xjtovHLNaG-yakLkpxtjHE/rs:fit/g:sm/q:90/h:587/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2MTcw/NDItMTQ5NjUwNTE1/MS0yNDM0LmpwZWc.jpeg"
     },
-    "6928520": {
-      "releaseId": 6928520,
-      "title": "Krigstid",
+    "6653802": {
+      "releaseId": 6653802,
+      "title": "The Very Best Of Rainbow",
       "artists": [
-        "Hermóðr"
+        "Rainbow"
       ],
-      "year": 2015,
-      "coverImage": "https://i.discogs.com/Kg81AqjnqCgYCIx_YxuZaQod7NsmnZLC-AZl_mmi124/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY5Mjg1/MjAtMTQyOTcxODcy/My00MDU1LmpwZWc.jpeg"
-    },
-    "7001910": {
-      "releaseId": 7001910,
-      "title": "Order Of The Leech",
-      "artists": [
-        "Napalm Death"
-      ],
-      "year": 2002,
-      "coverImage": "https://i.discogs.com/N7t9Bf2mAJexl3DXzlZtMBN1z7HoBiBd8-L1mtmwlyA/rs:fit/g:sm/q:90/h:400/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTcwMDE5/MTAtMTQ0NjkzMTMx/MS0yNDc4LmpwZWc.jpeg"
+      "year": null,
+      "coverImage": "https://i.discogs.com/6ldA822VP6blmmoxiIDj-oISrT3Oe9JniixW2zf_PY4/rs:fit/g:sm/q:90/h:600/w:598/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY2NTM4/MDItMTQyMzk0MDQ0/MC0xNTk5LmpwZWc.jpeg"
     },
     "7705706": {
       "releaseId": 7705706,
@@ -606,6 +551,15 @@
       ],
       "year": 2011,
       "coverImage": "https://i.discogs.com/3pUWoarP71gc318Yr95ZkUzyjkmDIbwkdGOP0nPPRXQ/rs:fit/g:sm/q:90/h:533/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3MDU3/MDYtMTQ0NzEwMjQ1/My0xMjI3LmpwZWc.jpeg"
+    },
+    "8724901": {
+      "releaseId": 8724901,
+      "title": "Urban Hymns",
+      "artists": [
+        "The Verve"
+      ],
+      "year": null,
+      "coverImage": "https://i.discogs.com/kGMvmmvQFYBFhLim1Hus1zuUva8SMGk-hN42q3zwSL8/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3MjQ5/MDEtMTQ3MDI1NjMw/My04NTc2LmpwZWc.jpeg"
     },
     "11152553": {
       "releaseId": 11152553,
@@ -636,6 +590,24 @@
       "year": 2018,
       "coverImage": "https://i.discogs.com/8vHH7POFuz9ECsude8L1MPwZbMg3hBX54MAymYnbCSw/rs:fit/g:sm/q:90/h:528/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExODI1/MDM3LTE1Nzc1ODc1/ODgtNjY0OC5qcGVn.jpeg"
     },
+    "11957114": {
+      "releaseId": 11957114,
+      "title": " Àmr",
+      "artists": [
+        "Ihsahn"
+      ],
+      "year": 2018,
+      "coverImage": "https://i.discogs.com/2IO99JkdJOoPQBckL3LUak9i9nFc-hVrSoSztItNgA0/rs:fit/g:sm/q:90/h:546/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExOTU3/MTE0LTE3NDM4NDkx/ODItMjA1My5qcGVn.jpeg"
+    },
+    "12026490": {
+      "releaseId": 12026490,
+      "title": "Stranger In This Town",
+      "artists": [
+        "Richie Sambora"
+      ],
+      "year": null,
+      "coverImage": "https://i.discogs.com/fx4cxDtIiSz8CPFpC0ZfK-eJ039yfWIi1n1fDixIW8w/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMDI2/NDkwLTE2NDc5MDU1/NzktNjYwOC5qcGVn.jpeg"
+    },
     "12667647": {
       "releaseId": 12667647,
       "title": "They Are The Shield",
@@ -644,6 +616,15 @@
       ],
       "year": 2018,
       "coverImage": "https://i.discogs.com/2EYOBlgYYE0GVOuQRZ_GM9nWBbjUENhEd1X3Cxv7OR8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNjY3/NjQ3LTE1Mzk2ODAy/MzktNTcyNi5qcGVn.jpeg"
+    },
+    "12855399": {
+      "releaseId": 12855399,
+      "title": "Cease The Day",
+      "artists": [
+        "In The Woods..."
+      ],
+      "year": 2018,
+      "coverImage": "https://i.discogs.com/-66rkKeM_pCMzqAl8mbjdajDLuyQHvO8SyG7MmFsxaM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyODU1/Mzk5LTE1NDMyNTI0/NTMtNTMwNS5qcGVn.jpeg"
     },
     "13383683": {
       "releaseId": 13383683,
@@ -663,32 +644,41 @@
       "year": null,
       "coverImage": "https://i.discogs.com/ILrVjXNKlb6CRzVUTFTpvSQ0w4sJW5xuoQ3C0rkS-Xc/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0Mzc2/NTgwLTE1NzMyOTg1/NTAtNTUwMy5qcGVn.jpeg"
     },
-    "14713257": {
-      "releaseId": 14713257,
-      "title": "Vixen",
+    "14609363": {
+      "releaseId": 14609363,
+      "title": "Under Pale Moon",
       "artists": [
-        "Vixen"
-      ],
-      "year": 1988,
-      "coverImage": "https://i.discogs.com/1EWnK5rL3zqkh0Mk8x4bcIuMJpfP4ly_w_nxJjh664Y/rs:fit/g:sm/q:90/h:437/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NzEz/MjU3LTE1ODAxNTU1/NTYtMTA1Ny5qcGVn.jpeg"
-    },
-    "15752586": {
-      "releaseId": 15752586,
-      "title": "Chaos And Disorder",
-      "artists": [
-        "The Artist (Formerly Known As Prince)"
+        "Ringarë"
       ],
       "year": 2019,
-      "coverImage": "https://i.discogs.com/rKwlg7KqVi-L3g1qK246vF3d_Ww0-XcqkWQE5Aywo9o/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NzUy/NTg2LTE2NDU3OTI0/OTctNjM3NS5qcGVn.jpeg"
+      "coverImage": "https://i.discogs.com/P9yTBdTFA7lYTRDNMyZaWAEptJCA0wG_wf8naGNgrGU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NjA5/MzYzLTE1NzgxMTY5/NjEtNzY5OS5qcGVn.jpeg"
     },
-    "16128118": {
-      "releaseId": 16128118,
-      "title": "Endless Twilight Of Codependent Love",
+    "15113591": {
+      "releaseId": 15113591,
+      "title": "Age Of Darkness And Frost (Remastered)",
       "artists": [
-        "Sólstafir"
+        "Moon And Azure Shadow"
       ],
       "year": 2020,
-      "coverImage": "https://i.discogs.com/rhionA63q64ycbKPGjLTHATykAQUPLzyn5m1b5q3NzQ/rs:fit/g:sm/q:90/h:526/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MTI4/MTE4LTE2MDg4OTE3/OTUtNDYzNS5qcGVn.jpeg"
+      "coverImage": "https://i.discogs.com/i8vCHbix-7bmvQAcKd7vTMUYqNnsC0iXy-JB7AMSSHs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MTEz/NTkxLTE1ODY4NTEz/ODktODg4NS5qcGVn.jpeg"
+    },
+    "15311732": {
+      "releaseId": 15311732,
+      "title": "Temple Of Flesh",
+      "artists": [
+        "Morte Lune"
+      ],
+      "year": 2020,
+      "coverImage": "https://i.discogs.com/5U7NCqECgsiKs08tw5vhf6mbt2oJGgRs0hdrzfQSo9o/rs:fit/g:sm/q:90/h:539/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MzEx/NzMyLTE1ODk1NjYx/NTAtNjgyMC5qcGVn.jpeg"
+    },
+    "17213272": {
+      "releaseId": 17213272,
+      "title": "Nomos Hamartia",
+      "artists": [
+        "Sado Sathanas"
+      ],
+      "year": 2014,
+      "coverImage": "https://i.discogs.com/Oq_yBcgXJgu2prEsWuojQphNV3m3JhxOEW4ONNRQm7o/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MjEz/MjcyLTE2MTIyMDQz/NDMtMjc1My5qcGVn.jpeg"
     },
     "17213680": {
       "releaseId": 17213680,
@@ -699,14 +689,14 @@
       "year": 2016,
       "coverImage": "https://i.discogs.com/H-rD5j580oCd17pF4mUTvXTeOD8ZbGdbXjzyIkwQhZo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MjEz/NjgwLTE2MTIyMDU3/OTEtNzQyOC5qcGVn.jpeg"
     },
-    "19853509": {
-      "releaseId": 19853509,
-      "title": "Trowo Phurnag Ceremony",
+    "19553467": {
+      "releaseId": 19553467,
+      "title": "Dimension Darkness",
       "artists": [
-        "Phurpa"
+        "Division Vansinne"
       ],
-      "year": 2009,
-      "coverImage": "https://i.discogs.com/K9L9inEWcXaLP5xSlazFImh8KTDOy_S5XUX7yHYBVQ8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5ODUz/NTA5LTE2Mjg4OTg4/NzAtNTc1Ny5qcGVn.jpeg"
+      "year": 2016,
+      "coverImage": "https://i.discogs.com/sCr7HjDmyqOhbnOcpcmLSTKIliKKZDKmh6vcBIcqpd4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5NTUz/NDY3LTE2MjY3Mjcz/ODgtNjIxOS5qcGVn.jpeg"
     },
     "19878460": {
       "releaseId": 19878460,
@@ -716,15 +706,6 @@
       ],
       "year": 2013,
       "coverImage": "https://i.discogs.com/_TMBOOXItgqNuXvQNitUesdaCqc7XjRKgk5FVtRH_Yk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5ODc4/NDYwLTE2MjkxMTA4/ODEtMjUwMi5qcGVn.jpeg"
-    },
-    "19898041": {
-      "releaseId": 19898041,
-      "title": "LandawarijaR",
-      "artists": [
-        "Helheim"
-      ],
-      "year": 2017,
-      "coverImage": "https://i.discogs.com/3cY-lPqz6eWEBY6GGlOcfnnH46Cr6rOfbdHlHvnLuyI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5ODk4/MDQxLTE2MjkyMzc1/NzktNjk2My5qcGVn.jpeg"
     },
     "20710849": {
       "releaseId": 20710849,
@@ -762,6 +743,15 @@
       ],
       "year": 2018,
       "coverImage": "https://i.discogs.com/qnv91tJjvnOlQABawtvLnxaAnhFYj6MgWCSruk1SYAY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIxODYx/OTcwLTE2NDI5NjY3/OTUtOTY3Ny5qcGVn.jpeg"
+    },
+    "22462420": {
+      "releaseId": 22462420,
+      "title": "H7",
+      "artists": [
+        "Blodhemn"
+      ],
+      "year": 2014,
+      "coverImage": "https://i.discogs.com/zJ5TgC70Hd0h51oqyPMmP-M9T4rLcUzjMT0TxzMyKvM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyNDYy/NDIwLTE2NDY5NDQy/MTUtODM4My5qcGVn.jpeg"
     },
     "22462588": {
       "releaseId": 22462588,
@@ -817,6 +807,15 @@
       "year": 1976,
       "coverImage": "https://i.discogs.com/xZnhji1zNo0h6H0r0RIBvweCZdcF51dQSk0guaum3oQ/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0Nzc4/MDU4LTE2NjU0MzIx/NDMtMjU3NS5qcGVn.jpeg"
     },
+    "26315093": {
+      "releaseId": 26315093,
+      "title": "Mother Universe",
+      "artists": [
+        "The Soup Dragons"
+      ],
+      "year": 1990,
+      "coverImage": "https://i.discogs.com/DhEWSYZiCRY8I2B60BfAoUPGSAAeB9NBPfEAm7f8T5Y/rs:fit/g:sm/q:90/h:600/w:591/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI2MzE1/MDkzLTE2NzgwMzg2/MjQtMzAzNi5qcGVn.jpeg"
+    },
     "28258435": {
       "releaseId": 28258435,
       "title": "Second Death",
@@ -828,82 +827,82 @@
     }
   },
   "mbids": {
-    "19787": null,
     "139479": "29fd60bb-1338-3423-ae56-4df3b6dc15c1",
     "361792": null,
+    "367882": "0d88387e-5bdc-3669-b24a-8ce9772932a9",
     "380817": "d2bbd60b-5d52-4de3-bbd5-2a628cc65b3a",
     "382177": "bc088bb7-b290-4ae3-8f3c-0deb43226b63",
-    "383468": "bd332001-472a-45e4-adcd-2c98f3ea2b6b",
-    "400100": "f5c15795-3b92-40d0-b1b9-77feb909ab52",
+    "385370": null,
     "429455": "fa5d01ef-5917-475e-b52f-7e82e696e413",
-    "496062": "4891dcf7-4d61-4ef7-bfb4-8d9ff911538b",
     "552327": "b3227786-13eb-40cc-b8c2-384c00ccc4e4",
-    "678559": "c4ec09a7-d1b7-4ddd-a2e2-2e500092c899",
+    "730651": "5ac0fdc3-d943-447a-a877-976e88e93a36",
+    "765998": "eecf969d-4aaa-4e1d-b134-d5c09bf81779",
+    "826096": "79fb297f-76d7-476f-85d4-7fb0ee5f23fc",
     "868657": "292fcaba-5c53-4554-9f0f-f2db0790cc6a",
     "891932": null,
     "982073": null,
     "1088784": "544c091e-5b30-4bf1-a4a5-82dfa13101e1",
-    "1140891": "066b99b4-4d6c-46e5-b419-bb0ca997a63b",
     "1373333": "6f526938-efc9-4f10-bc22-592f439129af",
-    "1444474": null,
     "1542487": "f60e5823-3658-48d1-9470-4ff3e4017e86",
+    "1568049": null,
     "1690353": "1ab86e71-c620-4347-a220-6a4760c3db01",
-    "1758221": null,
     "1791066": "518f798d-4ee5-41dd-a282-e0716db0eda9",
     "1851126": "a55666e6-d0da-4426-a1ac-2737bb405e12",
-    "1905596": "5897e752-2cf8-4234-9328-3a0198848f62",
-    "1907568": null,
     "1951186": "f8554cdf-c6c3-4d0c-ae5b-4403b51b347e",
     "2023232": null,
     "2084954": null,
     "2295833": "ee116e48-4f22-4172-914e-71fa17c4dfec",
+    "2296823": "b26962b0-518b-493f-9d18-a4e0c1791804",
     "2325547": null,
     "2385561": "ace59a58-cfd9-48b3-9fce-a133560d15a1",
     "2398807": null,
     "2524055": "cf9725f4-892a-447e-8262-f9801098db1a",
     "2937833": null,
-    "3239902": null,
     "3323788": null,
     "3517202": null,
     "3613041": "975ca3bb-e4de-44d0-826d-ef25e76ac89d",
+    "3641922": "58d9a1c5-44c9-4621-bdc1-f7294c7b5e84",
     "3668807": "c2322ce8-76bd-4a8b-b251-6f3d11d021dc",
     "3911191": "d9973882-1410-4816-bdb7-526a2e795d7f",
     "3939383": null,
     "4190607": null,
-    "4514764": null,
-    "4912096": "5bb565b9-e541-33ff-a03d-a392a81a7ca8",
-    "4960996": null,
-    "5807904": null,
+    "4455311": null,
     "5881088": null,
     "5930460": null,
     "6193152": null,
+    "6272141": null,
     "6617042": "f157cac1-34d2-424d-bb81-8e1bfe2a39ba",
-    "6928520": "d37f5373-5d76-4d51-a4c6-2c5c74de9ae6",
-    "7001910": null,
+    "6653802": null,
     "7705706": null,
+    "8724901": null,
     "11152553": null,
     "11514305": null,
     "11825037": "17780b05-fb1e-418a-be37-6cf309c31cc4",
+    "11957114": null,
+    "12026490": null,
     "12667647": null,
+    "12855399": null,
     "13383683": null,
     "14376580": null,
-    "14713257": null,
-    "15752586": null,
-    "16128118": null,
+    "14609363": null,
+    "15113591": null,
+    "15311732": null,
+    "17213272": null,
     "17213680": null,
-    "19853509": null,
+    "19553467": null,
     "19878460": null,
-    "19898041": null,
     "20710849": null,
     "21708538": null,
     "21812083": null,
     "21861970": null,
+    "22462420": null,
     "22462588": null,
     "22589837": null,
     "22620119": null,
     "23641148": null,
     "23957654": null,
     "24778058": null,
+    "26315093": null,
     "28258435": null
   }
 }
