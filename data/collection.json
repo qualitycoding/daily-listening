@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T10:31:29.909Z",
+  "fetchedAt": "2026-12-19T10:01:14.727Z",
   "albums": [
     {
       "releaseId": 874,
@@ -67579,7 +67579,7 @@
         "Inquisition"
       ],
       "year": 2013,
-      "coverImage": "https://i.discogs.com/ZdXgEZxIUG0fMRMND7Yw1I2ase836kP7lLo-ewSVj24/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUwMDk4/NjktMTc2OTE1MTEy/Mi04MTcxLmpwZWc.jpeg"
+      "coverImage": "https://i.discogs.com/koyAYyh6XlPEezr38BC4gYiIfEdjnOkg6iMN5Zehp4w/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUwMDk4/NjktMTc5NzYxNDQw/My0zMzU1LmpwZWc.jpeg"
     },
     {
       "releaseId": 5011778,
@@ -137221,6 +137221,15 @@
       "coverImage": "https://i.discogs.com/6YPayTWoaRCESVHIhFwGMBs373cBz5p-DZQpMuI5cbM/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MDE4/Nzk3LTE3MDA5NTEw/NTUtNTY0OS5qcGVn.jpeg"
     },
     {
+      "releaseId": 29026006,
+      "title": "1999 / Little Red Corvette",
+      "artists": [
+        "Prince"
+      ],
+      "year": 1984,
+      "coverImage": "https://i.discogs.com/bC3cH5lTsT4JZkjgFqm5W5DZwBRNxubEMFrl9kV51Xc/rs:fit/g:sm/q:90/h:600/w:595/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MDI2/MDA2LTE3MDEwMDg4/MzUtNTU0MS5qcGVn.jpeg"
+    },
+    {
       "releaseId": 29028184,
       "title": "The Red Horse",
       "artists": [
@@ -138236,15 +138245,6 @@
       ],
       "year": null,
       "coverImage": null
-    },
-    {
-      "releaseId": 31470848,
-      "title": "1999 / Little Red Corvette",
-      "artists": [
-        "Prince"
-      ],
-      "year": 1984,
-      "coverImage": "https://i.discogs.com/j8_GqJs-Ax3-ya-AHnR1cIzHTrx2-titYeZTIegt10w/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNDcw/ODQ4LTE3MjM1NjE0/ODItODU0OS5qcGVn.jpeg"
     },
     {
       "releaseId": 31518098,
