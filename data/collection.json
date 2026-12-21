@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T10:07:10.327Z",
+  "fetchedAt": "2026-12-21T11:47:04.974Z",
   "albums": [
     {
       "releaseId": 874,
@@ -1277,6 +1277,15 @@
       ],
       "year": 1981,
       "coverImage": "https://i.discogs.com/NMutAdI_6sqC6t-comW1pb9A0jGDtTbD_c_XgLK8sCE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1MDA3/LTEyNjQ5ODEyNTcu/anBlZw.jpeg"
+    },
+    {
+      "releaseId": 55338,
+      "title": "U R The Best Thing",
+      "artists": [
+        "D:Ream"
+      ],
+      "year": 1994,
+      "coverImage": "https://i.discogs.com/OdZHJwIVxvJ8kS30kbLcJdMTDp01kOUwiuCjFmS3LSU/rs:fit/g:sm/q:90/h:500/w:571/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU1MzM4/LTExNTU2NjAzNTcu/anBlZw.jpeg"
     },
     {
       "releaseId": 56293,
@@ -8398,6 +8407,15 @@
       "coverImage": "https://i.discogs.com/Q7iulH7sHP8c18a7DawVBBMLFlyO4jkoO-0WG95bMIs/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MTc2/My0xMTQ1OTM5NTkz/LmpwZWc.jpeg"
     },
     {
+      "releaseId": 381892,
+      "title": "No Life No Future (EP)",
+      "artists": [
+        "The Expelled"
+      ],
+      "year": 1982,
+      "coverImage": "https://i.discogs.com/5t74Uq2ACzNLat8RNFgfT_61mMujdimDav4Zn8feIpg/rs:fit/g:sm/q:90/h:600/w:593/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MTg5/Mi0xNDQwNjE0ODA2/LTU4MTYuanBlZw.jpeg"
+    },
+    {
       "releaseId": 381943,
       "title": "The Sickness",
       "artists": [
@@ -12194,6 +12212,15 @@
       "coverImage": "https://i.discogs.com/MPZXn2MTIrM7pFLGt334XzKiJYVd9km6ivBF8DhIpxs/rs:fit/g:sm/q:90/h:483/w:484/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3MTg3/OS0xNjIyNTkyNDAw/LTc3MDUuanBlZw.jpeg"
     },
     {
+      "releaseId": 471938,
+      "title": "Evolution",
+      "artists": [
+        "Subhumans"
+      ],
+      "year": 1983,
+      "coverImage": "https://i.discogs.com/CwaweFHCppasZnFS0o-GLXmdqEkHH9eF2__msdRLUL8/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3MTkz/OC0xNTY0MTE4MDQz/LTU5NDAuanBlZw.jpeg"
+    },
+    {
       "releaseId": 472045,
       "title": "Prince Charming",
       "artists": [
@@ -12545,6 +12572,15 @@
       "coverImage": "https://i.discogs.com/RtjF-shyIzan2IzDO9aKULCvf9D9keJJ6J67jalNx54/rs:fit/g:sm/q:90/h:600/w:598/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ4NDI5/NC0xNDU1NjI0OTY5/LTEwNDEuanBlZw.jpeg"
     },
     {
+      "releaseId": 484302,
+      "title": "Universal",
+      "artists": [
+        "Orchestral Manoeuvres In The Dark"
+      ],
+      "year": 1996,
+      "coverImage": "https://i.discogs.com/PqYAx_Ix9Q1FaehoOiMyEXjbj2ScXrnnzTpTK4DCYws/rs:fit/g:sm/q:90/h:522/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ4NDMw/Mi0xNDYwMDgyMjk3/LTc1OTEuanBlZw.jpeg"
+    },
+    {
       "releaseId": 484865,
       "title": "John Wayne Is Big Leggy",
       "artists": [
@@ -12597,6 +12633,15 @@
       ],
       "year": 1986,
       "coverImage": "https://i.discogs.com/XBsGIjKUVzP4Bdz_W_9rnxlN0YdhNFtoXfR5hQoRC6w/rs:fit/g:sm/q:90/h:420/w:421/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ4NjI0/MS0xMjgwMzg5Njkw/LmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 486286,
+      "title": "You'll See",
+      "artists": [
+        "Madonna"
+      ],
+      "year": 1995,
+      "coverImage": "https://i.discogs.com/sajQiWvpT9rhoZyiHTYWBl0xfXFZiCfIrqTV1jnUU-U/rs:fit/g:sm/q:90/h:524/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ4NjI4/Ni0xNzE3ODUzODUx/LTU0NzguanBlZw.jpeg"
     },
     {
       "releaseId": 486407,
@@ -27635,6 +27680,15 @@
       "coverImage": "https://i.discogs.com/pNZESavwc9-g0JZty6NY_hl6Fq0ZHi79OvHA7ppYn1U/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNTEx/MjktMTE5NjcxOTA1/Ny5qcGVn.jpeg"
     },
     {
+      "releaseId": 1152002,
+      "title": "Ten Dollar Bill",
+      "artists": [
+        "Cop Shoot Cop"
+      ],
+      "year": 1993,
+      "coverImage": "https://i.discogs.com/DOUvd87QJsR5pAO58QHNcFUcBQ7O9fS0ARbUi5jOsPU/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNTIw/MDItMTU2NTIxNjQx/Ny02MDY1LmpwZWc.jpeg"
+    },
+    {
       "releaseId": 1152320,
       "title": "Powerage",
       "artists": [
@@ -35738,6 +35792,15 @@
       ],
       "year": 1995,
       "coverImage": "https://i.discogs.com/87ouu6Z8eQMDAJAz8ju5IyAvcl4Y2FoyoHPJR9Wa6LQ/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MjQw/MTAtMTMzMTM5MDk3/NC5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 1624216,
+      "title": "Nearly God",
+      "artists": [
+        "Nearly God"
+      ],
+      "year": 1996,
+      "coverImage": "https://i.discogs.com/nE7lPf7JBUlKcxDxgVkEqNUSoMdUswZMKsVsAg92e-w/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MjQy/MTYtMTc4NjQ5MTUz/My05OTQ0LmpwZWc.jpeg"
     },
     {
       "releaseId": 1624395,
@@ -46432,6 +46495,15 @@
       "coverImage": "https://i.discogs.com/iyK4wVf-VZFk5qdTiR-g6MZrGVgz2DGHah-6--YcZgU/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNjQ5/MDAtMTQ0MDYxMzg3/Ny05OTkxLmpwZWc.jpeg"
     },
     {
+      "releaseId": 2365221,
+      "title": "Pre Teenage Jesus And The Jerks",
+      "artists": [
+        "Teenage Jesus And The Jerks"
+      ],
+      "year": 1979,
+      "coverImage": "https://i.discogs.com/IxHWg9F_V6omaGGwMU_5At33wYwjCZjAWX6_B99BQzI/rs:fit/g:sm/q:90/h:600/w:593/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNjUy/MjEtMTQyMzM3NDYz/Ni04MTgyLmpwZWc.jpeg"
+    },
+    {
       "releaseId": 2366967,
       "title": "Wheels Of Fire",
       "artists": [
@@ -48733,6 +48805,15 @@
       ],
       "year": 2006,
       "coverImage": "https://i.discogs.com/qfEde7qWXYYLu0E1Jx0M2udwWWA2NIHUpveAg5bEOGg/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1NDI3/NTMtMTQyNDUzNDI0/Ni0xNzg2LmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 2544204,
+      "title": "The Only Flame In Town",
+      "artists": [
+        "Elvis Costello & The Attractions"
+      ],
+      "year": 1984,
+      "coverImage": "https://i.discogs.com/Mmoj8yfmgpN_yGZCboFsXCNEF9ZuvNPt35OYDxSM4rM/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI1NDQy/MDQtMTMwNDk3Njk4/OC5qcGVn.jpeg"
     },
     {
       "releaseId": 2545597,
@@ -64830,7 +64911,7 @@
         "Jay-Z"
       ],
       "year": null,
-      "coverImage": "https://i.discogs.com/BcEWDRNtTr24kMK-G1kdyqRwJ0MydWTOXu0QR8mA28s/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ2MDQx/ODQtMTQ1NDA1Mjk5/OC04NzI1LnBuZw.jpeg"
+      "coverImage": "https://i.discogs.com/agt_59LPhf-lXQ9YIWAR9fYetrc5SGcf4NbCO6hVtdA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ2MDQx/ODQtMTc5Nzc3MDI5/Ni0xOTIwLmpwZWc.jpeg"
     },
     {
       "releaseId": 4605401,
@@ -69758,6 +69839,15 @@
       ],
       "year": 1997,
       "coverImage": "https://i.discogs.com/fZ8m-7GW3k8ZKShMiFrzJnM0xUJTL9YhkkKRpN_VxEc/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU0MDkw/MzItMTM5MjYzODAz/NS0yNjQ0LmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 5410759,
+      "title": "Landslide Of Love",
+      "artists": [
+        "Transvision Vamp"
+      ],
+      "year": 1989,
+      "coverImage": "https://i.discogs.com/NLSd8Q21OIsq1uITolIX2D1fXg8eT6JyIeN0ttUsIJ0/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU0MTA3/NTktMTM5NzMwMDEy/Ni00NTc4LmpwZWc.jpeg"
     },
     {
       "releaseId": 5416763,
@@ -83379,6 +83469,15 @@
       "coverImage": "https://i.discogs.com/7EYB7fzGEnikh5tT6ZKkER5tARJON0ZwiR3dXLpPaa8/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3NTE2/OTAtMTQ2OTk5Mjg3/My0yMTYzLmpwZWc.jpeg"
     },
     {
+      "releaseId": 8754382,
+      "title": "From The Tea-Rooms Of Mars .... To The Hell-Holes Of Uranus",
+      "artists": [
+        "Landscape"
+      ],
+      "year": 1981,
+      "coverImage": "https://i.discogs.com/w9n4r9INcOTlFyTRJlRahiuXqbIb8qvey1bPLjfwzgM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg3NTQz/ODItMTQ2ODA1Njcw/MS0zODE1LmpwZWc.jpeg"
+    },
+    {
       "releaseId": 8759203,
       "title": "Rudra Bhakti",
       "artists": [
@@ -94438,6 +94537,15 @@
       ],
       "year": 2005,
       "coverImage": "https://i.discogs.com/7xdKO80-hJa9GG1WXSzVWJ1olEkb8QE6KmLTMBSswSI/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNDU5/ODUyLTE1NDEzNTk2/NTgtODg4Ny5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 12463308,
+      "title": "Heartbeat Drummers Of Japan",
+      "artists": [
+        "Kodō"
+      ],
+      "year": 1985,
+      "coverImage": "https://i.discogs.com/M8ay6EGSpj_pqWJKqbLt53C-A62iL0VTD58TmYxOh28/rs:fit/g:sm/q:90/h:584/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyNDYz/MzA4LTE1MzU3OTQz/MjAtODUwNC5qcGVn.jpeg"
     },
     {
       "releaseId": 12470708,
@@ -140040,6 +140148,15 @@
       "coverImage": "https://i.discogs.com/mzWz5TvROVl240MyMyEZfvFtm16ghlwtqJBvOSPePQ8/rs:fit/g:sm/q:90/h:591/w:599/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4MzMz/Nzc4LTE3ODg1OTY5/MTgtMjE1Ni5qcGVn.jpeg"
     },
     {
+      "releaseId": 38376738,
+      "title": "The Unending Vomiting of Northern Blasphemies",
+      "artists": [
+        "Evil Dungeon Crawler"
+      ],
+      "year": 2026,
+      "coverImage": "https://i.discogs.com/r1raIuNrkglktmUUSZKJ5LUaKcC9KqGdtInLbNJpi8U/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM4Mzc2/NzM4LTE3OTA2MTQx/NjUtNzYzMy5qcGVn.jpeg"
+    },
+    {
       "releaseId": 38461506,
       "title": "Cursum Perficio",
       "artists": [
@@ -140147,6 +140264,33 @@
       ],
       "year": 1981,
       "coverImage": "https://i.discogs.com/cSnRvStDDnjjjLVJBodRQFvNIrHlFUzsglvuxfP8XqI/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTA4/MDAzLTE3OTUyODcw/MTUtODE5OS5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 39190599,
+      "title": "MK II",
+      "artists": [
+        "Mortal Strike"
+      ],
+      "year": 2026,
+      "coverImage": "https://i.discogs.com/Cd37vgipX_3AqSy7RBlUDDi5tsp5HoRt8MalIDdmPxQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5MTkw/NTk5LTE3OTYwMDMy/NDAtMjc1OS5wbmc.jpeg"
+    },
+    {
+      "releaseId": 39270720,
+      "title": "Ramones",
+      "artists": [
+        "Ramones"
+      ],
+      "year": 2026,
+      "coverImage": "https://i.discogs.com/9fIldZudU_XQ0xF_gcbNqstYvHFrIEZ-0GTr0RfJF0o/rs:fit/g:sm/q:90/h:577/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mjcw/NzIwLTE3OTY2NzUx/NzktMjAxMy5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 39491487,
+      "title": "Legacy Of The Dead God",
+      "artists": [
+        "Ominous Covenant"
+      ],
+      "year": 2026,
+      "coverImage": "https://i.discogs.com/vPZ5I8-LP5Gj89BjHao-_GWbJ9MLsZsQUYb3cWhhVqw/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDkx/NDg3LTE3OTc3ODUx/MjYtMjY1Ni5qcGVn.jpeg"
     }
   ]
 }
