@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T11:47:04.974Z",
+  "fetchedAt": "2026-12-22T11:34:19.246Z",
   "albums": [
     {
       "releaseId": 874,
@@ -12545,6 +12545,16 @@
       "coverImage": "https://i.discogs.com/eqbaTBmdxpcTLShOsmslKvuXGElACpdaXPFo1uqzEjo/rs:fit/g:sm/q:90/h:445/w:450/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ4MzQ2/MC0xMTM2NjM3MzI5/LmpwZWc.jpeg"
     },
     {
+      "releaseId": 483468,
+      "title": "Don't Let 'Em Grind You Down",
+      "artists": [
+        "The Exploited",
+        "Anti-Pasti"
+      ],
+      "year": 1981,
+      "coverImage": "https://i.discogs.com/6MdR1q-m1dkuoRc1t75EWuDJhHAaJQEGO4KfTWc8IE8/rs:fit/g:sm/q:90/h:600/w:596/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ4MzQ2/OC0xNTU2MTQ0OTk3/LTQwMDkuanBlZw.jpeg"
+    },
+    {
       "releaseId": 483721,
       "title": "Octavarium",
       "artists": [
@@ -21580,6 +21590,16 @@
       "coverImage": "https://i.discogs.com/MtSBt9b74idhMxmjKIlSQzr-x24gc2oI3f-LsajRpLw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgyNzU2/OC0xMjAxMTk2NzE1/LmpwZWc.jpeg"
     },
     {
+      "releaseId": 828080,
+      "title": "Stop That Girl",
+      "artists": [
+        "Vic Godard",
+        "Subway Sect"
+      ],
+      "year": 1981,
+      "coverImage": "https://i.discogs.com/_uezr9FA37VhuCIMKpf3Duf2rTYh1QRkL_MW8wcbOdk/rs:fit/g:sm/q:90/h:600/w:593/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgyODA4/MC0xMjc3NTc2MDU3/LmpwZWc.jpeg"
+    },
+    {
       "releaseId": 828185,
       "title": "Fools Rush In",
       "artists": [
@@ -23764,6 +23784,15 @@
       ],
       "year": 2007,
       "coverImage": "https://i.discogs.com/HqF4MEFzXwFFXoPteBBH_tZA6KuhJQPNLt-m5pm2EHk/rs:fit/g:sm/q:90/h:581/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk0MDQy/MC0xNDg0ODM4Njgz/LTU1NTkuanBlZw.jpeg"
+    },
+    {
+      "releaseId": 940460,
+      "title": "Right Now",
+      "artists": [
+        "The Creatures"
+      ],
+      "year": 1983,
+      "coverImage": "https://i.discogs.com/GjK1CijW1FdgBw2KgymKNTYD5VJbIfP4EAWRl8XxvQg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk0MDQ2/MC0xMzk5NDEyNDA4/LTczMjkuanBlZw.jpeg"
     },
     {
       "releaseId": 941442,
@@ -32992,6 +33021,15 @@
       ],
       "year": 1983,
       "coverImage": "https://i.discogs.com/-ylOCepvRWYB8xnJK1dV4FC-CTF4Vb2XKFV_zL5AabE/rs:fit/g:sm/q:90/h:600/w:598/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NjUy/MDItMTc1NjkzNTUy/OS03MDEyLmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 1465763,
+      "title": "Hurry Up Harry / No Entry",
+      "artists": [
+        "Sham 69"
+      ],
+      "year": 1978,
+      "coverImage": "https://i.discogs.com/xJLv8IUxsimAOd6Ke2F4dzpyJzXu1UNqoIau5CzvLIk/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NjU3/NjMtMTQyMDk5MjQw/Mi04NDMyLmpwZWc.jpeg"
     },
     {
       "releaseId": 1466027,
@@ -136994,6 +137032,15 @@
       "coverImage": "https://i.discogs.com/0WtZnCpkgXfSDhhUg2xiFz_u2PqA6WmsY-mXgVUINp4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4MTM4/OTcyLTE2OTQxNjg2/MTYtNTMyOC5qcGVn.jpeg"
     },
     {
+      "releaseId": 28206241,
+      "title": "Angry",
+      "artists": [
+        "The Rolling Stones"
+      ],
+      "year": 2023,
+      "coverImage": "https://i.discogs.com/LWHFWxSwdnxDSrudxem30d4T8e3tUcYJoDQExjaEE_M/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4MjA2/MjQxLTE2OTQyNjgz/OTMtNjA1Mi5qcGVn.jpeg"
+    },
+    {
       "releaseId": 28206274,
       "title": "Angry",
       "artists": [
@@ -139946,7 +139993,7 @@
       "artists": [
         "Ghül"
       ],
-      "year": null,
+      "year": 2025,
       "coverImage": "https://i.discogs.com/go1FQoLxNKFFqiceaJsnS5wjmxqUkQ0uGxVkniFPqBY/rs:fit/g:sm/q:90/h:535/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3NDEw/MzUxLTE3Nzk0NDQ4/MDgtNzM5MS5qcGVn.jpeg"
     },
     {
