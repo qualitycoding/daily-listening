@@ -1,5 +1,7 @@
 # Daily listening
 
+[Open the live page](https://qualitycoding.github.io/daily-listening/)
+
 A small GitHub Pages app that shows one album a day from a Discogs collection. A new album appears at 07:30 (Europe/London) each day. Each one comes with a cover picture. The app avoids repeats, and it skips anything posted in the owner's "Daily Listening" WhatsApp chat in the last two years. A "Pick another" button steps through a short list of alternatives for the day.
 
 The page is static. A scheduled GitHub Actions job (`.github/workflows/daily.yml`) reads the collection from Discogs, chooses the next seven days of albums, commits the data and publishes the site.
