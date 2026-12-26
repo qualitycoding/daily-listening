@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25T11:30:25.499Z",
+  "fetchedAt": "2026-12-26T10:57:48.189Z",
   "albums": [
     {
       "releaseId": 874,
@@ -7376,7 +7376,7 @@
         "Aborym"
       ],
       "year": 2001,
-      "coverImage": "https://i.discogs.com/Fh17AJpZK_daE29kxFIXa3Z0N-CW7ojR_vv3LsZzMws/rs:fit/g:sm/q:90/h:542/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2OTQ1/Mi0xMTU1MTI3NDE1/LmpwZWc.jpeg"
+      "coverImage": null
     },
     {
       "releaseId": 369460,
@@ -29789,7 +29789,7 @@
         "Adam Ant"
       ],
       "year": 1982,
-      "coverImage": "https://i.discogs.com/mVPhKWIg1Bjz9rO1x-fRaorFLOdCdjyFxNvv5ndr7NM/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyODE4/ODUtMTIwNjM1OTEw/MS5qcGVn.jpeg"
+      "coverImage": "https://i.discogs.com/u8IL9vD0SKVBLtrkmagdLixa_f-A8W2PO8YuJ5MeV2A/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyODE4/ODUtMTc5ODI0NDE3/OC0yMzc3LmpwZWc.jpeg"
     },
     {
       "releaseId": 1282552,
@@ -52883,7 +52883,7 @@
         "Chelsea"
       ],
       "year": 1998,
-      "coverImage": "https://i.discogs.com/7_21-yCMzPKc3CFqNm9ZPYyjNpeahJgsKHOo-9kQeAw/rs:fit/g:sm/q:90/h:160/w:160/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MTU2/NDYtMTMzMzQyNDAw/MC5qcGVn.jpeg"
+      "coverImage": "https://i.discogs.com/pAqnJm9u54fectuWKb8L93ByV3i_kthdByBhSxhbAwU/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5MTU2/NDYtMTc5ODIxNzAz/NS02ODA5LmpwZWc.jpeg"
     },
     {
       "releaseId": 2915825,
@@ -53653,6 +53653,15 @@
       ],
       "year": 2010,
       "coverImage": "https://i.discogs.com/nCuUYFBLDYxJ13hpEGlbJ-gppzOK9YohAaV2ew83Wec/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5OTgw/MzAtMTMxMTAyMDU1/MC5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 2999049,
+      "title": "Merry Xmas Everybody",
+      "artists": [
+        "Slade"
+      ],
+      "year": 1981,
+      "coverImage": "https://i.discogs.com/Kvo82agZDQ8X0vOAvClYUvPSeDEwWauIFJHk7nl768M/rs:fit/g:sm/q:90/h:600/w:597/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI5OTkw/NDktMTU2NTA5Njk3/MS0xNDAxLmpwZWc.jpeg"
     },
     {
       "releaseId": 2999159,
@@ -106493,7 +106502,7 @@
         "Prince"
       ],
       "year": 2020,
-      "coverImage": null
+      "coverImage": "https://i.discogs.com/u45nByf_7AY9FCjsmjbqWVKTzH4bQlC3G2i0V8FmV8M/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MTMx/OTI0LTE3OTgyMjgx/MjctOTUwMC5qcGVn.jpeg"
     },
     {
       "releaseId": 16135888,
