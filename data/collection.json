@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T10:57:48.189Z",
+  "fetchedAt": "2026-12-27T11:08:56.472Z",
   "albums": [
     {
       "releaseId": 874,
@@ -3608,6 +3608,15 @@
       "coverImage": "https://i.discogs.com/y8cI4K67DcWsra6axq37mVtRyHdx2mN-6OAbbnLWN84/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MjQ2/NS0xMzMzNzMyMDA4/LmpwZWc.jpeg"
     },
     {
+      "releaseId": 162854,
+      "title": "The Idol",
+      "artists": [
+        "Marc Almond"
+      ],
+      "year": 1995,
+      "coverImage": "https://i.discogs.com/G4FcT4KZf5kT4hZQaKZeKSrmEIHIeNY-g0IF1_9XxFQ/rs:fit/g:sm/q:90/h:531/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2Mjg1/NC0xNjQ4NDg3OTYy/LTE3MzMuanBlZw.jpeg"
+    },
+    {
       "releaseId": 163165,
       "title": "We Too Are One",
       "artists": [
@@ -3903,6 +3912,15 @@
       ],
       "year": 1993,
       "coverImage": "https://i.discogs.com/wwt2055pHI6IYVXLcn4HLFrMADnhRReEwPt0MgL34AY/rs:fit/g:sm/q:90/h:600/w:594/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3Mzk3/NS0xMzU5NzA0OTE5/LTgzNTcuanBlZw.jpeg"
+    },
+    {
+      "releaseId": 173978,
+      "title": "Maria",
+      "artists": [
+        "Blondie"
+      ],
+      "year": 1999,
+      "coverImage": "https://i.discogs.com/NR7EgKliHvIVH2xDSrvokqV23FlqW0-xRj2Cj_omdyM/rs:fit/g:sm/q:90/h:526/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3Mzk3/OC0xNTYxOTI1NTc4/LTI4OTYuanBlZw.jpeg"
     },
     {
       "releaseId": 175007,
@@ -36163,6 +36181,15 @@
       ],
       "year": 1979,
       "coverImage": "https://i.discogs.com/ZsLctuPUa2YJGieThOtWKM90eQ56EaI8SG2wbH9Tdlo/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NDE3/OTItMTUzNzAyMzc1/Mi02NjAwLmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 1641811,
+      "title": "I Started Out With Nothin And I Still Got Most Of It Left",
+      "artists": [
+        "Seasick Steve"
+      ],
+      "year": 2008,
+      "coverImage": "https://i.discogs.com/zz_CU10mhiNNLC_P5biF11MMRHoQSDtMUhRegE3CIMs/rs:fit/g:sm/q:90/h:534/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NDE4/MTEtMTcxMjMwMTk2/OC0xOTI1LmpwZWc.jpeg"
     },
     {
       "releaseId": 1642754,
@@ -88479,6 +88506,15 @@
       "coverImage": "https://i.discogs.com/1iEFTs5wj4azQuh5pgEpiQb8g8KKxKNQz0fsENFz6yk/rs:fit/g:sm/q:90/h:258/w:255/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNDAw/NDMxLTE0OTY2OTE0/OTktNzgxMC5qcGVn.jpeg"
     },
     {
+      "releaseId": 10407953,
+      "title": "Life Is A Flower",
+      "artists": [
+        "Ace Of Base"
+      ],
+      "year": 1998,
+      "coverImage": "https://i.discogs.com/w-tHg43qu0eB_VbKAPMKj_mXWrjdZPbstB1OGsht6oA/rs:fit/g:sm/q:90/h:520/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwNDA3/OTUzLTE2NTIxMzMx/MjctNDEwOS5qcGVn.jpeg"
+    },
+    {
       "releaseId": 10412073,
       "title": "Where's Captain Kirk?",
       "artists": [
@@ -131241,6 +131277,15 @@
       "coverImage": "https://i.discogs.com/F87pS0YCsajTMc0AUZB7977-wHzjAMseyYosFUrtbyc/rs:fit/g:sm/q:90/h:600/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0MDM3/MTMzLTE2NTkxMTY1/NTMtMzkyOC5qcGVn.jpeg"
     },
     {
+      "releaseId": 24037859,
+      "title": "Ch.1 Vs.1",
+      "artists": [
+        "Cynthia Erivo"
+      ],
+      "year": 2021,
+      "coverImage": "https://i.discogs.com/BBg8sEAetAmgnG784sNtXDEeJskyafziLNqKgYWPfo0/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0MDM3/ODU5LTE3MjY3OTIz/NTEtNDk5My5qcGVn.jpeg"
+    },
+    {
       "releaseId": 24043511,
       "title": "The Morning Of The Magicians",
       "artists": [
@@ -139714,7 +139759,7 @@
         "KMFDM"
       ],
       "year": 2026,
-      "coverImage": "https://i.discogs.com/YeWPj71UlVoAEzVqX_yjdkN5TEZ9VCF1oxueEOs2BF4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDI3/NDA4LTE3NzEyNDcy/ODMtMzQwNy5qcGVn.jpeg"
+      "coverImage": "https://i.discogs.com/gvNeEAUKmBttNrYdiTMQCNN63faL_JqhYj5v10g4vnU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2NDI3/NDA4LTE3NzA5MTQy/NzctODI2MC5qcGVn.jpeg"
     },
     {
       "releaseId": 36484744,
