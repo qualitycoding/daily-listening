@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-27T11:08:56.472Z",
+  "fetchedAt": "2026-12-28T13:03:25.740Z",
   "albums": [
     {
       "releaseId": 874,
@@ -13810,6 +13810,15 @@
       ],
       "year": 1997,
       "coverImage": "https://i.discogs.com/UjpUpuPdjWdTEoji-_opTdftU7esMggleZdV_TPzEiQ/rs:fit/g:sm/q:90/h:583/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUyNjIz/Ni0xMTY0NzU2NzEw/LmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 526590,
+      "title": "Careless Whisper",
+      "artists": [
+        "George Michael"
+      ],
+      "year": 1984,
+      "coverImage": "https://i.discogs.com/CbIFmQZKCTvDD9dw24f-L7mu5DynYez4yi4ZlmumeOI/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUyNjU5/MC0xNTc4MTU5MzI1/LTc1MjguanBlZw.jpeg"
     },
     {
       "releaseId": 527049,
@@ -33131,6 +33140,15 @@
       "coverImage": "https://i.discogs.com/yKa9s6OmbONtk8JKmkar0oER6bnoEC8GWBOU6_ETbP0/rs:fit/g:sm/q:90/h:600/w:590/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0Njkx/NTctMTQxMzM3MjA3/My01MzA1LmpwZWc.jpeg"
     },
     {
+      "releaseId": 1469235,
+      "title": "Blaze Of Glory",
+      "artists": [
+        "Jon Bon Jovi"
+      ],
+      "year": 1990,
+      "coverImage": "https://i.discogs.com/EyUhbI_B20bLa8D_2kBkd7ORpg_xPxhkvp3clkX0eDQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0Njky/MzUtMTM3MDEyMjI3/NS05MTI3LmpwZWc.jpeg"
+    },
+    {
       "releaseId": 1469240,
       "title": "Won't You Hold My Hand Now",
       "artists": [
@@ -40917,6 +40935,16 @@
       ],
       "year": 1986,
       "coverImage": "https://i.discogs.com/BXVajo8SsM4y_8rzUBA1MItl7ls588om20WaSZmu0wM/rs:fit/g:sm/q:90/h:600/w:597/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MjU5/MjAtMTQ0NzY3NDc3/OS03MDQyLmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 1927680,
+      "title": "Kill City",
+      "artists": [
+        "Iggy Pop",
+        "James Williamson"
+      ],
+      "year": 1978,
+      "coverImage": "https://i.discogs.com/nKtf_dSaUg8P4dM-gXmc9uI-3weiWWcPw-bk0Qu-DJY/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5Mjc2/ODAtMTcwMzUyOTgw/MC0zODkyLmpwZWc.jpeg"
     },
     {
       "releaseId": 1927773,
@@ -52574,6 +52602,15 @@
       ],
       "year": 2003,
       "coverImage": "https://i.discogs.com/T66PtPMXDay8UcSrCxsxzRJTk0BlFdErXCnSEE-Zc3c/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4Nzg1/ODQtMTYyMjk4MDM2/MC03OTI2LmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 2879297,
+      "title": "The Miracle",
+      "artists": [
+        "Queen"
+      ],
+      "year": 1989,
+      "coverImage": "https://i.discogs.com/RDEF76emvLci-T9bnvlKhVYH9bGsJ9hfUaN74GQv5Z8/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4Nzky/OTctMTQyOTk5MzAz/My0xMTIwLmpwZWc.jpeg"
     },
     {
       "releaseId": 2879601,
@@ -64745,6 +64782,15 @@
       "coverImage": "https://i.discogs.com/fUCMCVWlrAKuSxlZ-NczpWzauQEKu0ldsLo6JFhigzk/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ1Nzgz/NTUtMTQ0MDUwODA4/Ni01MDkxLmpwZWc.jpeg"
     },
     {
+      "releaseId": 4578579,
+      "title": "The Studio Albums 1978 - 1984",
+      "artists": [
+        "Van Halen"
+      ],
+      "year": 2013,
+      "coverImage": "https://i.discogs.com/5-X64vWOhA_yL1OanaRt1sml3CDysyjx8X9_MOtCM1A/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ1Nzg1/NzktMTUxMDYwMzA5/MC01NzExLmpwZWc.jpeg"
+    },
+    {
       "releaseId": 4578700,
       "title": "Sørbyen",
       "artists": [
@@ -65808,6 +65854,15 @@
       ],
       "year": null,
       "coverImage": "https://i.discogs.com/c2LKtWO8IF1lYBIiJmKxfYmDYFmvRZszToc5OAXgeFE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3MDQz/MzQtMTY2NzA1Njgy/OS02MDA1LmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 4704337,
+      "title": "Pop",
+      "artists": [
+        "U2"
+      ],
+      "year": 1997,
+      "coverImage": "https://i.discogs.com/WaYgevMB_v65MM8ASOKqRjv26BZZqS--i21G6Iqef64/rs:fit/g:sm/q:90/h:600/w:591/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3MDQz/MzctMTM5OTY4NDEx/Ni02NjQ1LmpwZWc.jpeg"
     },
     {
       "releaseId": 4705622,
@@ -71954,6 +72009,15 @@
       ],
       "year": 2011,
       "coverImage": "https://i.discogs.com/7iHNoV964WIoeO0t4kykHksJEGsFFPbT1TB4BR_vCW4/rs:fit/g:sm/q:90/h:525/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU4Njgw/NTYtMTQwNDkyMDYy/MS0zMzMyLmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 5871351,
+      "title": "Mutants Médiatiques",
+      "artists": [
+        "Prototypes"
+      ],
+      "year": 2005,
+      "coverImage": "https://i.discogs.com/AIPYJ2ff_HttUdyZdDYLGYg-U85mjrfOeZUYCOioueE/rs:fit/g:sm/q:90/h:400/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTU4NzEz/NTEtMTQwNTAyMjE3/MC0xOTgzLmpwZWc.jpeg"
     },
     {
       "releaseId": 5872521,
@@ -89810,6 +89874,15 @@
       ],
       "year": 2008,
       "coverImage": "https://i.discogs.com/gaO3dSf7DEC8xDqUtrvL1I7wNg8QrzM9qoWajtOfico/rs:fit/g:sm/q:90/h:560/w:560/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwODU2/MzcyLTE1MDU0MzM3/NTYtMTIwNC5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 10857346,
+      "title": "Extreme II: Pornograffitti",
+      "artists": [
+        "Extreme"
+      ],
+      "year": 1990,
+      "coverImage": "https://i.discogs.com/kwngh4v99NPBVyM0aUnBQ11paKOU7Ui768kZp7XEKNQ/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEwODU3/MzQ2LTE1MDU1MTYz/NzUtMTE3My5qcGVn.jpeg"
     },
     {
       "releaseId": 10857992,
@@ -139294,6 +139367,15 @@
       "coverImage": "https://i.discogs.com/YuoSgcgmpFO81hMC0B9lstkjhmGJw4kBVl0V-fUW0Qw/rs:fit/g:sm/q:90/h:585/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0MjI0/NjQ2LTE3NDk1MDc3/NTUtNzY5MS5qcGVn.jpeg"
     },
     {
+      "releaseId": 34251433,
+      "title": "Buy Beg Or Steal",
+      "artists": [
+        "The Hillbilly Moon Explosion"
+      ],
+      "year": 2025,
+      "coverImage": "https://i.discogs.com/81gMp4CHQKTH6mDTswqUWjgb7PalI98o_dJ0ZTMZSaI/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM0MjUx/NDMzLTE3NDk3NjE2/OTctNjMwNS5qcGVn.jpeg"
+    },
+    {
       "releaseId": 34310458,
       "title": "Beauty Pageant",
       "artists": [
@@ -140392,6 +140474,15 @@
       ],
       "year": 2026,
       "coverImage": "https://i.discogs.com/vPZ5I8-LP5Gj89BjHao-_GWbJ9MLsZsQUYb3cWhhVqw/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDkx/NDg3LTE3OTc3ODUx/MjYtMjY1Ni5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 39559307,
+      "title": "Hunting High And Low",
+      "artists": [
+        "a-ha"
+      ],
+      "year": 1986,
+      "coverImage": "https://i.discogs.com/1MG-zkLpiuQr6FftYAvRnqcFhmFdrRd_nbcu8dovbwU/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NTU5/MzA3LTE3OTgzOTAw/NTYtNjE2NS5qcGVn.jpeg"
     }
   ]
 }
