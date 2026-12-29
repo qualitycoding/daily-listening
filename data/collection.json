@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28T13:03:25.740Z",
+  "fetchedAt": "2026-12-29T12:30:14.597Z",
   "albums": [
     {
       "releaseId": 874,
@@ -39071,6 +39071,15 @@
       "coverImage": "https://i.discogs.com/KvAyG3lfOp7Z_XRXu2VUlyE8TboQ8seLN_oyDVT-vJA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4MDUw/NTctMTI0NDQ1Nzc0/Ni5qcGVn.jpeg"
     },
     {
+      "releaseId": 1805370,
+      "title": "A New South Wales / The Rock",
+      "artists": [
+        "The Alarm"
+      ],
+      "year": 1989,
+      "coverImage": "https://i.discogs.com/F1o7T8HP6X0eX0uqnLKlkL3X4Hz2NpR4vE-ZL-vaTp0/rs:fit/g:sm/q:90/h:582/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE4MDUz/NzAtMTI0NDQ3NzEz/OS5qcGVn.jpeg"
+    },
+    {
       "releaseId": 1807164,
       "title": "Wave",
       "artists": [
@@ -41939,6 +41948,15 @@
       ],
       "year": null,
       "coverImage": "https://i.discogs.com/hvTQhmyHozGJtLqxs5GSbL9aymCC30VeFQatoBloLRU/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5OTM5/NDQtMTI1NzM1NzAw/NS5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 1994371,
+      "title": "Love Don't Come Easy",
+      "artists": [
+        "The Alarm"
+      ],
+      "year": 1989,
+      "coverImage": "https://i.discogs.com/MpIjlxslLGNfsqQhYuzzjZsQbBe7Z8kS9T9-mhz7z14/rs:fit/g:sm/q:90/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5OTQz/NzEtMTMyNzE1Njkw/MS5qcGVn.jpeg"
     },
     {
       "releaseId": 1996062,
