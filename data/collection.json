@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T12:30:14.597Z",
+  "fetchedAt": "2026-12-30T11:51:30.135Z",
   "albums": [
     {
       "releaseId": 874,
@@ -12221,6 +12221,15 @@
       "coverImage": "https://i.discogs.com/RJleJhfnrb-02OjrJjJav2iUEYtdrWBzxRnpf9jGT0I/rs:fit/g:sm/q:90/h:451/w:458/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3MTYx/OS0xMTY5MjA2NDgz/LmpwZWc.jpeg"
     },
     {
+      "releaseId": 471723,
+      "title": "The Beauty Of Poisin",
+      "artists": [
+        "Specimen"
+      ],
+      "year": 1983,
+      "coverImage": "https://i.discogs.com/9g6gg9Psxsk93KdOwWhM5h34oZ8VMhTzUoC2p83YdfI/rs:fit/g:sm/q:90/h:540/w:550/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ3MTcy/My0xMjg0OTc4Mzk1/LmpwZWc.jpeg"
+    },
+    {
       "releaseId": 471879,
       "title": "Labels Unlimited - The Second Record Collection",
       "artists": [
@@ -13520,6 +13529,16 @@
       ],
       "year": 2002,
       "coverImage": "https://i.discogs.com/EU3XEc5SwlrvtA05yL8174QsbCs6VZR9-8-ZR873gN8/rs:fit/g:sm/q:90/h:581/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUxNDY4/NS0xNDY2OTYyMzUx/LTQyMzAuanBlZw.jpeg"
+    },
+    {
+      "releaseId": 514722,
+      "title": "(The Mile High And No Half Measures Mixes Of) Bulletproof! (Is Everybody Happy?)",
+      "artists": [
+        "Pop Will Eat Itself",
+        "On-U Sound"
+      ],
+      "year": 1992,
+      "coverImage": "https://i.discogs.com/1Axrdc12-o-8254TRdJXbYLmuoBmWUrPqpMn3v4OLf8/rs:fit/g:sm/q:90/h:504/w:504/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUxNDcy/Mi0xMjgxMjI3NjI3/LmpwZWc.jpeg"
     },
     {
       "releaseId": 514888,
