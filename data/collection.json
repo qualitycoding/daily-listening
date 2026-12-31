@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30T11:51:30.135Z",
+  "fetchedAt": "2026-12-31T12:17:48.413Z",
   "albums": [
     {
       "releaseId": 874,
@@ -2683,6 +2683,15 @@
       ],
       "year": 1991,
       "coverImage": "https://i.discogs.com/vxLKTq9O_FZxRdq9hsuF6fXU8vUyvmpbDLh8iHSaUko/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExMzc4/MC0xMjIxOTM5NzY3/LmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 115601,
+      "title": "Self!",
+      "artists": [
+        "We've Got A Fuzzbox And We're Gonna Use It"
+      ],
+      "year": 1989,
+      "coverImage": "https://i.discogs.com/xulq6hnkRkAqHQUXGB9pBtW80z9p-0-9kepp5BLCeuE/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNTYw/MS0xNzU5MTM2Njg5/LTcwMDYuanBlZw.jpeg"
     },
     {
       "releaseId": 115901,
@@ -18623,6 +18632,15 @@
       ],
       "year": 1980,
       "coverImage": "https://i.discogs.com/WIEp92fg53uTLtiyieI8pc6KreyCTXfPwiBA5Bmxq38/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTcwNTMy/MC0xNDM3MTM5NDA1/LTk0MzQuanBlZw.jpeg"
+    },
+    {
+      "releaseId": 705592,
+      "title": "Ugly",
+      "artists": [
+        "Sugababes"
+      ],
+      "year": 2005,
+      "coverImage": "https://i.discogs.com/rMLVDPDmQoDrMxSVc_oeN19897cHvVNn_PFYzMv6afk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTcwNTU5/Mi0xMjA0MTMzNzY3/LmpwZWc.jpeg"
     },
     {
       "releaseId": 706002,
@@ -70263,7 +70281,7 @@
     },
     {
       "releaseId": 5471926,
-      "title": "Soundtrack To Your Roadrage - 11 Cuts & A Bunch Of Stitches",
+      "title": "Soundtrack To Your Roadrage (11 Cuts & A Bunch Of Stitches)",
       "artists": [
         "Five Finger Death Punch"
       ],
