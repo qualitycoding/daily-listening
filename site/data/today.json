@@ -1,28 +1,11 @@
 {
-  "generatedAt": "2026-12-31T12:17:48.413Z",
-  "generatedFor": "2026-12-31",
+  "generatedAt": "2027-01-01T12:47:14.313Z",
+  "generatedFor": "2027-01-01",
   "collectionSource": "live",
-  "collectionFetchedAt": "2026-12-31T12:17:48.413Z",
+  "collectionFetchedAt": "2027-01-01T12:47:14.313Z",
   "timeZone": "Europe/London",
   "reveal": "07:30",
   "days": [
-    {
-      "date": "2026-12-31",
-      "pick": 2220240,
-      "shortlist": [
-        3793563,
-        23966099,
-        8485450,
-        152290,
-        7326330,
-        17991655,
-        8529859,
-        15891367,
-        20307205,
-        51275
-      ],
-      "relaxed": false
-    },
     {
       "date": "2027-01-01",
       "pick": 14460118,
@@ -124,27 +107,26 @@
         2555940
       ],
       "relaxed": false
+    },
+    {
+      "date": "2027-01-07",
+      "pick": 23342864,
+      "shortlist": [
+        22949261,
+        3117777,
+        3166021,
+        20439925,
+        4001916,
+        3701720,
+        1480600,
+        6926005,
+        6536929,
+        1922915
+      ],
+      "relaxed": false
     }
   ],
   "albums": {
-    "51275": {
-      "releaseId": 51275,
-      "title": "Sunburst And Snowblind",
-      "artists": [
-        "Cocteau Twins"
-      ],
-      "year": 1983,
-      "coverImage": "https://i.discogs.com/rKdba_aZLLFbdSz22myghvkJGdz08eHxeKxgNWsbaUI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUxMjc1/LTE0MDAwOTYyNTct/OTkxNC5qcGVn.jpeg"
-    },
-    "152290": {
-      "releaseId": 152290,
-      "title": "Septic III",
-      "artists": [
-        "Various"
-      ],
-      "year": 2002,
-      "coverImage": "https://i.discogs.com/ZSmC12g54xsJ5HsxlCzGoVB-7nNul1BiRQnOOzwC_2g/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1MjI5/MC0xMjcxMzY0NzMz/LmpwZWc.jpeg"
-    },
     "226636": {
       "releaseId": 226636,
       "title": "Diamonds And Pearls",
@@ -254,6 +236,15 @@
       "year": 1986,
       "coverImage": "https://i.discogs.com/T_XDEYGY23AQcy8tNJw5Cx-oT2pQkMUGiKr9cckTkpU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEzNjc0/OTYtMTU0NzMwNzA1/Ni0yMzE2LmpwZWc.jpeg"
     },
+    "1480600": {
+      "releaseId": 1480600,
+      "title": "Suzanne Vega",
+      "artists": [
+        "Suzanne Vega"
+      ],
+      "year": 1985,
+      "coverImage": "https://i.discogs.com/smxHlle2LWXNwhhGPiei3b4fOdDo9Yxb8kGru8nvGVA/rs:fit/g:sm/q:90/h:400/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0ODA2/MDAtMTMwNDE0OTYz/OC5qcGVn.jpeg"
+    },
     "1877328": {
       "releaseId": 1877328,
       "title": "Men Without Women",
@@ -271,6 +262,15 @@
       ],
       "year": 1992,
       "coverImage": "https://i.discogs.com/IVCY96z5zvVRrB8Di0qE0_Wyesyt38Jb1vtpwraJaqo/rs:fit/g:sm/q:90/h:517/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MTI1/MDAtMTU2OTU4OTgy/Ny0xMzkxLmpwZWc.jpeg"
+    },
+    "1922915": {
+      "releaseId": 1922915,
+      "title": "Endgame",
+      "artists": [
+        "Megadeth"
+      ],
+      "year": 2009,
+      "coverImage": "https://i.discogs.com/LwIFgCHu9X3l_ktvn7K4FMypnkNvkzEupD_Kyl4WFMw/rs:fit/g:sm/q:90/h:572/w:572/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5MjI5/MTUtMTMxOTg5MzI1/Mi5qcGVn.jpeg"
     },
     "2049370": {
       "releaseId": 2049370,
@@ -317,15 +317,6 @@
       "year": null,
       "coverImage": "https://i.discogs.com/OtY83VbrDPnLO-PgM3aaGnr1YrQYXdwf5TdKLn3BJLc/rs:fit/g:sm/q:90/h:250/w:250/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMDM5/OTUtMTM0MjEwMTMx/NS0yNDI1LmpwZWc.jpeg"
     },
-    "2220240": {
-      "releaseId": 2220240,
-      "title": "Figments Of Emancipation",
-      "artists": [
-        "Doctors Of Madness"
-      ],
-      "year": 1976,
-      "coverImage": "https://i.discogs.com/hQbCfOTzLx2oBBPULxWPtWJZircbyguxEMrLU0xXoA4/rs:fit/g:sm/q:90/h:600/w:595/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyMjAy/NDAtMTQ5NjUwNzkw/My03MTQ2LmpwZWc.jpeg"
-    },
     "2555940": {
       "releaseId": 2555940,
       "title": "The Indifference Engine",
@@ -352,6 +343,24 @@
       ],
       "year": 2011,
       "coverImage": "https://i.discogs.com/O1UTOiq4caVEs4aR7VUst-2MqpDaI8UiGc6nRIz3PiY/rs:fit/g:sm/q:90/h:530/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4MTQ5/MDgtMTU0ODAxNTk3/MS03ODUzLmpwZWc.jpeg"
+    },
+    "3117777": {
+      "releaseId": 3117777,
+      "title": "Greased",
+      "artists": [
+        "Less Than Jake"
+      ],
+      "year": 2007,
+      "coverImage": "https://i.discogs.com/pgcNL4-7QRteSi8hE77F6Dp11zdllEb7w9ogr7xyi3M/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxMTc3/NzctMTYwMzUwMDI2/OC0zMTI2LmpwZWc.jpeg"
+    },
+    "3166021": {
+      "releaseId": 3166021,
+      "title": "London Calling",
+      "artists": [
+        "The Clash"
+      ],
+      "year": 1999,
+      "coverImage": "https://i.discogs.com/Wthl0F7gLYCvuFtZpQSYfhco_3hfArxGdgczoADJrp4/rs:fit/g:sm/q:90/h:597/w:594/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMxNjYw/MjEtMTM0ODM0MjY3/MS05NDgyLmpwZWc.jpeg"
     },
     "3308623": {
       "releaseId": 3308623,
@@ -380,6 +389,15 @@
       "year": 2011,
       "coverImage": "https://i.discogs.com/Cyza-pK3yAGNqy3JN8MgSgYLoIRVCR1S02EB7z1vJMk/rs:fit/g:sm/q:90/h:550/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM2ODEz/NzQtMTM3OTc4ODY4/MC02MDYwLmpwZWc.jpeg"
     },
+    "3701720": {
+      "releaseId": 3701720,
+      "title": "The Beginning",
+      "artists": [
+        "Black Eyed Peas"
+      ],
+      "year": 2010,
+      "coverImage": "https://i.discogs.com/AAeRRNd9yy-dauPfIALvIC5C-e6951pt6XjXvl1TAj4/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3MDE3/MjAtMTc1NjgzNDg0/NC04MTgwLmpwZWc.jpeg"
+    },
     "3728916": {
       "releaseId": 3728916,
       "title": "Lrsbss",
@@ -388,15 +406,6 @@
       ],
       "year": 2012,
       "coverImage": "https://i.discogs.com/1xLbW-bXkqC1rG5SkUtd5riAKBSJIaAj-z4ZwcFZeCE/rs:fit/g:sm/q:90/h:599/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3Mjg5/MTYtMTU1MTg0MDYz/NC0xMDc1LmpwZWc.jpeg"
-    },
-    "3793563": {
-      "releaseId": 3793563,
-      "title": "Razor: Defenders Of The Faith II",
-      "artists": [
-        "Various"
-      ],
-      "year": 2009,
-      "coverImage": "https://i.discogs.com/CK8GuylqVGtlcqPOrctxD9PFUSyqEEM4hoPX5sxVSlY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM3OTM1/NjMtMTM0NDY1MjA4/OS00MTYyLmpwZWc.jpeg"
     },
     "3970300": {
       "releaseId": 3970300,
@@ -415,6 +424,15 @@
       ],
       "year": 1989,
       "coverImage": "https://i.discogs.com/AK28QsfL5Zk9GhRqgpFWY9qq4mzm48uZTRrZ4pZI4h8/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NzIy/OTMtMTM1MTAwMDE4/OC0zMDM4LmpwZWc.jpeg"
+    },
+    "4001916": {
+      "releaseId": 4001916,
+      "title": "Iron Maiden",
+      "artists": [
+        "Iron Maiden"
+      ],
+      "year": 1998,
+      "coverImage": "https://i.discogs.com/xtVmQc_Pxloplc4YDuFGr5Z1GGtmF3TPUwLmk4J3Ep8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQwMDE5/MTYtMTM5NTc4OTUw/Ny0zNjYxLmpwZWc.jpeg"
     },
     "4039875": {
       "releaseId": 4039875,
@@ -470,6 +488,24 @@
       "year": 2014,
       "coverImage": "https://i.discogs.com/A1diF3vhjJ8JPEFRgBzrOpG7Z5sF85pxW5mAMnBDm68/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyODc1/NTctMTQxNzE4MjU1/NC01MjIyLmpwZWc.jpeg"
     },
+    "6536929": {
+      "releaseId": 6536929,
+      "title": "American Beauty / American Psycho",
+      "artists": [
+        "Fall Out Boy"
+      ],
+      "year": 2015,
+      "coverImage": "https://i.discogs.com/x8me_xxRAWbz4p5coxIDr8bwR2RFUL4tDje-eItME90/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY1MzY5/MjktMTQyMTUxMDc4/Ny0xOTk5LmpwZWc.jpeg"
+    },
+    "6926005": {
+      "releaseId": 6926005,
+      "title": "Gods Of War - At War",
+      "artists": [
+        "Macabre Omen"
+      ],
+      "year": 2015,
+      "coverImage": "https://i.discogs.com/RC3ZseCyhUn2B0sz29lxv4xGDl-NjuDcsk3tnc2Lx-A/rs:fit/g:sm/q:90/h:356/w:353/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY5MjYw/MDUtMTQyOTY1MDQw/My05Mjc0LmpwZWc.jpeg"
+    },
     "7326330": {
       "releaseId": 7326330,
       "title": "M",
@@ -487,24 +523,6 @@
       ],
       "year": 1996,
       "coverImage": "https://i.discogs.com/P-7bxz4VioZPMTbavkl0D-zUooC3XkVePDGqxRT2jOc/rs:fit/g:sm/q:90/h:595/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgzMzI0/NDktMTUxMzI1ODgy/Ny00MDAwLmpwZWc.jpeg"
-    },
-    "8485450": {
-      "releaseId": 8485450,
-      "title": "The In Crowd",
-      "artists": [
-        "Various"
-      ],
-      "year": 1999,
-      "coverImage": "https://i.discogs.com/6cMsYS-nD_pYckQ2KklrwfP9KQxyuw4mvRC3C3wALIQ/rs:fit/g:sm/q:90/h:477/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg0ODU0/NTAtMTQ2MzA3NDA3/My04NTg3LmpwZWc.jpeg"
-    },
-    "8529859": {
-      "releaseId": 8529859,
-      "title": "Generation Doom",
-      "artists": [
-        "Otep"
-      ],
-      "year": 2016,
-      "coverImage": "https://i.discogs.com/ruqfg6Rv5qujFMYumgPsvT9VRK9bM4XGY4QvPrzXBZk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTg1Mjk4/NTktMTQ2NDM2MjA2/Ny00MDI4LmpwZWc.jpeg"
     },
     "8902431": {
       "releaseId": 8902431,
@@ -606,15 +624,6 @@
       "year": 2016,
       "coverImage": "https://i.discogs.com/0imldqLPyY6iclPPVHwfKuxq1ndTknc9PGs4dYPb_3Y/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1Njk5/Njg2LTE2MTA3NDc0/NjAtNzY2Ni5qcGVn.jpeg"
     },
-    "15891367": {
-      "releaseId": 15891367,
-      "title": "When The Cold Truth Has Worn Its Miserable Welcome Out",
-      "artists": [
-        "En Minor"
-      ],
-      "year": 2020,
-      "coverImage": "https://i.discogs.com/jr3YgZ2TCNQJpb401o6BPN7P_p76dSsYyqt1-Or3j8U/rs:fit/g:sm/q:90/h:533/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1ODkx/MzY3LTE2MDkyNTMz/MTYtMjU1OC5qcGVn.jpeg"
-    },
     "16069075": {
       "releaseId": 16069075,
       "title": "Strange Days",
@@ -643,15 +652,6 @@
       ],
       "year": 2012,
       "coverImage": "https://i.discogs.com/naNUX9hDYwALBGNoOR0V1TWbH6vzPum2skxFsdrrBIY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3MjEz/Nzc5LTE2MTIyMDYx/NzQtMzcwOC5qcGVn.jpeg"
-    },
-    "17991655": {
-      "releaseId": 17991655,
-      "title": "Let Pain Be Your Guide",
-      "artists": [
-        "Portrayal Of Guilt"
-      ],
-      "year": 2018,
-      "coverImage": "https://i.discogs.com/yTlaVji_9zMcfnPIpMNPtOI1XWTEcGOM6dSx3dN-UdY/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE3OTkx/NjU1LTE2MTY2MDY2/MDEtNDk3Mi5qcGVn.jpeg"
     },
     "18249181": {
       "releaseId": 18249181,
@@ -698,15 +698,6 @@
       "year": 2019,
       "coverImage": "https://i.discogs.com/48mOnLM6N8LaTNFpAFniWLorayl-GhGah_iZeo7aAoQ/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwMDEw/MDgyLTE2MzAwNTE2/NzEtNzc1OS5qcGVn.jpeg"
     },
-    "20307205": {
-      "releaseId": 20307205,
-      "title": "Terror Night Vol. 1 - Industrial Madness",
-      "artists": [
-        "Various"
-      ],
-      "year": 2015,
-      "coverImage": "https://i.discogs.com/C-0olxp9WeyCvP3pDXmPkO1Z648A8nUvQCkoHvrVzmk/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwMzA3/MjA1LTE2MzIxNjY0/NDAtODgxNi5qcGVn.jpeg"
-    },
     "20351254": {
       "releaseId": 20351254,
       "title": "De Rerum Natura",
@@ -715,6 +706,15 @@
       ],
       "year": 2021,
       "coverImage": "https://i.discogs.com/fRvoAtYqeaVOQkD_AX9IXifGv6u-aQ29JciFNygBMXw/rs:fit/g:sm/q:90/h:583/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwMzUx/MjU0LTE2NDAyNTc5/MzAtMjM4OC5qcGVn.jpeg"
+    },
+    "20439925": {
+      "releaseId": 20439925,
+      "title": "Slaughterhouse Butchery",
+      "artists": [
+        "AbbatoirOvGoats"
+      ],
+      "year": 2019,
+      "coverImage": "https://i.discogs.com/pRcDuxsFK9l3Zf_svKcfs26HrfHK3oui_ABaAv8b68Y/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwNDM5/OTI1LTE2MzMxMjI4/NjctMTU5MC5qcGVn.jpeg"
     },
     "21725782": {
       "releaseId": 21725782,
@@ -733,6 +733,24 @@
       ],
       "year": 2019,
       "coverImage": "https://i.discogs.com/GgawBN2B9Nw4l_BvIO7RVp9GMd5Ib4Dpq9x4JcqhoBI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyNTEx/MDc4LTE2NDcyODY1/NDgtOTg2OC5qcGVn.jpeg"
+    },
+    "22949261": {
+      "releaseId": 22949261,
+      "title": "Hymnen An Die Nacht",
+      "artists": [
+        "Besteigung"
+      ],
+      "year": 2019,
+      "coverImage": "https://i.discogs.com/tvoe82rAfYZs0heFCEkdvLPLYZXNn4dYLroj_2u1upM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIyOTQ5/MjYxLTE2NTA0NzY4/MzUtMjM4Ny5qcGVn.jpeg"
+    },
+    "23342864": {
+      "releaseId": 23342864,
+      "title": "Their Hearts Beating Hot And Raw",
+      "artists": [
+        "Gesture"
+      ],
+      "year": 2018,
+      "coverImage": "https://i.discogs.com/pYGylKto8Y5Q545G6vrj6ZguGNUwb-nE4us6s-B8bBg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzMzQy/ODY0LTE2NTM0MjI3/NTMtNDUyOC5qcGVn.jpeg"
     },
     "23602406": {
       "releaseId": 23602406,
@@ -760,15 +778,6 @@
       ],
       "year": 2020,
       "coverImage": "https://i.discogs.com/uvEt8vAvVVGz8xpGp34yCV1AYhb2LGmnUbSgDwka2j8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzOTU3/NDI5LTE2NTg0MzE4/NzYtOTM3Ny5qcGVn.jpeg"
-    },
-    "23966099": {
-      "releaseId": 23966099,
-      "title": "S.I.D.E.S.",
-      "artists": [
-        "Alice Merton"
-      ],
-      "year": 2022,
-      "coverImage": "https://i.discogs.com/CcC1J6sGykoBjAv4t3qwz2N9RFCYn8KbTqsYN2W1f5Q/rs:fit/g:sm/q:90/h:531/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzOTY2/MDk5LTE2NTg1MTcx/NzYtNDc2Ny5qcGVn.jpeg"
     },
     "23998019": {
       "releaseId": 23998019,
@@ -817,8 +826,6 @@
     }
   },
   "mbids": {
-    "51275": "d382e29e-11bf-46a5-8f14-5914bb096be1",
-    "152290": null,
     "226636": "a314ca50-8385-44f9-ab1b-8bb8532b88f3",
     "255951": "03e76400-d2c5-497c-994e-48219c46c72b",
     "409298": null,
@@ -831,34 +838,38 @@
     "1152777": null,
     "1211508": null,
     "1367496": "e7069198-5ddb-4132-a0ac-51c1b83836da",
+    "1480600": "7a6de114-9e0d-4f88-9646-4a6f93d8faff",
     "1877328": null,
     "1912500": null,
+    "1922915": null,
     "2049370": null,
     "2053627": "d50472b3-95ea-4772-9211-caf26426aa59",
     "2089951": null,
     "2113369": null,
     "2203995": null,
-    "2220240": "ddc60372-ef7e-4709-a66f-8735341cc016",
     "2555940": null,
     "2799457": null,
     "2814908": "9742e5d6-e3d2-3d33-8b5e-bb53354c3f66",
+    "3117777": null,
+    "3166021": null,
     "3308623": null,
     "3629124": "8369ea24-630b-4420-a190-aab746a0beef",
     "3681374": "e3a0b57b-ceda-4769-bc81-e0ab3cc15846",
+    "3701720": null,
     "3728916": "d1a691b4-ff16-4e95-a340-41b5e2e7ffa8",
-    "3793563": "b0aefb61-aaea-4df5-9319-a2b732a923df",
     "3970300": null,
     "3972293": null,
+    "4001916": null,
     "4039875": "94924b89-f416-4a8b-b15c-e362bc6204e4",
     "4870949": null,
     "5213651": null,
     "5933174": null,
     "6265783": null,
     "6287557": null,
+    "6536929": null,
+    "6926005": null,
     "7326330": null,
     "8332449": null,
-    "8485450": null,
-    "8529859": null,
     "8902431": "c936e12d-4e38-436f-9a1c-55453998d482",
     "9374477": null,
     "10254063": null,
@@ -870,24 +881,23 @@
     "14879498": null,
     "15112761": null,
     "15699686": null,
-    "15891367": null,
     "16069075": null,
     "16823958": null,
     "17213779": null,
-    "17991655": null,
     "18249181": null,
     "18414220": null,
     "18445039": null,
     "19402012": null,
     "20010082": null,
-    "20307205": null,
     "20351254": null,
+    "20439925": null,
     "21725782": null,
     "22511078": null,
+    "22949261": "c60d6baa-a952-45cb-acf3-b4d7dc2b2ade",
+    "23342864": null,
     "23602406": null,
     "23850941": null,
     "23957429": null,
-    "23966099": "375d6c71-63ce-4a88-a1f8-00080f103c6d",
     "23998019": null,
     "24461837": null,
     "25756129": null,

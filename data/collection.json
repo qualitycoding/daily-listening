@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T12:17:48.413Z",
+  "fetchedAt": "2027-01-01T12:47:14.313Z",
   "albums": [
     {
       "releaseId": 874,
@@ -10636,6 +10636,15 @@
       "coverImage": "https://i.discogs.com/jCBdkFL6DiZg4uff3-qVDDrH4_2KowmprleUlFddN30/rs:fit/g:sm/q:90/h:600/w:597/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQyMjkx/MC0xNDMzOTU2NzAz/LTUyMTQuanBlZw.jpeg"
     },
     {
+      "releaseId": 423048,
+      "title": "Stage",
+      "artists": [
+        "David Bowie"
+      ],
+      "year": 1978,
+      "coverImage": "https://i.discogs.com/iOZulooVcmHcFPQ5L9HAl5Qhm1yQhBnHzgjdnP50kVE/rs:fit/g:sm/q:90/h:450/w:450/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQyMzA0/OC0xNzk4Nzc5OTE3/LTExODAuanBlZw.jpeg"
+    },
+    {
       "releaseId": 423056,
       "title": "Scary Monsters",
       "artists": [
@@ -11114,7 +11123,7 @@
     },
     {
       "releaseId": 437367,
-      "title": "Concert (The Cure Live)",
+      "title": "Concert - The Cure Live",
       "artists": [
         "The Cure"
       ],
@@ -20352,6 +20361,15 @@
       ],
       "year": 1984,
       "coverImage": "https://i.discogs.com/OppILs46GUElYEP4M0_6uwjdG8Pypzm0PH-M_biER80/rs:fit/g:sm/q:90/h:580/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3MzA4/Ny0xMjQ5ODIwNzM1/LmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 773262,
+      "title": "Love You Live",
+      "artists": [
+        "The Rolling Stones"
+      ],
+      "year": 1977,
+      "coverImage": "https://i.discogs.com/4GERVNPf68Js-R1Kuc6LjmfsUuhqdEbNHPSUFbjAsPE/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTc3MzI2/Mi0xNDM2NzE2MDUx/LTI3MDMuanBlZw.jpeg"
     },
     {
       "releaseId": 773292,
@@ -33214,6 +33232,15 @@
       "coverImage": "https://i.discogs.com/B-KWHqRiSCBjhVM743AkqtCDldQo5Qf_WCZ1Hrh1XR8/rs:fit/g:sm/q:90/h:591/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NzEy/MDItMTIyMjE5MzEw/Ni5qcGVn.jpeg"
     },
     {
+      "releaseId": 1471449,
+      "title": "Pink Sunshine",
+      "artists": [
+        "We've Got A Fuzzbox And We're Gonna Use It"
+      ],
+      "year": 1989,
+      "coverImage": "https://i.discogs.com/Ycho-Ljrat-2UD_tBdg7B4HrMZzNdj9f6weQ0orjaNU/rs:fit/g:sm/q:90/h:589/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0NzE0/NDktMTc1ODg5NTM2/Ni0xMzY3LmpwZWc.jpeg"
+    },
+    {
       "releaseId": 1472498,
       "title": "Doll Domination",
       "artists": [
@@ -36425,15 +36452,6 @@
       ],
       "year": 1997,
       "coverImage": "https://i.discogs.com/P5ShTIhKuQT-e9xoRbhYVHveqDP8ni7ZVCvrRIh2ZR4/rs:fit/g:sm/q:90/h:598/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NTE2/NTQtMTUzNDE5NjIz/Ni04Mjc1LmpwZWc.jpeg"
-    },
-    {
-      "releaseId": 1652102,
-      "title": "Stage",
-      "artists": [
-        "David Bowie"
-      ],
-      "year": 1978,
-      "coverImage": "https://i.discogs.com/Y2R06PINBvkjw_8XrCKMPvTE1iEdynH-hRAfgYoAgqw/rs:fit/g:sm/q:90/h:450/w:450/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NTIx/MDItMTQ1NzUzNjY0/OS02NDk1LmpwZWc.jpeg"
     },
     {
       "releaseId": 1653123,
@@ -68816,7 +68834,7 @@
       "artists": [
         "Millencolin"
       ],
-      "year": 1999,
+      "year": 2000,
       "coverImage": "https://i.discogs.com/RPFD8wGjAS2k8aWqZ3-eVuCZhNhLuaWBI8q1v54nFNw/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUxNjIy/MjAtMTcwMjAyNjYz/MS0yNzA0LmpwZWc.jpeg"
     },
     {
@@ -81303,7 +81321,7 @@
       "artists": [
         "The Who"
       ],
-      "year": 1995,
+      "year": null,
       "coverImage": "https://i.discogs.com/xJUFeLmTJiQaAMMdMw92nRbB9mkNw82k-bmYNBQYaRM/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTgxMDM4/ODYtMTY5ODMxNTQ3/NC02ODM1LmpwZWc.jpeg"
     },
     {
@@ -94230,6 +94248,15 @@
       ],
       "year": 2014,
       "coverImage": "https://i.discogs.com/cpVR_REOblpWyXRMRTLa3vUjS-rBy8LecAGfGAhgbsw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMjAx/OTgzLTE1MzAzNzYy/NzAtNjUzNy5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 12208578,
+      "title": "A Picture Of Joe",
+      "artists": [
+        "Howlin' Wilson"
+      ],
+      "year": 2018,
+      "coverImage": "https://i.discogs.com/ahSnMT6pAkgJkeRloRU0SP0e4LoR0IAB8IJWNGdTlfE/rs:fit/g:sm/q:90/h:600/w:598/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMjA4/NTc4LTE1MzA1Mjkx/NzAtODYyMS5qcGVn.jpeg"
     },
     {
       "releaseId": 12212268,
@@ -129505,6 +129532,15 @@
       "coverImage": "https://i.discogs.com/EbuLysYllApeavVUXCor90NuRtz_Jn6bAQ0yZoR_zoY/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNDY1/MDYzLTE3NTc3NzI4/MzAtMTYxOC5qcGVn.jpeg"
     },
     {
+      "releaseId": 23473925,
+      "title": "Love Is The Slug",
+      "artists": [
+        "We've Got A Fuzzbox And We're Gonna Use It"
+      ],
+      "year": 1986,
+      "coverImage": "https://i.discogs.com/8hu-tH2u6y2XwC76B8k9YbN7vhAayVDV7-kQMjD29aE/rs:fit/g:sm/q:90/h:589/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzNDcz/OTI1LTE2NjA0MTY1/OTAtMzY1MS5qcGVn.jpeg"
+    },
+    {
       "releaseId": 23482760,
       "title": "Watch Out For The Bits",
       "artists": [
@@ -137493,6 +137529,16 @@
       ],
       "year": 2023,
       "coverImage": "https://i.discogs.com/IMNanB0HpvRVo8hwLgBO14FrsppEZumEhQKh8lFkXmU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4Nzk5/ODAwLTE3NTA4NDA0/MDEtODc1MC5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 28864684,
+      "title": "My Love For Evermore",
+      "artists": [
+        "The Hillbilly Moon Explosion",
+        "Spark"
+      ],
+      "year": 2023,
+      "coverImage": "https://i.discogs.com/AMbjHL1nARO9oZ7J8H_Q0EhjSYpj2d8WyUQ4hLy317A/rs:fit/g:sm/q:90/h:571/w:564/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI4ODY0/Njg0LTE3NzM3MzY2/MTQtODk1Ny5qcGVn.jpeg"
     },
     {
       "releaseId": 28940863,
