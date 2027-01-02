@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01T12:47:14.313Z",
+  "fetchedAt": "2027-01-02T11:27:58.772Z",
   "albums": [
     {
       "releaseId": 874,
@@ -5414,6 +5414,15 @@
       ],
       "year": 1992,
       "coverImage": "https://i.discogs.com/eKZZMPRyLQq1aiGFHCz6xwMiEtOBy8tyrAtp-XeqqtA/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIzOTQ5/Ny0xMTU1ODQ1MjA3/LmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 240084,
+      "title": "Muscle Bound",
+      "artists": [
+        "Spandau Ballet"
+      ],
+      "year": 1981,
+      "coverImage": "https://i.discogs.com/imPzHR4krt-byYPM9rS5FNKhT95PqPfJIcuTMBYWxcs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0MDA4/NC0xMjMyOTkzMjAy/LmpwZWc.jpeg"
     },
     {
       "releaseId": 240258,
@@ -11123,7 +11132,7 @@
     },
     {
       "releaseId": 437367,
-      "title": "Concert - The Cure Live",
+      "title": "Concert (The Cure Live)",
       "artists": [
         "The Cure"
       ],
@@ -13213,6 +13222,15 @@
       ],
       "year": 1990,
       "coverImage": "https://i.discogs.com/ezDyzwdMFdb5PR1r7jFvGoBT0xoqcePvAxnQEj7wOjI/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5OTcy/Ni0xNTE4MjgwODcw/LTU1NjMuanBlZw.jpeg"
+    },
+    {
+      "releaseId": 500215,
+      "title": "Boa Vs. Python",
+      "artists": [
+        "Test Icicles"
+      ],
+      "year": 2005,
+      "coverImage": "https://i.discogs.com/hiQ3PVnoLsa5k_qyEBR6KKEDuqkvHLx8m1mIlglpokc/rs:fit/g:sm/q:90/h:500/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUwMDIx/NS0xMTU0NDc0MTk2/LmpwZWc.jpeg"
     },
     {
       "releaseId": 501070,
@@ -24363,6 +24381,15 @@
       "coverImage": "https://i.discogs.com/TKs3KBEc4C42xLHhIvNQx5QboWqj2Rqi38ioVaB83ws/rs:fit/g:sm/q:90/h:594/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk3ODA0/Ny0xNDkyMjY4NjY4/LTI0NjYuanBlZw.jpeg"
     },
     {
+      "releaseId": 978388,
+      "title": "The Key / No Comply",
+      "artists": [
+        "Senser"
+      ],
+      "year": 1993,
+      "coverImage": "https://i.discogs.com/I4MfQkGgfFzAMhvK5X0L-qiod3HIVwHshJXsYwSE0tM/rs:fit/g:sm/q:90/h:543/w:535/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTk3ODM4/OC0xMTgwMTEwMTI2/LmpwZWc.jpeg"
+    },
+    {
       "releaseId": 978696,
       "title": "The Fake Sound Of Progress",
       "artists": [
@@ -32408,6 +32435,15 @@
       ],
       "year": 2008,
       "coverImage": "https://i.discogs.com/lGSB5VaXBbY0lRKu2u83AJ2h7IRjQZRTtxj5ZXAMDcw/rs:fit/g:sm/q:90/h:536/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0MjY0/NTctMTcwNDk5ODAz/Mi05MzEyLmpwZWc.jpeg"
+    },
+    {
+      "releaseId": 1427235,
+      "title": "Mouthful Of Love",
+      "artists": [
+        "Young Heart Attack"
+      ],
+      "year": 2002,
+      "coverImage": "https://i.discogs.com/aWRO4QR0ozNwLyQH3g3nh9DSOiO39V0dIx4MIbe7MXY/rs:fit/g:sm/q:90/h:495/w:500/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE0Mjcy/MzUtMTIxODgxODg5/OS5qcGVn.jpeg"
     },
     {
       "releaseId": 1427259,
@@ -42003,6 +42039,15 @@
       ],
       "year": null,
       "coverImage": "https://i.discogs.com/hvTQhmyHozGJtLqxs5GSbL9aymCC30VeFQatoBloLRU/rs:fit/g:sm/q:90/h:593/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5OTM5/NDQtMTI1NzM1NzAw/NS5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 1994362,
+      "title": "Starlite",
+      "artists": [
+        "Young Heart Attack"
+      ],
+      "year": 2004,
+      "coverImage": "https://i.discogs.com/kRRcOxYowIb5b1bRlpnU4oPvP5a17nUtyuw6hVfHXeE/rs:fit/g:sm/q:90/h:600/w:591/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE5OTQz/NjItMTU4NDY5NzM5/My03OTc4LmpwZWc.jpeg"
     },
     {
       "releaseId": 1994371,
@@ -118712,7 +118757,7 @@
       "artists": [
         "Frank Black And The Catholics"
       ],
-      "year": null,
+      "year": 2000,
       "coverImage": "https://i.discogs.com/poWpFmoIv-o_OqKp9dydWO4XG4PueVhdSwrcFu_as-8/rs:fit/g:sm/q:90/h:596/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTIwNDMx/MDMzLTE2MzMwNzYw/NDAtNDUzMS5qcGVn.jpeg"
     },
     {
@@ -140566,6 +140611,15 @@
       ],
       "year": 2026,
       "coverImage": "https://i.discogs.com/9fIldZudU_XQ0xF_gcbNqstYvHFrIEZ-0GTr0RfJF0o/rs:fit/g:sm/q:90/h:577/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5Mjcw/NzIwLTE3OTY2NzUx/NzktMjAxMy5qcGVn.jpeg"
+    },
+    {
+      "releaseId": 39403447,
+      "title": "Semmelweis",
+      "artists": [
+        "Obsidian Chamber"
+      ],
+      "year": 2026,
+      "coverImage": "https://i.discogs.com/FVO0LDHFXJFB9Y0mjNl3VEc3jJWQsFerRA0887GrO0w/rs:fit/g:sm/q:90/h:543/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTM5NDAz/NDQ3LTE3OTcxMzM0/MDgtNTk3MC5wbmc.jpeg"
     },
     {
       "releaseId": 39491487,
